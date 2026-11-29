@@ -78,8 +78,8 @@
       <div id="favorites"></div>
     </section>
 
-    <!-- Admin Panel -->
-    <section style="background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin-bottom:18px;" id="adminSection">
+    <!-- Admin Panel (Hidden from normal users by default) -->
+    <section style="display:none;background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin-bottom:18px;" id="adminSection">
       <h2 style="margin:0 0 12px;font-size:1.15rem;color:#172d22;">Admin · .docx Verse Upload &amp; Auto Translate</h2>
 
       <div id="adminLoginSection">
@@ -93,11 +93,12 @@
       </div>
 
       <div id="adminEditorSection" style="display:none;">
-        <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <span id="adminLoggedInUser" style="font-size:0.88rem;color:#52695c;font-weight:600;"></span>
           <button type="button" id="adminLogoutBtn" style="font-family:inherit;font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:none;">Logout</button>
         </div>
 
-        <label for="docxFileInput">Upload Sinhala Verses (.docx)</label>
+        <label for="docxFileInput" style="display:block;font-weight:600;margin-bottom:6px;">Word Document (.docx) Upload</label>
         <input type="file" id="docxFileInput" accept=".docx" style="width:100%;box-sizing:border-box;font-family:inherit;border:1px solid #cfd9d2;border-radius:12px;padding:11px 12px;background:#ffffff;color:#172d22;margin-bottom:10px;" />
 
         <div id="docxPreviewBox" style="margin-bottom:12px;font-size:0.9rem;color:#52695c;"></div>
@@ -108,6 +109,10 @@
         <div id="customVersesList"></div>
       </div>
     </section>
+
+    <footer style="text-align:center;margin-top:24px;">
+      <button type="button" id="openAdminPortalBtn" style="background:none;border:none;color:#8fa397;font-size:0.8rem;font-family:inherit;cursor:pointer;padding:4px 8px;">Admin</button>
+    </footer>
   </main>
 
   <div id="toast" role="status" aria-live="polite" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d3b2b;color:#f5f2eb;padding:10px 18px;border-radius:999px;display:none;z-index:999;"></div>

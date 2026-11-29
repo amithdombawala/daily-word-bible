@@ -296,6 +296,11 @@ function toast(message) {
   }, 2200);
 }
 
+document.getElementById('logoRefreshBtn')?.addEventListener('click', () => {
+  toast('Refreshing...');
+  window.location.reload();
+});
+
 function getFavorites() {
   return JSON.parse(localStorage.getItem('dailyword-favorites') || '[]');
 }

@@ -40,7 +40,7 @@ const verses = [
   {
     ref: 'Philippians 4:13',
     si: 'මා ශක්තිමත් කරන ක්‍රිස්තුස්වහන්සේ තුළින් මට සියල්ල කළ හැකිය.',
-    en: 'I can do all things through Christ which strengtheneth me.',
+    en: 'I have strength for everything through Christ who empowers me.',
     meaningSi: 'අපගේ ශක්තිය අප තුළින් පමණක් නොව ක්‍රිස්තුස්වහන්සේ තුළින් ලැබේ. අභියෝග හමුවේ තනිවම නොසිට උන්වහන්සේගේ උපකාරය විශ්වාස කරන්න.',
     meaningEn: 'Our strength does not come only from ourselves. Through Christ, we can face challenges with courage and trust.',
     related: [
@@ -52,7 +52,7 @@ const verses = [
   {
     ref: 'Proverbs 3:5',
     si: 'ඔබගේ මුළු හදවතින්ම ස්වාමීන්වහන්සේ කෙරෙහි විශ්වාස කරන්න; ඔබගේම අවබෝධය මත පමණක් රඳා නොසිටින්න.',
-    en: 'Trust in the LORD with all thine heart; and lean not unto thine own understanding.',
+    en: 'Trust in the Lord with all your heart and do not rely only on your own insight.',
     meaningSi: 'සෑම දෙයක්ම අපට පැහැදිලි නොවන අවස්ථාවලදීත් දෙවියන්වහන්සේ කෙරෙහි විශ්වාසය තබන්න.',
     meaningEn: 'When life is unclear, trust God beyond what you can understand.',
     related: [
@@ -64,7 +64,7 @@ const verses = [
   {
     ref: 'Matthew 11:28',
     si: 'වෙහෙසට පත්ව බර උසුලන සියල්ලෙනි, මා වෙත එන්න; මම ඔබට විවේකය දෙන්නෙමි.',
-    en: 'Come unto me, all ye that labour and are heavy laden, and I will give you rest.',
+    en: 'Come to me, all who are tired and carrying heavy loads, and I will give you rest.',
     meaningSi: 'ඔබගේ සිතේ බර, වෙහෙස සහ කනස්සල්ල තනිවම දරාගැනීමට අවශ්‍ය නැත. යේසුස්වහන්සේ වෙත පැමිණ විවේකය ලබන්න.',
     meaningEn: 'You do not have to carry every burden alone; rest is offered to your heart.',
     related: [
@@ -76,7 +76,7 @@ const verses = [
   {
     ref: 'Psalm 23:1',
     si: 'ස්වාමීන්වහන්සේ මාගේ එඬේරාය; මට කිසි අඩුවක් නොවන්නේය.',
-    en: 'The LORD is my shepherd; I shall not want.',
+    en: 'The Lord is my shepherd; I lack nothing that I need.',
     meaningSi: 'එඬේරෙකු තම බැටළුවන් රැකබලා ගන්නා සේ දෙවියන්වහන්සේ අපගේ මඟපෙන්වීම සහ රැකවරණය සපයන සේක.',
     meaningEn: 'Like a shepherd caring for sheep, God guides, protects, and provides.',
     related: [
@@ -106,35 +106,20 @@ const november2026 = {
 };
 
 const novPlan = [
-  { ref: 'යෙසායා 6:8 / Isaiah 6:8', si: '“මම මෙහි සිටිමි; මා යවන්න” යනුවෙන් යෙසායා ප්‍රතිචාර දැක්වීය.', en: 'Then said I, Here am I; send me.', meaningSi: 'දෙවියන්වහන්සේගේ කැඳවීමට කැමැත්තෙන් ප්‍රතිචාර දක්වා සේවයට සූදානම් වීම.', meaningEn: 'Respond willingly to God’s call and be ready to serve.', related: [['Exodus 3:10', 'දෙවියන්වහන්සේ මෝසෙස්ව යැවූ සේක.'], ['1 Samuel 3:10', 'කතා කළ මැනව; ඔබගේ සේවකයා අසයි.']] },
-  { ref: 'කොලොස්සි 4:5–6 / Colossians 4:5-6', si: 'පිටස්තරයන් සමඟ ප්‍රඥාවෙන් හැසිරෙන්න; අවස්ථාව ප්‍රයෝජනයට ගන්න.', en: 'Walk in wisdom toward them that are without, redeeming the time.', meaningSi: 'අන් අය සමඟ ප්‍රඥාවෙන් හා කරුණාවෙන් හැසිරෙන්න.', meaningEn: 'Live wisely and speak to others with grace and kindness.', related: [['Ephesians 5:15-16', 'ප්‍රඥාවෙන් ජීවත් වී කාලය ප්‍රයෝජනයට ගන්න.'], ['Proverbs 15:1', 'මෘදු පිළිතුර කෝපය පහ කරයි.']] },
-  { ref: 'මතෙව් 9:37-38 / Matthew 9:37-38', si: 'අස්වැන්න බොහෝය, නමුත් සේවකයෝ ස්වල්පය.', en: 'The harvest truly is plenteous, but the labourers are few.', meaningSi: 'ශුභාරංචිය අවශ්‍ය අය වෙනුවෙන් යාච්ඤා කරන්න.', meaningEn: 'Pray for those who need the good news and for willing workers.', related: [['Luke 10:2', 'අස්වැන්නට සේවකයන් එවන ලෙස යාච්ඤා කරන්න.'], ['John 4:35', 'අස්වැන්න සඳහා ඇස් ඔසවා බලන්න.']] },
-  { ref: 'ක්‍රියා 13:47 / Acts 13:47', si: 'මම ඔබව ජාතීන්ට ආලෝකයක් ලෙස තැබුවෙමි.', en: 'I have set thee to be a light of the Gentiles.', meaningSi: 'දෙවියන්වහන්සේගේ ගැළවීමේ පණිවිඩය බෙදාගන්න.', meaningEn: 'Share God’s message of salvation with people everywhere.', related: [['Isaiah 49:6', 'ජාතීන්ට ආලෝකයක් වීමේ කැඳවීම.'], ['Matthew 28:19', 'සියලු ජාතීන් වෙත ගොස් ගෝලයන් කරන්න.']] },
-  { ref: 'ක්‍රියා 1:8 / Acts 1:8', si: 'ශුද්ධාත්මයාණන් ඔබ කෙරෙහි පැමිණි විට ඔබට බලය ලැබේ.', en: 'Ye shall receive power, after that the Holy Ghost is come upon you.', meaningSi: 'ශුද්ධාත්මයාණන්ගේ උපකාරයෙන් යේසුස්වහන්සේ ගැන සාක්ෂි දරන්න.', meaningEn: 'Witness for Jesus with the help of the Holy Spirit.', related: [['Matthew 28:19-20', 'ගෝලයන් කරන්න.'], ['2 Timothy 1:8', 'ස්වාමීන් ගැන සාක්ෂි දැරීමට ලජ්ජා නොවන්න.']] },
-  { ref: 'රෝම 10:14-15 / Romans 10:14-15', si: 'ඔවුන් අසා නැති තැනැන්වහන්සේ ගැන විශ්වාස කරන්නේ කෙසේද?', en: 'How shall they believe in him of whom they have not heard?', meaningSi: 'අන් අයට ශුභාරංචිය ඇසීමට එය බෙදාගන්නා අය අවශ්‍යය.', meaningEn: 'People need to hear the good news.', related: [['Isaiah 52:7', 'සාමයේ ශුභාරංචිය ගෙන එන්නා.'], ['Mark 16:15', 'මුළු ලෝකයටම ශුභාරංචිය දේශනා කරන්න.']] },
-  { ref: '2 තිමෝති 4:2 / 2 Timothy 4:2', si: 'වචනය දේශනා කරන්න; සෑම විටම සූදානම්ව සිටින්න.', en: 'Preach the word; be instant in season, out of season.', meaningSi: 'දෙවියන්වහන්සේගේ වචනය ඉවසීමෙන් හා ප්‍රේමයෙන් බෙදාගන්න.', meaningEn: 'Be ready to share God’s word with patience and love.', related: [['1 Peter 3:15', 'බලාපොරොත්තුව ගැන මෘදුකමින් පිළිතුරු දෙන්න.'], ['Colossians 4:5-6', 'ප්‍රඥාවෙන් හැසිරෙමින් කරුණාවෙන් කතා කරන්න.']] },
-  { ref: 'ගීතාවලිය 96:3 / Psalm 96:3', si: 'ජාතීන් අතර උන්වහන්සේගේ මහිමය ප්‍රකාශ කරන්න.', en: 'Declare his glory among the heathen, his wonders among all people.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත් ක්‍රියා අන් අය සමඟ බෙදාගන්න.', meaningEn: 'Share God’s goodness and wonderful works with others.', related: [['Psalm 105:1', 'ස්වාමීන්වහන්සේගේ ක්‍රියා ප්‍රකාශ කරන්න.'], ['Mark 5:19', 'ස්වාමීන් කළ දේ ගැන කියන්න.']] },
-  { ref: 'මතෙව් 5:14 / Matthew 5:14', si: 'ඔබ ලෝකයේ ආලෝකයය.', en: 'Ye are the light of the world.', meaningSi: 'කරුණාව හා යහපත් ක්‍රියා තුළින් අන් අයට ආලෝකයක් වන්න.', meaningEn: 'Be a light to others through kindness and good deeds.', related: [['Matthew 5:16', 'ඔබගේ ආලෝකය බැබළෙන්නට ඉඩ දෙන්න.'], ['Philippians 2:15', 'ලෝකය තුළ ආලෝකයන් ලෙස බැබළෙන්න.']] },
-  { ref: 'පිලිප්පි 2:14-15 / Philippians 2:14-15', si: '14 මැසිවිලිද විවාදද නැතුව සියල්ල කරපල්ලා; 15 වංකවූ හිතුවක්කාරවූ පරම්පරාවක් අතරේ නුඹලා නිදොස්ව, අහිංසකව, දෙවියන්වහන්සේගේ නිර්දෝෂ දරුවන් වන පිණිස, ඔවුන් අතරේ ජීවනයේ වචනය පාමින් ආලෝකවල් මෙන් ලෝකයෙහි දක්නා ලැබෙන්නහුය.', en: 'Do all things without murmurings and disputings.', meaningSi: 'ස්තුතිවන්තකම හා සාමය තෝරාගෙන අන් අයට ආදර්ශයක් වන්න.', meaningEn: 'Choose gratitude and peace instead of grumbling and arguments.', related: [['Colossians 3:23', 'සෑම දෙයක්ම හදවතින් කරන්න.'], ['Ephesians 4:29', 'අන් අය ගොඩනඟන වචන කතා කරන්න.']] },
-  { ref: '1 පේත්‍රස් 2:9 / 1 Peter 2:9', si: 'නුමුත් අන්ධකාරයෙන් තමන්ගේ විස්මපත් ආලෝකයට නුඹලා කැඳවාගත් තැනන්වහන්සේගේ උත්කෘෂ්ටතාවන් දක්වන පිණිස නුඹලා වනාහි තෝරාගත් වංශයක්ද රාජකීය පූජකයෝද ශුද්ධවූ ජාතියක්ද දෙවියන්වහන්සේ සන්තක සෙනඟක්ද වන්නහුය.', en: 'Ye are a chosen generation, a royal priesthood, an holy nation.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත්කම ඔබගේ ජීවිතයෙන් පෙන්වන්න.', meaningEn: 'Let your life reflect God’s goodness.', related: [['Isaiah 43:21', 'දෙවියන්වහන්සේගේ ප්‍රශංසාව ප්‍රකාශ කරන්න.'], ['Ephesians 5:8', 'ආලෝකයේ දරුවන් ලෙස ජීවත් වන්න.']] }
+  { ref: 'යෙසායා 6:8 / Isaiah 6:8', si: 'එවිට: මම කවරෙකු යවම්ද? අප උදෙසා යන්නේ කවුදැයි කියන්නා වූ ස්වාමීන්වහන්සේගේ හඬ මට ඇසුණේය. මමද: මෙන්න මම මෙහිය; මා යැවුව මැනවයි කීමි.', en: 'Then I heard the Lord ask whom to send, and I answered, "Here I am; send me."', meaningSi: 'දෙවියන්වහන්සේගේ කැඳවීමට කැමැත්තෙන් ප්‍රතිචාර දක්වා සේවයට සූදානම් වීම.', meaningEn: 'Respond willingly to God’s call and be ready to serve.', related: [['Exodus 3:10', 'දෙවියන්වහන්සේ මෝසෙස්ව යැවූ සේක.'], ['1 Samuel 3:10', 'කතා කළ මැනව; ඔබගේ සේවකයා අසයි.']] },
+  { ref: 'කොලොස්සි 4:5–6 / Colossians 4:5-6', si: '5 නුඹලා ප්‍රස්තාව අල්ලාගනිමින්, පිටත සිටින්නන් කෙරෙහි ප්‍රඥාවෙන් ක්‍රියාකරන්න. 6 නුඹලා එකිනෙකාට උත්තරදිය යුතු කෙසේදැයි දැනගන්නා පිණිස, නුඹලාගේ කථාව නිතරම ලුණෙන් රසවත්වූ, අනුග්‍රහයෙන් යුක්තවූ කථාවක් වේවා.', en: 'Act wisely toward outsiders, make the most of every opportunity, and let your speech always be gracious.', meaningSi: 'අන් අය සමඟ ප්‍රඥාවෙන් හා කරුණාවෙන් හැසිරෙන්න.', meaningEn: 'Live wisely and speak to others with grace and kindness.', related: [['Ephesians 5:15-16', 'ප්‍රඥාවෙන් ජීවත් වී කාලය ප්‍රයෝජනයට ගන්න.'], ['Proverbs 15:1', 'මෘදු පිළිතුර කෝපය පහ කරයි.']] },
+  { ref: 'මතෙව් 9:37-38 / Matthew 9:37-38', si: '37 එවිට උන්වහන්සේ තමන් ගෝලයන්ට කථාකොට: ගොයම නම් බොහෝය, නුමුත් ගොවියෝ ස්වල්ප දෙනෙක්ය. 38 එබැවින් තමන් ගොයම් කැපීමට ගොවියන් එවන ලෙස ගොයමේ ස්වාමියාට යාච්ඤාකරන්නැයි කීසේක.', en: 'The harvest is plentiful, but the workers are few; pray to the Lord of the harvest to send out workers.', meaningSi: 'ශුභාරංචිය අවශ්‍ය අය වෙනුවෙන් යාච්ඤා කරන්න.', meaningEn: 'Pray for those who need the good news and for willing workers.', related: [['Luke 10:2', 'අස්වැන්නට සේවකයන් එවන ලෙස යාච්ඤා කරන්න.'], ['John 4:35', 'අස්වැන්න සඳහා ඇස් ඔසවා බලන්න.']] },
+  { ref: 'ක්‍රියා 13:47 / Acts 13:47', si: 'මක්නිසාද ස්වාමීන්වහන්සේ අපට මෙසේ අණකළසේක, කෙසේදයත්: නුඹ පොළොවේ සීමා දක්වා ගැළවීම වන පිණිස අන්‍යජාතීන්ට නුඹ එළියක් කොට තැබුවෙමියි කියා තිබේයයි කීවෝය.', en: 'I have made you a light for the nations so that salvation may reach to the ends of the earth.', meaningSi: 'දෙවියන්වහන්සේගේ ගැළවීමේ පණිවිඩය බෙදාගන්න.', meaningEn: 'Share God’s message of salvation with people everywhere.', related: [['Isaiah 49:6', 'ජාතීන්ට ආලෝකයක් වීමේ කැඳවීම.'], ['Matthew 28:19', 'සියලු ජාතීන් වෙත ගොස් ගෝලයන් කරන්න.']] },
+  { ref: 'ක්‍රියා 1:8 / Acts 1:8', si: 'නුමුත් ශුද්ධාත්මයාණන්වහන්සේ නුඹලා කෙරෙහි පැමිණි කල නුඹලා බලය ලබන්නහුය. එවිට නුඹලා යෙරුසලමෙහිද මුළු යුදයෙහිද සමාරියෙහිද පොළොවේ සීමාව දක්වාද මාගේ සාක්ෂිකාරයෝ වන්නහුයයි කීසේක.', en: 'You will receive power when the Holy Spirit comes on you, and you will be my witnesses to the ends of the earth.', meaningSi: 'ශුද්ධාත්මයාණන්ගේ උපකාරයෙන් යේසුස්වහන්සේ ගැන සාක්ෂි දරන්න.', meaningEn: 'Witness for Jesus with the help of the Holy Spirit.', related: [['Matthew 28:19-20', 'ගෝලයන් කරන්න.'], ['2 Timothy 1:8', 'ස්වාමීන් ගැන සාක්ෂි දැරීමට ලජ්ජා නොවන්න.']] },
+  { ref: 'රෝම 10:14-15 / Romans 10:14-15', si: '14 එසේ නම් ඔවුන් තමුන් විසින් අදහා නොගත්තාවූ කෙනෙකුට යාච්ඤාකරන්නේ කොහොමද? තමුන් නොඇසුවාවූ කෙනෙකු අදහන්නේ කොහොමද? දේශනාකරන්නෙකු නැතුව අසන්නේ කොහොමද? 15 සමහරු යවනු ලැබුවොත් මිස දේශනාකරන්නේ කොහොමද? මේ සම්බන්ධව: යහපත් දේ ගැන ශුභාරංචිය ගෙනෙන්නන්ගේ පාද කොපමණ අලංකාරද කියා ලියා තිබේ.', en: 'How can people believe without hearing, and how can they hear unless messengers are sent with good news?', meaningSi: 'අන් අයට ශුභාරංචිය ඇසීමට එය බෙදාගන්නා අය අවශ්‍යය.', meaningEn: 'People need to hear the good news.', related: [['Isaiah 52:7', 'සාමයේ ශුභාරංචිය ගෙන එන්නා.'], ['Mark 16:15', 'මුළු ලෝකයටම ශුභාරංචිය දේශනා කරන්න.']] },
+  { ref: '2 තිමෝති 4:2 / 2 Timothy 4:2', si: 'වචනය දේශනා කරන්න; කලටත් අකලටත් වැඩේ යෙදී සිටින්න; සියලු ආකාර ඉවසිලිවන්තකමෙන් සහ ඉගැන්වීමෙන් තරවටුකර, අවවාදකර, අනුශාසනාකරන්න කියාය.', en: 'Preach the word and be ready at all times, correcting, encouraging, and teaching with patience.', meaningSi: 'දෙවියන්වහන්සේගේ වචනය ඉවසීමෙන් හා ප්‍රේමයෙන් බෙදාගන්න.', meaningEn: 'Be ready to share God’s word with patience and love.', related: [['1 Peter 3:15', 'බලාපොරොත්තුව ගැන මෘදුකමින් පිළිතුරු දෙන්න.'], ['Colossians 4:5-6', 'ප්‍රඥාවෙන් හැසිරෙමින් කරුණාවෙන් කතා කරන්න.']] },
+  { ref: 'ගීතාවලිය 96:3 / Psalm 96:3', si: 'උන්වහන්සේගේ මහිමය ජාතීන් අතරේද උන්වහන්සේගේ ආශ්චර්ය ක්‍රියා සියලු මනුෂ්‍ය වර්ගයන් අතරේද ප්‍රකාශ කරව්.', en: 'Declare God’s glory among the nations and wonderful deeds among all peoples.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත් ක්‍රියා අන් අය සමඟ බෙදාගන්න.', meaningEn: 'Share God’s goodness and wonderful works with others.', related: [['Psalm 105:1', 'ස්වාමීන්වහන්සේගේ ක්‍රියා ප්‍රකාශ කරන්න.'], ['Mark 5:19', 'ස්වාමීන් කළ දේ ගැන කියන්න.']] },
+  { ref: 'මතෙව් 5:14 / Matthew 5:14', si: 'නුඹලා ලෝකයේ ආලෝකයය. කන්දක් මුදුනෙහි තිබෙන නුවරක් සඟවන්ට නොහැකිය.', en: 'You are the light of the world; a city set on a hill cannot be hidden.', meaningSi: 'කරුණාව හා යහපත් ක්‍රියා තුළින් අන් අයට ආලෝකයක් වන්න.', meaningEn: 'Be a light to others through kindness and good deeds.', related: [['Matthew 5:16', 'ඔබගේ ආලෝකය බැබළෙන්නට ඉඩ දෙන්න.'], ['Philippians 2:15', 'ලෝකය තුළ ආලෝකයන් ලෙස බැබළෙන්න.']] },
+  { ref: 'පිලිප්පි 2:14-15 / Philippians 2:14-15', si: '14 මැසිවිලිද විවාදද නැතුව සියල්ල කරපල්ලා; 15 වංකවූ හිතුවක්කාරවූ පරම්පරාවක් අතරේ නුඹලා නිදොස්ව, අහිංසකව, දෙවියන්වහන්සේගේ නිර්දෝෂ දරුවන් වන පිණිස, ඔවුන් අතරේ ජීවනයේ වචනය පාමින් ආලෝකවල් මෙන් ලෝකයෙහි දක්නා ලැබෙන්නහුය.', en: 'Do everything without grumbling or arguing so you shine as lights in the world holding out the word of life.', meaningSi: 'ස්තුතිවන්තකම හා සාමය තෝරාගෙන අන් අයට ආදර්ශයක් වන්න.', meaningEn: 'Choose gratitude and peace instead of grumbling and arguments.', related: [['Colossians 3:23', 'සෑම දෙයක්ම හදවතින් කරන්න.'], ['Ephesians 4:29', 'අන් අය ගොඩනඟන වචන කතා කරන්න.']] },
+  { ref: '1 පේත්‍රස් 2:9 / 1 Peter 2:9', si: 'නුමුත් අන්ධකාරයෙන් තමන්ගේ විස්මපත් ආලෝකයට නුඹලා කැඳවාගත් තැනන්වහන්සේගේ උත්කෘෂ්ටතාවන් දක්වන පිණිස නුඹලා වනාහි තෝරාගත් වංශයක්ද රාජකීය පූජකයෝද ශුද්ධවූ ජාතියක්ද දෙවියන්වහන්සේ සන්තක සෙනඟක්ද වන්නහුය.', en: 'You are a chosen people and royal priesthood called out of darkness into wonderful light to declare God’s praise.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත්කම ඔබගේ ජීවිතයෙන් පෙන්වන්න.', meaningEn: 'Let your life reflect God’s goodness.', related: [['Isaiah 43:21', 'දෙවියන්වහන්සේගේ ප්‍රශංසාව ප්‍රකාශ කරන්න.'], ['Ephesians 5:8', 'ආලෝකයේ දරුවන් ලෙස ජීවත් වන්න.']] }
 ];
 
-const novemberSinhalaTexts = [
-  'එවිට: මම කවරෙකු යවම්ද? අප උදෙසා යන්නේ කවුදැයි කියන්නා වූ ස්වාමීන්වහන්සේගේ හඬ මට ඇසුණේය. මමද: මෙන්න මම මෙහිය; මා යැවුව මැනවයි කීමි.',
-  '5 නුඹලා ප්‍රස්තාව අල්ලාගනිමින්, පිටත සිටින්නන් කෙරෙහි ප්‍රඥාවෙන් ක්‍රියාකරන්න. 6 නුඹලා එකිනෙකාට උත්තරදිය යුතු කෙසේදැයි දැනගන්නා පිණිස, නුඹලාගේ කථාව නිතරම ලුණෙන් රසවත්වූ, අනුග්‍රහයෙන් යුක්තවූ කථාවක් වේවා.',
-  '37 එවිට උන්වහන්සේ තමන් ගෝලයන්ට කථාකොට: ගොයම නම් බොහෝය, නුමුත් ගොවියෝ ස්වල්ප දෙනෙක්ය. 38 එබැවින් තමන් ගොයම් කැපීමට ගොවියන් එවන ලෙස ගොයමේ ස්වාමියාට යාච්ඤාකරන්නැයි කීසේක.',
-  'මක්නිසාද ස්වාමීන්වහන්සේ අපට මෙසේ අණකළසේක, කෙසේදයත්: නුඹ පොළොවේ සීමා දක්වා ගැළවීම වන පිණිස අන්‍යජාතීන්ට නුඹ එළියක් කොට තැබුවෙමියි කියා තිබේයයි කීවෝය.',
-  'නුමුත් ශුද්ධාත්මයාණන්වහන්සේ නුඹලා කෙරෙහි පැමිණි කල නුඹලා බලය ලබන්නහුය. එවිට නුඹලා යෙරුසලමෙහිද මුළු යුදයෙහිද සමාරියෙහිද පොළොවේ සීමාව දක්වාද මාගේ සාක්ෂිකාරයෝ වන්නහුයයි කීසේක.',
-  '14 එසේ නම් ඔවුන් තමුන් විසින් අදහා නොගත්තාවූ කෙනෙකුට යාච්ඤාකරන්නේ කොහොමද? තමුන් නොඇසුවාවූ කෙනෙකු අදහන්නේ කොහොමද? දේශනාකරන්නෙකු නැතුව අසන්නේ කොහොමද? 15 සමහරු යවනු ලැබුවොත් මිස දේශනාකරන්නේ කොහොමද? මේ සම්බන්ධව: යහපත් දේ ගැන ශුභාරංචිය ගෙනෙන්නන්ගේ පාද කොපමණ අලංකාරද කියා ලියා තිබේ.',
-  'වචනය දේශනා කරන්න; කලටත් අකලටත් වැඩේ යෙදී සිටින්න; සියලු ආකාර ඉවසිලිවන්තකමෙන් සහ ඉගැන්වීමෙන් තරවටුකර, අවවාදකර, අනුශාසනාකරන්න කියාය.',
-  'උන්වහන්සේගේ මහිමය ජාතීන් අතරේද උන්වහන්සේගේ ආශ්චර්ය ක්‍රියා සියලු මනුෂ්‍ය වර්ගයන් අතරේද ප්‍රකාශ කරව්.',
-  'නුඹලා ලෝකයේ ආලෝකයය. කන්දක් මුදුනෙහි තිබෙන නුවරක් සඟවන්ට නොහැකිය.',
-  '14 මැසිවිලිද විවාදද නැතුව සියල්ල කරපල්ලා; 15 වංකවූ හිතුවක්කාරවූ පරම්පරාවක් අතරේ නුඹලා නිදොස්ව, අහිංසකව, දෙවියන්වහන්සේගේ නිර්දෝෂ දරුවන් වන පිණිස, ඔවුන් අතරේ ජීවනයේ වචනය පාමින් ආලෝකවල් මෙන් ලෝකයෙහි දක්නා ලැබෙන්නහුය.',
-  'නුමුත් අන්ධකාරයෙන් තමන්ගේ විස්මපත් ආලෝකයට නුඹලා කැඳවාගත් තැනන්වහන්සේගේ උත්කෘෂ්ටතාවන් දක්වන පිණිස නුඹලා වනාහි තෝරාගත් වංශයක්ද රාජකීය පූජකයෝද ශුද්ධවූ ජාතියක්ද දෙවියන්වහන්සේ සන්තක සෙනඟක්ද වන්නහුය.'
-];
-
-novPlan.forEach((verse, index) => {
-  verse.si = novemberSinhalaTexts[index];
+novPlan.forEach(verse => {
   verse.fromNovPlan = true;
 });
 

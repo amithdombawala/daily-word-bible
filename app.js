@@ -92,7 +92,7 @@ const dayStart = new Date(localDate.getFullYear(), localDate.getMonth(), localDa
 
 const dateEl = document.getElementById('date');
 if (dateEl) {
-  dateEl.textContent = localDate.toLocaleDateString(undefined, {
+  dateEl.textContent = localDate.toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
@@ -115,8 +115,8 @@ const novPlan = [
   { ref: '2 තිමෝති 4:2 / 2 Timothy 4:2', si: 'වචනය දේශනා කරන්න; සෑම විටම සූදානම්ව සිටින්න.', en: 'Preach the word; be instant in season, out of season.', meaningSi: 'දෙවියන්වහන්සේගේ වචනය ඉවසීමෙන් හා ප්‍රේමයෙන් බෙදාගන්න.', meaningEn: 'Be ready to share God’s word with patience and love.', related: [['1 Peter 3:15', 'බලාපොරොත්තුව ගැන මෘදුකමින් පිළිතුරු දෙන්න.'], ['Colossians 4:5-6', 'ප්‍රඥාවෙන් හැසිරෙමින් කරුණාවෙන් කතා කරන්න.']] },
   { ref: 'ගීතාවලිය 96:3 / Psalm 96:3', si: 'ජාතීන් අතර උන්වහන්සේගේ මහිමය ප්‍රකාශ කරන්න.', en: 'Declare his glory among the heathen, his wonders among all people.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත් ක්‍රියා අන් අය සමඟ බෙදාගන්න.', meaningEn: 'Share God’s goodness and wonderful works with others.', related: [['Psalm 105:1', 'ස්වාමීන්වහන්සේගේ ක්‍රියා ප්‍රකාශ කරන්න.'], ['Mark 5:19', 'ස්වාමීන් කළ දේ ගැන කියන්න.']] },
   { ref: 'මතෙව් 5:14 / Matthew 5:14', si: 'ඔබ ලෝකයේ ආලෝකයය.', en: 'Ye are the light of the world.', meaningSi: 'කරුණාව හා යහපත් ක්‍රියා තුළින් අන් අයට ආලෝකයක් වන්න.', meaningEn: 'Be a light to others through kindness and good deeds.', related: [['Matthew 5:16', 'ඔබගේ ආලෝකය බැබළෙන්නට ඉඩ දෙන්න.'], ['Philippians 2:15', 'ලෝකය තුළ ආලෝකයන් ලෙස බැබළෙන්න.']] },
-  { ref: 'පිලිප්පි 2:14-15 / Philippians 2:14-15', si: 'සියල්ල මැසිවිලි හා විවාද නැතිව කරන්න.', en: 'Do all things without murmurings and disputings.', meaningSi: 'ස්තුතිවන්තකම හා සාමය තෝරාගෙන අන් අයට ආදර්ශයක් වන්න.', meaningEn: 'Choose gratitude and peace instead of grumbling and arguments.', related: [['Colossians 3:23', 'සෑම දෙයක්ම හදවතින් කරන්න.'], ['Ephesians 4:29', 'අන් අය ගොඩනඟන වචන කතා කරන්න.']] },
-  { ref: '1 පේත්‍රස් 2:9 / 1 Peter 2:9', si: 'ඔබ තෝරාගත් පරම්පරාවක්, රාජකීය පූජකත්වයක්, ශුද්ධ ජාතියක්ය.', en: 'Ye are a chosen generation, a royal priesthood, an holy nation.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත්කම ඔබගේ ජීවිතයෙන් පෙන්වන්න.', meaningEn: 'Let your life reflect God’s goodness.', related: [['Isaiah 43:21', 'දෙවියන්වහන්සේගේ ප්‍රශංසාව ප්‍රකාශ කරන්න.'], ['Ephesians 5:8', 'ආලෝකයේ දරුවන් ලෙස ජීවත් වන්න.']] }
+  { ref: 'පිලිප්පි 2:14-15 / Philippians 2:14-15', si: '14 මැසිවිලිද විවාදද නැතුව සියල්ල කරපල්ලා; 15 වංකවූ හිතුවක්කාරවූ පරම්පරාවක් අතරේ නුඹලා නිදොස්ව, අහිංසකව, දෙවියන්වහන්සේගේ නිර්දෝෂ දරුවන් වන පිණිස, ඔවුන් අතරේ ජීවනයේ වචනය පාමින් ආලෝකවල් මෙන් ලෝකයෙහි දක්නා ලැබෙන්නහුය.', en: 'Do all things without murmurings and disputings.', meaningSi: 'ස්තුතිවන්තකම හා සාමය තෝරාගෙන අන් අයට ආදර්ශයක් වන්න.', meaningEn: 'Choose gratitude and peace instead of grumbling and arguments.', related: [['Colossians 3:23', 'සෑම දෙයක්ම හදවතින් කරන්න.'], ['Ephesians 4:29', 'අන් අය ගොඩනඟන වචන කතා කරන්න.']] },
+  { ref: '1 පේත්‍රස් 2:9 / 1 Peter 2:9', si: 'නුමුත් අන්ධකාරයෙන් තමන්ගේ විස්මපත් ආලෝකයට නුඹලා කැඳවාගත් තැනන්වහන්සේගේ උත්කෘෂ්ටතාවන් දක්වන පිණිස නුඹලා වනාහි තෝරාගත් වංශයක්ද රාජකීය පූජකයෝද ශුද්ධවූ ජාතියක්ද දෙවියන්වහන්සේ සන්තක සෙනඟක්ද වන්නහුය.', en: 'Ye are a chosen generation, a royal priesthood, an holy nation.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත්කම ඔබගේ ජීවිතයෙන් පෙන්වන්න.', meaningEn: 'Let your life reflect God’s goodness.', related: [['Isaiah 43:21', 'දෙවියන්වහන්සේගේ ප්‍රශංසාව ප්‍රකාශ කරන්න.'], ['Ephesians 5:8', 'ආලෝකයේ දරුවන් ලෙස ජීවත් වන්න.']] }
 ];
 
 const novemberSinhalaTexts = [
@@ -167,10 +167,10 @@ function displayVerse(verse) {
         <button type="button"
           class="related-verse-button"
           data-related-index="${index}"
-          style="display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #b9d0c0;background:#e8f2eb;color:#19382a;font-family:inherit;font-weight:600;cursor:pointer;">
+          style="display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid #d5dfd8;background:#f3f7f4;color:#172d22;font-family:inherit;font-weight:600;cursor:pointer;">
           ${ref} — සම්පූර්ණ පදය බලන්න
         </button>
-        <div style="display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#f3f8f4;line-height:1.8;color:#2c4839;">
+        <div style="display:none;margin-top:8px;padding:10px 14px;border-radius:12px;background:#eef3ef;line-height:1.8;color:#3d5448;">
           ${desc}
         </div>
       </div>
@@ -213,26 +213,26 @@ if (novemberList) {
   verseDetail.style.display = 'none';
   verseDetail.style.padding = '18px';
   verseDetail.style.marginTop = '12px';
-  verseDetail.style.border = '1px solid #b9d0c0';
-  verseDetail.style.borderRadius = '12px';
-  verseDetail.style.background = '#f3f8f4';
+  verseDetail.style.border = '1px solid #d5dfd8';
+  verseDetail.style.borderRadius = '14px';
+  verseDetail.style.background = '#f3f7f4';
 
   const verseTitle = document.createElement('h3');
-  verseTitle.style.color = '#19382a';
+  verseTitle.style.color = '#172d22';
   const verseText = document.createElement('p');
-  verseText.style.fontSize = '1.15rem';
+  verseText.style.fontSize = '1.12rem';
   verseText.style.lineHeight = '1.9';
-  verseText.style.color = '#19382a';
+  verseText.style.color = '#172d22';
 
   const backButton = document.createElement('button');
   backButton.type = 'button';
   backButton.textContent = '← නැවත පද ලැයිස්තුවට';
   backButton.style.fontFamily = 'inherit';
   backButton.style.fontWeight = '600';
-  backButton.style.borderRadius = '10px';
+  backButton.style.borderRadius = '12px';
   backButton.style.padding = '10px 14px';
   backButton.style.border = 'none';
-  backButton.style.background = '#19382a';
+  backButton.style.background = '#1d3b2b';
   backButton.style.color = '#f5f2eb';
   backButton.style.cursor = 'pointer';
 
@@ -252,14 +252,14 @@ if (novemberList) {
   novemberList.innerHTML = novPlan.map((verse, index) => {
     const dayNum = index + 20;
     const isTodayBtn = dayNum === currentNovDay;
-    const bg = isTodayBtn ? '#19382a' : '#e6f0e9';
-    const fg = isTodayBtn ? '#f5f2eb' : '#19382a';
+    const bg = isTodayBtn ? '#1d3b2b' : '#f3f7f4';
+    const fg = isTodayBtn ? '#ffffff' : '#172d22';
     return `
       <button type="button"
         class="nov-verse-button"
         data-index="${index}"
         data-day="${dayNum}"
-        style="display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border-radius:12px;border:1px solid #b9d0c0;background:${bg};color:${fg};font-family:inherit;font-weight:600;cursor:pointer;">
+        style="display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border-radius:12px;border:1px solid #d5dfd8;background:${bg};color:${fg};font-family:inherit;font-weight:600;cursor:pointer;">
         November ${dayNum} — ${verse.ref}
       </button>
     `;
@@ -307,14 +307,14 @@ function renderFavorites() {
 
   if (!favorites.length) {
     element.innerHTML =
-      '<div style="color:#4b6959;font-size:13px">No saved verses yet.</div>';
+      '<div style="color:#52695c;font-size:13px">No saved verses yet.</div>';
     return;
   }
 
   element.innerHTML = favorites.map(verse => `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff;border:1px solid #b9d0c0;border-radius:12px;padding:12px;margin-bottom:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff;border:1px solid #d5dfd8;border-radius:12px;padding:12px;margin-bottom:8px;">
       <span><strong>${verse.ref}</strong><br>${verse.si}</span>
-      <button type="button" data-ref="${verse.ref}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#19382a;color:#f5f2eb;cursor:pointer;">Remove</button>
+      <button type="button" data-ref="${verse.ref}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#1d3b2b;color:#f5f2eb;cursor:pointer;">Remove</button>
     </div>
   `).join('');
 
@@ -467,8 +467,8 @@ async function loadReflectionHistory() {
       const entry = document.createElement('div');
       entry.style.padding = '12px';
       entry.style.margin = '8px 0';
-      entry.style.border = '1px solid #b9d0c0';
-      entry.style.borderRadius = '8px';
+      entry.style.border = '1px solid #d5dfd8';
+      entry.style.borderRadius = '10px';
       entry.style.background = '#ffffff';
 
       const heading = document.createElement('strong');
@@ -480,7 +480,7 @@ async function loadReflectionHistory() {
       const deleteButton = document.createElement('button');
       deleteButton.type = 'button';
       deleteButton.textContent = 'Delete';
-      deleteButton.style.backgroundColor = '#19382a';
+      deleteButton.style.backgroundColor = '#1d3b2b';
       deleteButton.style.color = '#f5f2eb';
       deleteButton.style.border = 'none';
       deleteButton.style.padding = '8px 14px';
@@ -570,18 +570,18 @@ function renderCustomVersesManagerList() {
   if (!container) return;
 
   if (!customCloudVerses.length) {
-    container.innerHTML = '<div style="color:#4b6959;font-size:13px;">No admin-uploaded verses yet.</div>';
+    container.innerHTML = '<div style="color:#52695c;font-size:13px;">No admin-uploaded verses yet.</div>';
     return;
   }
 
   container.innerHTML = customCloudVerses.map(item => `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:#ffffff;border:1px solid #b9d0c0;border-radius:12px;padding:12px;margin-top:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:#ffffff;border:1px solid #d5dfd8;border-radius:12px;padding:12px;margin-top:8px;">
       <span>
         <strong>${item.ref}</strong><br>
         ${item.si}<br>
-        <small style="color:#3e5c4c;">${item.en || ''}</small>
+        <small style="color:#52695c;">${item.en || ''}</small>
       </span>
-      <button type="button" class="delete-custom-verse-btn" data-id="${item.id}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#19382a;color:#f5f2eb;cursor:pointer;">Delete</button>
+      <button type="button" class="delete-custom-verse-btn" data-id="${item.id}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#1d3b2b;color:#f5f2eb;cursor:pointer;">Delete</button>
     </div>
   `).join('');
 

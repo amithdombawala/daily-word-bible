@@ -36,98 +36,6 @@ const db = getFirestore(firebaseApp);
 const ADMIN_EMAILS = ["admin@dailyword.app"];
 const CUSTOM_VERSES_CACHE_KEY = "dailyword-custom-verses-cache";
 
-let tinyLineStyleReady = false;
-
-function ensureTinyShineLineKeyframes() {
-  if (tinyLineStyleReady) return;
-  tinyLineStyleReady = true;
-
-  const styleEl = document.createElement("style");
-  styleEl.textContent = `
-    @keyframes dailywordTinyLineMove {
-      0% { left: -24px; opacity: 0; }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.9; }
-      100% { left: calc(100% + 24px); opacity: 0; }
-    }
-  `;
-  document.head.appendChild(styleEl);
-}
-
-function apply3DButtonStyle(btn, isTodayHighlight = false) {
-  if (!btn) return;
-  ensureTinyShineLineKeyframes();
-
-  btn.style.position = "relative";
-  btn.style.overflow = "hidden";
-  btn.style.fontFamily = "inherit";
-  btn.style.fontWeight = "600";
-  btn.style.borderRadius = "14px";
-  btn.style.padding = "12px 16px";
-  btn.style.cursor = "pointer";
-  btn.style.transition = "transform 0.12s ease, box-shadow 0.12s ease";
-
-  const restShadow = isTodayHighlight
-    ? "inset 0 1px 0 rgba(255,255,255,0.18), 0 4px 0 #0d1f17, 0 8px 18px rgba(25,56,42,0.22)"
-    : "inset 0 1px 0 rgba(255,255,255,0.92), 0 4px 0 #b4c2b8, 0 8px 16px rgba(25,56,42,0.08)";
-
-  const pressShadow = isTodayHighlight
-    ? "inset 0 2px 5px rgba(0,0,0,0.28), 0 1px 0 #0d1f17, 0 3px 8px rgba(25,56,42,0.14)"
-    : "inset 0 2px 4px rgba(25,56,42,0.15), 0 1px 0 #b4c2b8, 0 3px 8px rgba(25,56,42,0.08)";
-
-  if (isTodayHighlight) {
-    btn.style.background = "linear-gradient(180deg, #25523e 0%, #19382a 100%)";
-    btn.style.color = "#f5f2eb";
-    btn.style.border = "1px solid #11261d";
-  } else {
-    btn.style.background = "linear-gradient(180deg, #fdfcf9 0%, #efe9dc 100%)";
-    btn.style.color = "#19382a";
-    btn.style.border = "1px solid #cad5cd";
-  }
-
-  btn.style.boxShadow = restShadow;
-
-  if (!btn.querySelector(".dw-tiny-shine-line")) {
-    const line = document.createElement("span");
-    line.className = "dw-tiny-shine-line";
-    line.style.position = "absolute";
-    line.style.top = "0";
-    line.style.left = "-24px";
-    line.style.width = "2px";
-    line.style.height = "100%";
-    line.style.pointerEvents = "none";
-    line.style.background = isTodayHighlight
-      ? "rgba(245, 242, 235, 0.72)"
-      : "rgba(25, 56, 42, 0.28)";
-    line.style.boxShadow = isTodayHighlight
-      ? "0 0 8px rgba(245, 242, 235, 0.75)"
-      : "0 0 6px rgba(255, 255, 255, 0.9)";
-    line.style.animation = "dailywordTinyLineMove 3.2s linear infinite";
-    btn.appendChild(line);
-  }
-
-  btn.addEventListener("pointerdown", () => {
-    btn.style.transform = "translateY(3px)";
-    btn.style.boxShadow = pressShadow;
-  });
-
-  const release = () => {
-    btn.style.transform = "translateY(0)";
-    btn.style.boxShadow = restShadow;
-  };
-
-  btn.addEventListener("pointerup", release);
-  btn.addEventListener("pointerleave", release);
-}
-
-function decorateStaticButtons() {
-  document.querySelectorAll("button").forEach(btn => {
-    if (!btn.classList.contains("nov-verse-button")) {
-      apply3DButtonStyle(btn, true);
-    }
-  });
-}
-
 const verses = [
   {
     ref: 'Philippians 4:13',
@@ -244,17 +152,16 @@ function displayVerse(verse) {
         <button type="button"
           class="related-verse-button"
           data-related-index="${index}"
-          style="display:block;width:100%;text-align:left;padding:10px;color:#94713c;">
+          style="display:block;width:100%;text-align:left;padding:10px;border-radius:10px;border:1px solid #d8e2da;background:#ffffff;color:#94713c;font-family:inherit;font-weight:600;cursor:pointer;">
           ${ref} — සම්පූර්ණ පදය බලන්න
         </button>
-        <div style="display:none;margin-top:10px;line-height:1.8;color:#647067;">
+        <div style="display:none;margin-top:8px;line-height:1.8;color:#647067;">
           ${desc}
         </div>
       </div>
     `).join('');
 
     relatedEl.querySelectorAll('.related-verse-button').forEach(button => {
-      apply3DButtonStyle(button, false);
       button.addEventListener('click', () => {
         const verseText = button.nextElementSibling;
         const isHidden = verseText.style.display === 'none';
@@ -302,7 +209,15 @@ if (novemberList) {
   const backButton = document.createElement('button');
   backButton.type = 'button';
   backButton.textContent = '← නැවත පද ලැයිස්තුවට';
-  apply3DButtonStyle(backButton, true);
+  backButton.style.fontFamily = 'inherit';
+  backButton.style.fontWeight = '600';
+  backButton.style.borderRadius = '10px';
+  backButton.style.padding = '10px 14px';
+  backButton.style.border = 'none';
+  backButton.style.background = '#19382a';
+  backButton.style.color = '#f5f2eb';
+  backButton.style.cursor = 'pointer';
+
   backButton.addEventListener('click', () => {
     verseDetail.style.display = 'none';
     novemberList.style.display = '';
@@ -318,21 +233,21 @@ if (novemberList) {
 
   novemberList.innerHTML = novPlan.map((verse, index) => {
     const dayNum = index + 20;
+    const isTodayBtn = dayNum === currentNovDay;
+    const bg = isTodayBtn ? '#19382a' : '#ffffff';
+    const fg = isTodayBtn ? '#f5f2eb' : '#19382a';
     return `
       <button type="button"
         class="nov-verse-button"
         data-index="${index}"
         data-day="${dayNum}"
-        style="display:block;width:100%;text-align:left;margin-bottom:12px;padding:14px 16px;cursor:pointer;">
+        style="display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border-radius:12px;border:1px solid #d8e2da;background:${bg};color:${fg};font-family:inherit;font-weight:600;cursor:pointer;">
         November ${dayNum} — ${verse.ref}
       </button>
     `;
   }).join('');
 
   novemberList.querySelectorAll('.nov-verse-button').forEach(button => {
-    const isTodayBtn = Number(button.dataset.day) === currentNovDay;
-    apply3DButtonStyle(button, isTodayBtn);
-
     button.addEventListener('click', () => {
       const verse = novPlan[Number(button.dataset.index)];
       if (!verse) return;
@@ -381,12 +296,11 @@ function renderFavorites() {
   element.innerHTML = favorites.map(verse => `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff;border:1px solid #d8e2da;border-radius:12px;padding:12px;margin-bottom:8px;">
       <span><strong>${verse.ref}</strong><br>${verse.si}</span>
-      <button type="button" data-ref="${verse.ref}">Remove</button>
+      <button type="button" data-ref="${verse.ref}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#19382a;color:#f5f2eb;cursor:pointer;">Remove</button>
     </div>
   `).join('');
 
   element.querySelectorAll('button').forEach(button => {
-    apply3DButtonStyle(button, true);
     button.addEventListener('click', () => {
       const updated = getFavorites().filter(
         verse => verse.ref !== button.dataset.ref
@@ -646,12 +560,11 @@ function renderCustomVersesManagerList() {
         ${item.si}<br>
         <small style="color:#647067;">${item.en || ''}</small>
       </span>
-      <button type="button" class="delete-custom-verse-btn" data-id="${item.id}">Delete</button>
+      <button type="button" class="delete-custom-verse-btn" data-id="${item.id}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#19382a;color:#f5f2eb;cursor:pointer;">Delete</button>
     </div>
   `).join('');
 
   container.querySelectorAll('.delete-custom-verse-btn').forEach(btn => {
-    apply3DButtonStyle(btn, true);
     btn.addEventListener('click', async () => {
       const docId = btn.dataset.id;
       if (!docId) return;
@@ -795,7 +708,6 @@ function setupAdminPanel() {
   });
 }
 
-decorateStaticButtons();
 setupAdminPanel();
 startLiveCustomVersesSync();
 renderFavorites();

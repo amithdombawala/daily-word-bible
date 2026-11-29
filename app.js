@@ -153,7 +153,7 @@ function displayVerse(verse) {
           class="related-verse-button"
           data-related-index="${index}"
           style="display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid #d5dfd8;background:#f3f7f4;color:#172d22;font-family:inherit;font-weight:600;cursor:pointer;">
-          ${ref} — සම්පූර්ණ පදය බලන්න
+          ${ref} — පදයේ අදහස / පදය බලන්න
         </button>
         <div style="display:none;margin-top:8px;padding:10px 14px;border-radius:12px;background:#eef3ef;line-height:1.8;color:#3d5448;">
           ${desc}
@@ -167,8 +167,8 @@ function displayVerse(verse) {
         const isHidden = verseText.style.display === 'none';
         verseText.style.display = isHidden ? 'block' : 'none';
         button.textContent = button.textContent.replace(
-          isHidden ? 'සම්පූර්ණ පදය බලන්න' : 'පදය සඟවන්න',
-          isHidden ? 'පදය සඟවන්න' : 'සම්පූර්ණ පදය බලන්න'
+          isHidden ? 'පදයේ අදහස / පදය බලන්න' : 'පදය සඟවන්න',
+          isHidden ? 'පදය සඟවන්න' : 'පදයේ අදහස / පදය බලන්න'
         );
       });
     });
@@ -297,14 +297,14 @@ function renderFavorites() {
 
   if (!favorites.length) {
     element.innerHTML =
-      '<div style="color:#52695c;font-size:13px">No saved verses yet.</div>';
+      '<div style="color:#52695c;font-size:13px">තවම සුරැකි පද නැත. · No saved verses yet.</div>';
     return;
   }
 
   element.innerHTML = favorites.map(verse => `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff;border:1px solid #d5dfd8;border-radius:12px;padding:12px;margin-bottom:8px;">
       <span><strong>${verse.ref}</strong><br>${verse.si}</span>
-      <button type="button" data-ref="${verse.ref}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#1d3b2b;color:#f5f2eb;cursor:pointer;">Remove</button>
+      <button type="button" data-ref="${verse.ref}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#1d3b2b;color:#f5f2eb;cursor:pointer;">ඉවත් කරන්න · Remove</button>
     </div>
   `).join('');
 
@@ -324,7 +324,7 @@ document.getElementById('save')?.addEventListener('click', () => {
   const favorites = getFavorites();
 
   if (favorites.some(verse => verse.ref === targetVerse.ref)) {
-    toast('This verse is already saved');
+    toast('මෙම පදය දැනටමත් සුරකින ලදී · Already saved');
     return;
   }
 
@@ -336,7 +336,7 @@ document.getElementById('save')?.addEventListener('click', () => {
 
   localStorage.setItem('dailyword-favorites', JSON.stringify(favorites));
   renderFavorites();
-  toast('Verse saved to favorites');
+  toast('පදය සුරකින ලදී · Verse saved');
 });
 
 document.getElementById('share')?.addEventListener('click', async () => {
@@ -352,9 +352,9 @@ document.getElementById('share')?.addEventListener('click', async () => {
   } else {
     try {
       await navigator.clipboard.writeText(text);
-      toast('Verse copied to clipboard');
+      toast('පදය copy කරන ලදී · Copied to clipboard');
     } catch {
-      toast('Unable to share');
+      toast('Share කළ නොහැක');
     }
   }
 });
@@ -438,7 +438,10 @@ async function loadReflectionHistory() {
     saveReflectionButton.insertAdjacentElement('afterend', historyElement);
   }
 
-  historyElement.innerHTML = '<h3>Reflection History</h3>';
+  historyElement.innerHTML = `
+    <h3 style="margin:0 0 4px;color:#172d22;">මෙනෙහි කිරීම් ඉතිහාසය · Reflection History</h3>
+    <div style="font-size:0.88rem;color:#52695c;margin-bottom:10px;">ඔබ කලින් සුරකින ලද පෞද්ගලික සටහන්</div>
+  `;
 
   try {
     const user = await connectFirebase();
@@ -447,7 +450,7 @@ async function loadReflectionHistory() {
     const snapshot = await getDocs(historyQuery);
 
     if (snapshot.empty) {
-      historyElement.innerHTML += '<p>No saved reflections yet.</p>';
+      historyElement.innerHTML += '<p style="color:#52695c;">තවම සුරැකි සටහන් නැත. · No saved reflections yet.</p>';
       return;
     }
 
@@ -462,14 +465,14 @@ async function loadReflectionHistory() {
       entry.style.background = '#ffffff';
 
       const heading = document.createElement('strong');
-      heading.textContent = data.verseRef || 'Saved reflection';
+      heading.textContent = data.verseRef || 'සුරැකි සටහන · Saved reflection';
 
       const paragraph = document.createElement('p');
       paragraph.textContent = data.reflection || '';
 
       const deleteButton = document.createElement('button');
       deleteButton.type = 'button';
-      deleteButton.textContent = 'Delete';
+      deleteButton.textContent = 'මකන්න · Delete';
       deleteButton.style.backgroundColor = '#1d3b2b';
       deleteButton.style.color = '#f5f2eb';
       deleteButton.style.border = 'none';
@@ -483,11 +486,11 @@ async function loadReflectionHistory() {
         try {
           await deleteReflectionFromFirebase(item.id);
           localStorage.removeItem('dailyword-reflection-' + (data.verseRef || ''));
-          toast('Reflection deleted');
+          toast('සටහන මකන ලදී · Reflection deleted');
           await loadReflectionHistory();
         } catch (error) {
           console.error('Could not delete reflection:', error);
-          toast('Unable to delete reflection');
+          toast('සටහන මැකිය නොහැක · Unable to delete reflection');
         }
       });
 
@@ -496,7 +499,7 @@ async function loadReflectionHistory() {
     });
   } catch (error) {
     console.error('Could not load reflection history:', error);
-    historyElement.innerHTML += '<p>Unable to load reflection history.</p>';
+    historyElement.innerHTML += '<p style="color:#52695c;">ඉතිහාසය load කළ නොහැක. · Unable to load reflection history.</p>';
   }
 }
 
@@ -508,11 +511,11 @@ saveReflectionButton?.addEventListener('click', async () => {
 
   try {
     await saveReflectionToFirebase(targetRef, value);
-    toast('Reflection saved');
+    toast('සටහන සුරකින ලදී · Reflection saved');
     await loadReflectionHistory();
   } catch (error) {
     console.error('Could not save reflection:', error);
-    toast('Saved locally; cloud sync failed');
+    toast('Local වල සුරැකුණා; cloud sync අසාර්ථකයි');
   }
 });
 

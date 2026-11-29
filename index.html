@@ -8,9 +8,19 @@
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef4ef;color:#19382a;line-height:1.65;padding:20px 14px 64px;">
   <main style="max-width:780px;margin:0 auto;">
-    <header style="background:#19382a;color:#f5f2eb;border:1px solid #12291f;border-radius:18px;padding:20px;margin-bottom:18px;">
-      <h1 style="margin-top:0;color:#f5f2eb;">Daily Word</h1>
-      <div id="date" style="color:#c8ddd0;font-size:0.95rem;"></div>
+    <header style="background:#19382a;color:#f5f2eb;border:1px solid #12291f;border-radius:18px;padding:20px;margin-bottom:18px;display:flex;align-items:center;gap:14px;">
+      <div style="width:52px;height:52px;border-radius:14px;background:#244e3b;border:1px solid #f5c842;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M6 8.5C6 7.1 7.1 6 8.5 6H15V26H8.5C7.1 26 6 24.9 6 23.5V8.5Z" stroke="#f5c842" stroke-width="2"/>
+          <path d="M26 8.5C26 7.1 24.9 6 23.5 6H17V26H23.5C24.9 26 26 24.9 26 23.5V8.5Z" stroke="#f5c842" stroke-width="2"/>
+          <circle cx="16" cy="12" r="2.2" fill="#f5c842"/>
+        </svg>
+      </div>
+      <div>
+        <h1 style="margin:0;color:#f5f2eb;font-size:1.55rem;">Daily Word</h1>
+        <div id="yellowLine" style="color:#f5c842;font-size:0.95rem;font-weight:600;margin-top:2px;">දෛනික දේව වචනය · Daily Word of Hope &amp; Guidance</div>
+        <div id="date" style="color:#c8ddd0;font-size:0.88rem;margin-top:2px;"></div>
+      </div>
     </header>
 
     <section style="background:#f9fcf9;border:1px solid #b9d0c0;border-radius:18px;padding:20px;margin-bottom:18px;" aria-live="polite">

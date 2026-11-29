@@ -108,7 +108,7 @@ const november2026 = {
 const novPlan = [
   { ref: 'යෙසායා 6:8 / Isaiah 6:8', si: 'එවිට: මම කවරෙකු යවම්ද? අප උදෙසා යන්නේ කවුදැයි කියන්නා වූ ස්වාමීන්වහන්සේගේ හඬ මට ඇසුණේය. මමද: මෙන්න මම මෙහිය; මා යැවුව මැනවයි කීමි.', en: 'Then I heard the Lord ask whom to send, and I answered, "Here I am; send me."', meaningSi: 'දෙවියන්වහන්සේගේ කැඳවීමට කැමැත්තෙන් ප්‍රතිචාර දක්වා සේවයට සූදානම් වීම.', meaningEn: 'Respond willingly to God’s call and be ready to serve.', related: [['Exodus 3:10', 'දෙවියන්වහන්සේ මෝසෙස්ව යැවූ සේක.'], ['1 Samuel 3:10', 'කතා කළ මැනව; ඔබගේ සේවකයා අසයි.']] },
   { ref: 'කොලොස්සි 4:5–6 / Colossians 4:5-6', si: '5 නුඹලා ප්‍රස්තාව අල්ලාගනිමින්, පිටත සිටින්නන් කෙරෙහි ප්‍රඥාවෙන් ක්‍රියාකරන්න. 6 නුඹලා එකිනෙකාට උත්තරදිය යුතු කෙසේදැයි දැනගන්නා පිණිස, නුඹලාගේ කථාව නිතරම ලුණෙන් රසවත්වූ, අනුග්‍රහයෙන් යුක්තවූ කථාවක් වේවා.', en: 'Act wisely toward outsiders, make the most of every opportunity, and let your speech always be gracious.', meaningSi: 'අන් අය සමඟ ප්‍රඥාවෙන් හා කරුණාවෙන් හැසිරෙන්න.', meaningEn: 'Live wisely and speak to others with grace and kindness.', related: [['Ephesians 5:15-16', 'ප්‍රඥාවෙන් ජීවත් වී කාලය ප්‍රයෝජනයට ගන්න.'], ['Proverbs 15:1', 'මෘදු පිළිතුර කෝපය පහ කරයි.']] },
-  { ref: 'මතෙව් 9:37-38 / Matthew 9:37-38', si: '37 එවිට උන්වහන්සේ තමන් ගෝලයන්ට කථාකොට: ගොයම නම් බොහෝය, නුමුත් ගොවියෝ ස්වල්ප දෙනෙක්ය. 38 එබැවින් තමන් ගොයම් කැපීමට ගොවියන් එවන ලෙස ගොයමේ ස්වාමියාට යාච්ඤාකරන්නැයි කීසේක.', en: 'The harvest is plentiful, but the workers are few; pray to the Lord of the harvest to send out workers.', meaningSi: 'ශුභාරංචිය අවශ්‍ය අය වෙනුවෙන් යාච්ඤා කරන්න.', meaningEn: 'Pray for those who need the good news and for willing workers.', related: [['Luke 10:2', 'අස්වැන්නට සේවකයන් එවන ලෙස යාච්ඤා කරන්න.'], ['John 4:35', 'අස්වැන්න සඳහා ඇස් ඔසවා බලන්න.']] },
+  { ref: 'මතෙව් 9:37-38 / Matthew 9:37-38', si: '37 එවිට උන්වහන්සේ තමන් ගෝලයන්ට කථාකොට: ගොයම නම් බොහෝය, නුමුත් ගොවියෝ ස්වල්ප දෙනෙක්ය. 38 එබැවින් තමන් ගොයම් කැපීමට ගොවියන් එවන ලෙස ගොයමේ ස්වාමීන්වහන්සේට යාච්ඤාකරන්නැයි කීසේක.', en: 'The harvest is plentiful, but the workers are few; pray to the Lord of the harvest to send out workers.', meaningSi: 'ශුභාරංචිය අවශ්‍ය අය වෙනුවෙන් යාච්ඤා කරන්න.', meaningEn: 'Pray for those who need the good news and for willing workers.', related: [['Luke 10:2', 'අස්වැන්නට සේවකයන් එවන ලෙස යාච්ඤා කරන්න.'], ['John 4:35', 'අස්වැන්න සඳහා ඇස් ඔසවා බලන්න.']] },
   { ref: 'ක්‍රියා 13:47 / Acts 13:47', si: 'මක්නිසාද ස්වාමීන්වහන්සේ අපට මෙසේ අණකළසේක, කෙසේදයත්: නුඹ පොළොවේ සීමා දක්වා ගැළවීම වන පිණිස අන්‍යජාතීන්ට නුඹ එළියක් කොට තැබුවෙමියි කියා තිබේයයි කීවෝය.', en: 'I have made you a light for the nations so that salvation may reach to the ends of the earth.', meaningSi: 'දෙවියන්වහන්සේගේ ගැළවීමේ පණිවිඩය බෙදාගන්න.', meaningEn: 'Share God’s message of salvation with people everywhere.', related: [['Isaiah 49:6', 'ජාතීන්ට ආලෝකයක් වීමේ කැඳවීම.'], ['Matthew 28:19', 'සියලු ජාතීන් වෙත ගොස් ගෝලයන් කරන්න.']] },
   { ref: 'ක්‍රියා 1:8 / Acts 1:8', si: 'නුමුත් ශුද්ධාත්මයාණන්වහන්සේ නුඹලා කෙරෙහි පැමිණි කල නුඹලා බලය ලබන්නහුය. එවිට නුඹලා යෙරුසලමෙහිද මුළු යුදයෙහිද සමාරියෙහිද පොළොවේ සීමාව දක්වාද මාගේ සාක්ෂිකාරයෝ වන්නහුයයි කීසේක.', en: 'You will receive power when the Holy Spirit comes on you, and you will be my witnesses to the ends of the earth.', meaningSi: 'ශුද්ධාත්මයාණන්ගේ උපකාරයෙන් යේසුස්වහන්සේ ගැන සාක්ෂි දරන්න.', meaningEn: 'Witness for Jesus with the help of the Holy Spirit.', related: [['Matthew 28:19-20', 'ගෝලයන් කරන්න.'], ['2 Timothy 1:8', 'ස්වාමීන් ගැන සාක්ෂි දැරීමට ලජ්ජා නොවන්න.']] },
   { ref: 'රෝම 10:14-15 / Romans 10:14-15', si: '14 එසේ නම් ඔවුන් තමුන් විසින් අදහා නොගත්තාවූ කෙනෙකුට යාච්ඤාකරන්නේ කොහොමද? තමුන් නොඇසුවාවූ කෙනෙකු අදහන්නේ කොහොමද? දේශනාකරන්නෙකු නැතුව අසන්නේ කොහොමද? 15 සමහරු යවනු ලැබුවොත් මිස දේශනාකරන්නේ කොහොමද? මේ සම්බන්ධව: යහපත් දේ ගැන ශුභාරංචිය ගෙනෙන්නන්ගේ පාද කොපමණ අලංකාරද කියා ලියා තිබේ.', en: 'How can people believe without hearing, and how can they hear unless messengers are sent with good news?', meaningSi: 'අන් අයට ශුභාරංචිය ඇසීමට එය බෙදාගන්නා අය අවශ්‍යය.', meaningEn: 'People need to hear the good news.', related: [['Isaiah 52:7', 'සාමයේ ශුභාරංචිය ගෙන එන්නා.'], ['Mark 16:15', 'මුළු ලෝකයටම ශුභාරංචිය දේශනා කරන්න.']] },
@@ -621,23 +621,57 @@ function startLiveCustomVersesSync() {
   );
 }
 
+function isAdminRequestedByUrl() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('admin') === '1' || window.location.hash === '#admin';
+}
+
 function setupAdminPanel() {
+  const adminSection = document.getElementById('adminSection');
+  const openAdminBtn = document.getElementById('openAdminPortalBtn');
   const emailInput = document.getElementById('adminEmail');
   const passInput = document.getElementById('adminPassword');
   const loginBtn = document.getElementById('adminLoginBtn');
   const logoutBtn = document.getElementById('adminLogoutBtn');
   const loginSection = document.getElementById('adminLoginSection');
   const editorSection = document.getElementById('adminEditorSection');
+  const loggedInUserEl = document.getElementById('adminLoggedInUser');
   const docxFileInput = document.getElementById('docxFileInput');
   const previewBox = document.getElementById('docxPreviewBox');
   const publishBtn = document.getElementById('publishDocxBtn');
 
+  let portalOpenedManually = isAdminRequestedByUrl();
+  let currentIsAdmin = false;
+
+  function updateAdminVisibility() {
+    if (!adminSection) return;
+    const shouldShowSection = currentIsAdmin || portalOpenedManually;
+    adminSection.style.display = shouldShowSection ? 'block' : 'none';
+
+    if (loginSection) loginSection.style.display = currentIsAdmin ? 'none' : 'block';
+    if (editorSection) editorSection.style.display = currentIsAdmin ? 'block' : 'none';
+  }
+
+  openAdminBtn?.addEventListener('click', () => {
+    portalOpenedManually = true;
+    updateAdminVisibility();
+    adminSection?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#admin') {
+      portalOpenedManually = true;
+      updateAdminVisibility();
+    }
+  });
+
   onAuthStateChanged(auth, user => {
-    const isAdmin = Boolean(
-      user && !user.isAnonymous && ADMIN_EMAILS.includes((user.email || '').toLowerCase())
-    );
-    if (loginSection) loginSection.style.display = isAdmin ? 'none' : 'block';
-    if (editorSection) editorSection.style.display = isAdmin ? 'block' : 'none';
+    const email = (user?.email || '').toLowerCase();
+    currentIsAdmin = Boolean(user && !user.isAnonymous && ADMIN_EMAILS.includes(email));
+    if (loggedInUserEl) {
+      loggedInUserEl.textContent = currentIsAdmin ? `Admin: ${user.email}` : '';
+    }
+    updateAdminVisibility();
   });
 
   loginBtn?.addEventListener('click', async () => {
@@ -648,7 +682,13 @@ function setupAdminPanel() {
       return;
     }
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      const signedInEmail = (cred.user?.email || '').toLowerCase();
+      if (!ADMIN_EMAILS.includes(signedInEmail)) {
+        await signOut(auth);
+        toast('This email is not authorized as Admin');
+        return;
+      }
       toast('Admin logged in');
     } catch (err) {
       console.error('Admin login failed:', err);
@@ -659,6 +699,7 @@ function setupAdminPanel() {
   logoutBtn?.addEventListener('click', async () => {
     try {
       await signOut(auth);
+      portalOpenedManually = false;
       toast('Admin logged out');
     } catch (err) {
       console.error('Logout error:', err);
@@ -682,14 +723,18 @@ function setupAdminPanel() {
 
     if (previewBox) {
       previewBox.innerHTML =
-        `<strong>${extractedDocxLines.length} lines found:</strong><br>` +
+        `<strong>${extractedDocxLines.length} lines found in "${file.name}":</strong><br>` +
         extractedDocxLines.slice(0, 6).map(l => `• ${l}`).join('<br>');
     }
   });
 
   publishBtn?.addEventListener('click', async () => {
+    if (!currentIsAdmin) {
+      toast('Admin login required');
+      return;
+    }
     if (!extractedDocxLines.length) {
-      toast('Select a .docx file first');
+      toast('Select a .docx Word file first');
       return;
     }
 

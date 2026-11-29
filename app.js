@@ -33,7 +33,7 @@ const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
 
-const ADMIN_EMAILS = ["admin@dailyword.app"];
+const ADMIN_EMAILS = ["admin@dailyword.app","amithdombawala@gmail.com"];
 const CUSTOM_VERSES_CACHE_KEY = "dailyword-custom-verses-cache";
 
 const verses = [

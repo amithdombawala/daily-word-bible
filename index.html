@@ -6,20 +6,6 @@
   <meta name="theme-color" content="#19382a" />
   <title>Daily Word</title>
 </head>
-  <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#19382a" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Daily Word</title>
-</head>
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js");
-    }
-  </script>
-</body>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f5f2eb;color:#19382a;line-height:1.65;padding:20px 14px 64px;">
   <main style="max-width:780px;margin:0 auto;">
     <header style="background:#faf9f4;border:1px solid #d8e2da;border-radius:18px;padding:20px;margin-bottom:18px;">
@@ -35,8 +21,8 @@
       <p id="meaningEn" style="color:#647067;"></p>
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
-        <button type="button" id="save">Save Verse</button>
-        <button type="button" id="share">Share Verse</button>
+        <button type="button" id="save" style="font-family:inherit;font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer;background:#19382a;color:#f5f2eb;border:none;">Save Verse</button>
+        <button type="button" id="share" style="font-family:inherit;font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer;background:#19382a;color:#f5f2eb;border:none;">Share Verse</button>
       </div>
     </section>
 
@@ -53,7 +39,7 @@
     <section style="background:#faf9f4;border:1px solid #d8e2da;border-radius:18px;padding:20px;margin-bottom:18px;">
       <h2 style="margin-top:0;">Personal Reflection</h2>
       <textarea id="reflection" rows="4" placeholder="Write your reflection for this verse..." style="width:100%;box-sizing:border-box;font-family:inherit;border:1px solid #d8e2da;border-radius:12px;padding:11px 12px;background:#ffffff;color:#19382a;margin-bottom:10px;"></textarea>
-      <button type="button" id="saveReflection">Save Reflection</button>
+      <button type="button" id="saveReflection" style="font-family:inherit;font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer;background:#19382a;color:#f5f2eb;border:none;">Save Reflection</button>
     </section>
 
     <section style="background:#faf9f4;border:1px solid #d8e2da;border-radius:18px;padding:20px;margin-bottom:18px;">
@@ -71,12 +57,12 @@
         <label for="adminPassword">Admin Password</label>
         <input type="password" id="adminPassword" placeholder="Enter password" autocomplete="current-password" style="width:100%;box-sizing:border-box;font-family:inherit;border:1px solid #d8e2da;border-radius:12px;padding:11px 12px;background:#ffffff;color:#19382a;margin-bottom:10px;" />
 
-        <button type="button" id="adminLoginBtn">Admin Login</button>
+        <button type="button" id="adminLoginBtn" style="font-family:inherit;font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer;background:#19382a;color:#f5f2eb;border:none;">Admin Login</button>
       </div>
 
       <div id="adminEditorSection" style="display:none;">
         <div style="margin-bottom:14px;">
-          <button type="button" id="adminLogoutBtn">Logout</button>
+          <button type="button" id="adminLogoutBtn" style="font-family:inherit;font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer;background:#19382a;color:#f5f2eb;border:none;">Logout</button>
         </div>
 
         <label for="docxFileInput">Upload Sinhala Verses (.docx)</label>
@@ -84,7 +70,7 @@
 
         <div id="docxPreviewBox" style="margin-bottom:12px;font-size:0.9rem;color:#647067;"></div>
 
-        <button type="button" id="publishDocxBtn">Translate &amp; Publish</button>
+        <button type="button" id="publishDocxBtn" style="font-family:inherit;font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer;background:#19382a;color:#f5f2eb;border:none;">Translate &amp; Publish</button>
 
         <h3 style="margin-top:20px;">Published Custom Verses</h3>
         <div id="customVersesList"></div>

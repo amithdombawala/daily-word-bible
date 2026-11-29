@@ -6,6 +6,20 @@
   <meta name="theme-color" content="#19382a" />
   <title>Daily Word</title>
 </head>
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#19382a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Daily Word</title>
+</head>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+</body>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f5f2eb;color:#19382a;line-height:1.65;padding:20px 14px 64px;">
   <main style="max-width:780px;margin:0 auto;">
     <header style="background:#faf9f4;border:1px solid #d8e2da;border-radius:18px;padding:20px;margin-bottom:18px;">

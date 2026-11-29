@@ -39,10 +39,10 @@ const CUSTOM_VERSES_CACHE_KEY = "dailyword-custom-verses-cache";
 const verses = [
   {
     ref: 'Philippians 4:13',
-    si: 'ක්‍රිස්තුස්වහන්සේ දෙන ශක්තිය තුළින් අභියෝග හමුවේ ඉදිරියට යාමට හැකියාව ලැබේ.',
-    en: 'Strength is found through Christ to face every situation.',
-    meaningSi: 'අපගේ ශක්තිය අප තුළින් පමණක් නොව දෙවියන්වහන්සේගේ උපකාරයෙන් ලැබෙන බව සිහි කරන්න.',
-    meaningEn: 'Our strength is not self-made; it is renewed through trust and reliance on God.',
+    si: 'මා ශක්තිමත් කරන ක්‍රිස්තුස්වහන්සේ තුළින් මට සියල්ල කළ හැකිය.',
+    en: 'I can do all things through Christ which strengtheneth me.',
+    meaningSi: 'අපගේ ශක්තිය අප තුළින් පමණක් නොව ක්‍රිස්තුස්වහන්සේ තුළින් ලැබේ. අභියෝග හමුවේ තනිවම නොසිට උන්වහන්සේගේ උපකාරය විශ්වාස කරන්න.',
+    meaningEn: 'Our strength does not come only from ourselves. Through Christ, we can face challenges with courage and trust.',
     related: [
       ['Isaiah 40:31', 'දෙවියන්වහන්සේ කෙරෙහි බලා සිටින අයට අලුත් ශක්තිය ලැබේ.'],
       ['Psalm 28:7', 'ස්වාමීන්වහන්සේ අපගේ ශක්තිය සහ පලිහය.'],
@@ -51,10 +51,10 @@ const verses = [
   },
   {
     ref: 'Proverbs 3:5',
-    si: 'ඔබගේම අවබෝධය මත පමණක් රඳා නොසිට මුළු හදවතින්ම ස්වාමීන්වහන්සේ කෙරෙහි විශ්වාස කරන්න.',
-    en: 'Trust in the Lord with all your heart and do not lean only on your own understanding.',
-    meaningSi: 'සෑම දෙයක්ම පැහැදිලි නැති අවස්ථාවලදීත් දෙවියන්වහන්සේගේ මඟපෙන්වීම කෙරෙහි විශ්වාසය තබන්න.',
-    meaningEn: 'Even when the path ahead is uncertain, trusting God brings steady direction.',
+    si: 'ඔබගේ මුළු හදවතින්ම ස්වාමීන්වහන්සේ කෙරෙහි විශ්වාස කරන්න; ඔබගේම අවබෝධය මත පමණක් රඳා නොසිටින්න.',
+    en: 'Trust in the LORD with all thine heart; and lean not unto thine own understanding.',
+    meaningSi: 'සෑම දෙයක්ම අපට පැහැදිලි නොවන අවස්ථාවලදීත් දෙවියන්වහන්සේ කෙරෙහි විශ්වාසය තබන්න.',
+    meaningEn: 'When life is unclear, trust God beyond what you can understand.',
     related: [
       ['Proverbs 3:6', 'ඔබගේ සියලු මාර්ගවල උන්වහන්සේ පිළිගන්න.'],
       ['Psalm 37:5', 'ඔබගේ මාර්ගය ස්වාමීන්වහන්සේට භාර දෙන්න.'],
@@ -63,26 +63,26 @@ const verses = [
   },
   {
     ref: 'Matthew 11:28',
-    si: 'වෙහෙසට පත්ව බර උසුලන සැමට විවේකය සහ සැනසීම ලැබේ.',
-    en: 'Rest and relief are offered to all who are weary and burdened.',
-    meaningSi: 'සිතේ බර සහ වෙහෙස තනිවම දරාගැනීමට වඩා විවේකය හා සාමය සොයන්න.',
-    meaningEn: 'You do not have to carry heavy burdens alone; rest is available for your spirit.',
+    si: 'වෙහෙසට පත්ව බර උසුලන සියල්ලෙනි, මා වෙත එන්න; මම ඔබට විවේකය දෙන්නෙමි.',
+    en: 'Come unto me, all ye that labour and are heavy laden, and I will give you rest.',
+    meaningSi: 'ඔබගේ සිතේ බර, වෙහෙස සහ කනස්සල්ල තනිවම දරාගැනීමට අවශ්‍ය නැත. යේසුස්වහන්සේ වෙත පැමිණ විවේකය ලබන්න.',
+    meaningEn: 'You do not have to carry every burden alone; rest is offered to your heart.',
     related: [
       ['Psalm 55:22', 'ඔබගේ බර ස්වාමීන්වහන්සේ මත තබන්න.'],
       ['1 Peter 5:7', 'ඔබගේ සියලු කනස්සල්ල උන්වහන්සේ මත තබන්න.'],
-      ['John 14:27', 'සාමය දීමේ පොරොන්දුව.']
+      ['John 14:27', 'යේසුස්වහන්සේ තම සාමය අපට දෙන සේක.']
     ]
   },
   {
     ref: 'Psalm 23:1',
-    si: 'ස්වාමීන්වහන්සේ එඬේරෙකු මෙන් රැකබලා ගන්නා බැවින් කිසි අඩුවක් නොවේ.',
-    en: 'With the Lord caring like a shepherd, nothing essential is lacking.',
-    meaningSi: 'එඬේරෙකු රැළ රැකබලා ගන්නා සේ දෙවියන්වහන්සේගේ රැකවරණය සහ මඟපෙන්වීම ලැබේ.',
-    meaningEn: 'Like a shepherd guiding the flock, God provides care, protection, and direction.',
+    si: 'ස්වාමීන්වහන්සේ මාගේ එඬේරාය; මට කිසි අඩුවක් නොවන්නේය.',
+    en: 'The LORD is my shepherd; I shall not want.',
+    meaningSi: 'එඬේරෙකු තම බැටළුවන් රැකබලා ගන්නා සේ දෙවියන්වහන්සේ අපගේ මඟපෙන්වීම සහ රැකවරණය සපයන සේක.',
+    meaningEn: 'Like a shepherd caring for sheep, God guides, protects, and provides.',
     related: [
-      ['John 10:11', 'යහපත් එඬේරාගේ රැකවරණය.'],
+      ['John 10:11', 'යේසුස්වහන්සේ යහපත් එඬේරාය.'],
       ['Psalm 34:10', 'ස්වාමීන්වහන්සේ සොයන අයට යහපත් දේවලින් අඩුවක් නොවේ.'],
-      ['Isaiah 40:11', 'මෘදු ලෙස රැකබලා ගැනීමේ පොරොන්දුව.']
+      ['Isaiah 40:11', 'උන්වහන්සේ තම රැළ මෘදු ලෙස රැකබලා ගන්නා සේක.']
     ]
   }
 ];
@@ -106,20 +106,35 @@ const november2026 = {
 };
 
 const novPlan = [
-  { ref: 'යෙසායා 6:8 / Isaiah 6:8', si: 'දෙවියන්වහන්සේගේ කැඳවීමට කැමැත්තෙන් ඉදිරිපත් වීමේ ආකල්පය.', en: 'Willingness to answer the call to serve.', meaningSi: 'දෙවියන්වහන්සේගේ කැඳවීමට කැමැත්තෙන් ප්‍රතිචාර දක්වා සේවයට සූදානම් වීම.', meaningEn: 'Respond willingly to God’s call and be ready to serve.', related: [['Exodus 3:10', 'කැඳවීම සහ යැවීම.'], ['1 Samuel 3:10', 'සවන් දීමට සූදානම් වීම.']] },
-  { ref: 'කොලොස්සි 4:5–6 / Colossians 4:5-6', si: 'ප්‍රඥාවෙන් හා කරුණාවෙන් යුත් හැසිරීම හා කතාව.', en: 'Walking in wisdom and speaking with grace.', meaningSi: 'අන් අය සමඟ ප්‍රඥාවෙන් හා කරුණාවෙන් හැසිරෙන්න.', meaningEn: 'Live wisely and speak to others with grace and kindness.', related: [['Ephesians 5:15-16', 'ප්‍රඥාවෙන් ජීවත් වී කාලය ප්‍රයෝජනයට ගන්න.'], ['Proverbs 15:1', 'මෘදු පිළිතුර කෝපය පහ කරයි.']] },
-  { ref: 'මතෙව් 9:37-38 / Matthew 9:37-38', si: 'අස්වැන්න බොහෝ වුවත් සේවකයන් ස්වල්ප වීම ගැන යාච්ඤා කිරීම.', en: 'Praying for laborers for a plentiful harvest.', meaningSi: 'ශුභාරංචිය අවශ්‍ය අය වෙනුවෙන් යාච්ඤා කරන්න.', meaningEn: 'Pray for those who need the good news and for willing workers.', related: [['Luke 10:2', 'සේවකයන් එවන ලෙස යාච්ඤා කිරීම.'], ['John 4:35', 'අස්වැන්න දෙස බැලීම.']] },
-  { ref: 'ක්‍රියා 13:47 / Acts 13:47', si: 'ජාතීන් අතර ගැළවීමේ ආලෝකයක් ලෙස සිටීම.', en: 'Being a light of salvation among the nations.', meaningSi: 'දෙවියන්වහන්සේගේ ගැළවීමේ පණිවිඩය බෙදාගන්න.', meaningEn: 'Share God’s message of salvation with people everywhere.', related: [['Isaiah 49:6', 'ජාතීන්ට ආලෝකයක් වීම.'], ['Matthew 28:19', 'ගෝලයන් කිරීමේ කැඳවීම.']] },
-  { ref: 'ක්‍රියා 1:8 / Acts 1:8', si: 'ශුද්ධාත්මයාණන්ගේ බලයෙන් සාක්ෂි දැරීම.', en: 'Receiving power through the Holy Spirit to bear witness.', meaningSi: 'ශුද්ධාත්මයාණන්ගේ උපකාරයෙන් සාක්ෂි දරන්න.', meaningEn: 'Witness with the help of the Holy Spirit.', related: [['Matthew 28:19-20', 'ගෝලයන් කිරීම.'], ['2 Timothy 1:8', 'සාක්ෂි දැරීමේ ධෛර්යය.']] },
-  { ref: 'රෝම 10:14-15 / Romans 10:14-15', si: 'පණිවිඩය ඇසීමට සහ බෙදාගැනීමට ඇති වැදගත්කම.', en: 'The importance of hearing and sharing the message.', meaningSi: 'අන් අයට පණිවිඩය ඇසීමට එය බෙදාගන්නා අය අවශ්‍යය.', meaningEn: 'People need to hear the message shared.', related: [['Isaiah 52:7', 'යහපත් පණිවිඩය ගෙන එන්නා.'], ['Mark 16:15', 'පණිවිඩය බෙදාගැනීම.']] },
-  { ref: '2 තිමෝති 4:2 / 2 Timothy 4:2', si: 'සෑම අවස්ථාවකම ඉවසීමෙන් හා ඉගැන්වීමෙන් වචනය බෙදාගැනීම.', en: 'Being ready with patience and instruction to share the word.', meaningSi: 'දෙවියන්වහන්සේගේ වචනය ඉවසීමෙන් හා ප්‍රේමයෙන් බෙදාගන්න.', meaningEn: 'Be ready to share the word with patience and love.', related: [['1 Peter 3:15', 'මෘදුකමින් පිළිතුරු දීම.'], ['Colossians 4:5-6', 'කරුණාවෙන් කතා කිරීම.']] },
-  { ref: 'ගීතාවලිය 96:3 / Psalm 96:3', si: 'සියලු ජනයා අතර මහිමය සහ ආශ්චර්ය ක්‍රියා ප්‍රකාශ කිරීම.', en: 'Declaring glory and wonderful works among all people.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත් ක්‍රියා අන් අය සමඟ බෙදාගන්න.', meaningEn: 'Share goodness and wonderful works with others.', related: [['Psalm 105:1', 'ස්වාමීන්වහන්සේගේ ක්‍රියා ප්‍රකාශ කිරීම.'], ['Mark 5:19', 'සිදු වූ යහපත් දේ පැවසීම.']] },
-  { ref: 'මතෙව් 5:14 / Matthew 5:14', si: 'ලෝකය තුළ ආලෝකයක් ලෙස පැවතීම.', en: 'Standing as a light in the world.', meaningSi: 'කරුණාව හා යහපත් ක්‍රියා තුළින් අන් අයට ආලෝකයක් වන්න.', meaningEn: 'Be a light to others through kindness and good deeds.', related: [['Matthew 5:16', 'යහපත් ක්‍රියා තුළින් ආලෝකය බැබළීම.'], ['Philippians 2:15', 'ලෝකය තුළ ආලෝකයන් ලෙස සිටීම.']] },
-  { ref: 'පිලිප්පි 2:14-15 / Philippians 2:14-15', si: 'මැසිවිලි හා විවාද නැතිව සාමයෙන් හා නිදොස්ව ක්‍රියා කිරීම.', en: 'Doing all things without grumbling or arguing.', meaningSi: 'ස්තුතිවන්තකම හා සාමය තෝරාගෙන අන් අයට ආදර්ශයක් වන්න.', meaningEn: 'Choose gratitude and peace instead of grumbling and arguments.', related: [['Colossians 3:23', 'සෑම දෙයක්ම හදවතින් කිරීම.'], ['Ephesians 4:29', 'ගොඩනඟන වචන කතා කිරීම.']] },
-  { ref: '1 පේත්‍රස් 2:9 / 1 Peter 2:9', si: 'තෝරාගත් සෙනඟක් ලෙස ආලෝකයේ ගුණාංග පෙන්වීම.', en: 'Reflecting the virtues of light as a chosen people.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත්කම ඔබගේ ජීවිතයෙන් පෙන්වන්න.', meaningEn: 'Let your life reflect goodness and gratitude.', related: [['Isaiah 43:21', 'ප්‍රශංසාව ප්‍රකාශ කිරීම.'], ['Ephesians 5:8', 'ආලෝකයේ දරුවන් ලෙස ජීවත් වීම.']] }
+  { ref: 'යෙසායා 6:8 / Isaiah 6:8', si: '“මම මෙහි සිටිමි; මා යවන්න” යනුවෙන් යෙසායා ප්‍රතිචාර දැක්වීය.', en: 'Then said I, Here am I; send me.', meaningSi: 'දෙවියන්වහන්සේගේ කැඳවීමට කැමැත්තෙන් ප්‍රතිචාර දක්වා සේවයට සූදානම් වීම.', meaningEn: 'Respond willingly to God’s call and be ready to serve.', related: [['Exodus 3:10', 'දෙවියන්වහන්සේ මෝසෙස්ව යැවූ සේක.'], ['1 Samuel 3:10', 'කතා කළ මැනව; ඔබගේ සේවකයා අසයි.']] },
+  { ref: 'කොලොස්සි 4:5–6 / Colossians 4:5-6', si: 'පිටස්තරයන් සමඟ ප්‍රඥාවෙන් හැසිරෙන්න; අවස්ථාව ප්‍රයෝජනයට ගන්න.', en: 'Walk in wisdom toward them that are without, redeeming the time.', meaningSi: 'අන් අය සමඟ ප්‍රඥාවෙන් හා කරුණාවෙන් හැසිරෙන්න.', meaningEn: 'Live wisely and speak to others with grace and kindness.', related: [['Ephesians 5:15-16', 'ප්‍රඥාවෙන් ජීවත් වී කාලය ප්‍රයෝජනයට ගන්න.'], ['Proverbs 15:1', 'මෘදු පිළිතුර කෝපය පහ කරයි.']] },
+  { ref: 'මතෙව් 9:37-38 / Matthew 9:37-38', si: 'අස්වැන්න බොහෝය, නමුත් සේවකයෝ ස්වල්පය.', en: 'The harvest truly is plenteous, but the labourers are few.', meaningSi: 'ශුභාරංචිය අවශ්‍ය අය වෙනුවෙන් යාච්ඤා කරන්න.', meaningEn: 'Pray for those who need the good news and for willing workers.', related: [['Luke 10:2', 'අස්වැන්නට සේවකයන් එවන ලෙස යාච්ඤා කරන්න.'], ['John 4:35', 'අස්වැන්න සඳහා ඇස් ඔසවා බලන්න.']] },
+  { ref: 'ක්‍රියා 13:47 / Acts 13:47', si: 'මම ඔබව ජාතීන්ට ආලෝකයක් ලෙස තැබුවෙමි.', en: 'I have set thee to be a light of the Gentiles.', meaningSi: 'දෙවියන්වහන්සේගේ ගැළවීමේ පණිවිඩය බෙදාගන්න.', meaningEn: 'Share God’s message of salvation with people everywhere.', related: [['Isaiah 49:6', 'ජාතීන්ට ආලෝකයක් වීමේ කැඳවීම.'], ['Matthew 28:19', 'සියලු ජාතීන් වෙත ගොස් ගෝලයන් කරන්න.']] },
+  { ref: 'ක්‍රියා 1:8 / Acts 1:8', si: 'ශුද්ධාත්මයාණන් ඔබ කෙරෙහි පැමිණි විට ඔබට බලය ලැබේ.', en: 'Ye shall receive power, after that the Holy Ghost is come upon you.', meaningSi: 'ශුද්ධාත්මයාණන්ගේ උපකාරයෙන් යේසුස්වහන්සේ ගැන සාක්ෂි දරන්න.', meaningEn: 'Witness for Jesus with the help of the Holy Spirit.', related: [['Matthew 28:19-20', 'ගෝලයන් කරන්න.'], ['2 Timothy 1:8', 'ස්වාමීන් ගැන සාක්ෂි දැරීමට ලජ්ජා නොවන්න.']] },
+  { ref: 'රෝම 10:14-15 / Romans 10:14-15', si: 'ඔවුන් අසා නැති තැනැන්වහන්සේ ගැන විශ්වාස කරන්නේ කෙසේද?', en: 'How shall they believe in him of whom they have not heard?', meaningSi: 'අන් අයට ශුභාරංචිය ඇසීමට එය බෙදාගන්නා අය අවශ්‍යය.', meaningEn: 'People need to hear the good news.', related: [['Isaiah 52:7', 'සාමයේ ශුභාරංචිය ගෙන එන්නා.'], ['Mark 16:15', 'මුළු ලෝකයටම ශුභාරංචිය දේශනා කරන්න.']] },
+  { ref: '2 තිමෝති 4:2 / 2 Timothy 4:2', si: 'වචනය දේශනා කරන්න; සෑම විටම සූදානම්ව සිටින්න.', en: 'Preach the word; be instant in season, out of season.', meaningSi: 'දෙවියන්වහන්සේගේ වචනය ඉවසීමෙන් හා ප්‍රේමයෙන් බෙදාගන්න.', meaningEn: 'Be ready to share God’s word with patience and love.', related: [['1 Peter 3:15', 'බලාපොරොත්තුව ගැන මෘදුකමින් පිළිතුරු දෙන්න.'], ['Colossians 4:5-6', 'ප්‍රඥාවෙන් හැසිරෙමින් කරුණාවෙන් කතා කරන්න.']] },
+  { ref: 'ගීතාවලිය 96:3 / Psalm 96:3', si: 'ජාතීන් අතර උන්වහන්සේගේ මහිමය ප්‍රකාශ කරන්න.', en: 'Declare his glory among the heathen, his wonders among all people.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත් ක්‍රියා අන් අය සමඟ බෙදාගන්න.', meaningEn: 'Share God’s goodness and wonderful works with others.', related: [['Psalm 105:1', 'ස්වාමීන්වහන්සේගේ ක්‍රියා ප්‍රකාශ කරන්න.'], ['Mark 5:19', 'ස්වාමීන් කළ දේ ගැන කියන්න.']] },
+  { ref: 'මතෙව් 5:14 / Matthew 5:14', si: 'ඔබ ලෝකයේ ආලෝකයය.', en: 'Ye are the light of the world.', meaningSi: 'කරුණාව හා යහපත් ක්‍රියා තුළින් අන් අයට ආලෝකයක් වන්න.', meaningEn: 'Be a light to others through kindness and good deeds.', related: [['Matthew 5:16', 'ඔබගේ ආලෝකය බැබළෙන්නට ඉඩ දෙන්න.'], ['Philippians 2:15', 'ලෝකය තුළ ආලෝකයන් ලෙස බැබළෙන්න.']] },
+  { ref: 'පිලිප්පි 2:14-15 / Philippians 2:14-15', si: 'සියල්ල මැසිවිලි හා විවාද නැතිව කරන්න.', en: 'Do all things without murmurings and disputings.', meaningSi: 'ස්තුතිවන්තකම හා සාමය තෝරාගෙන අන් අයට ආදර්ශයක් වන්න.', meaningEn: 'Choose gratitude and peace instead of grumbling and arguments.', related: [['Colossians 3:23', 'සෑම දෙයක්ම හදවතින් කරන්න.'], ['Ephesians 4:29', 'අන් අය ගොඩනඟන වචන කතා කරන්න.']] },
+  { ref: '1 පේත්‍රස් 2:9 / 1 Peter 2:9', si: 'ඔබ තෝරාගත් පරම්පරාවක්, රාජකීය පූජකත්වයක්, ශුද්ධ ජාතියක්ය.', en: 'Ye are a chosen generation, a royal priesthood, an holy nation.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත්කම ඔබගේ ජීවිතයෙන් පෙන්වන්න.', meaningEn: 'Let your life reflect God’s goodness.', related: [['Isaiah 43:21', 'දෙවියන්වහන්සේගේ ප්‍රශංසාව ප්‍රකාශ කරන්න.'], ['Ephesians 5:8', 'ආලෝකයේ දරුවන් ලෙස ජීවත් වන්න.']] }
 ];
 
-novPlan.forEach(verse => {
+const novemberSinhalaTexts = [
+  'එවිට: මම කවරෙකු යවම්ද? අප උදෙසා යන්නේ කවුදැයි කියන්නා වූ ස්වාමීන්වහන්සේගේ හඬ මට ඇසුණේය. මමද: මෙන්න මම මෙහිය; මා යැවුව මැනවයි කීමි.',
+  '5 නුඹලා ප්‍රස්තාව අල්ලාගනිමින්, පිටත සිටින්නන් කෙරෙහි ප්‍රඥාවෙන් ක්‍රියාකරන්න. 6 නුඹලා එකිනෙකාට උත්තරදිය යුතු කෙසේදැයි දැනගන්නා පිණිස, නුඹලාගේ කථාව නිතරම ලුණෙන් රසවත්වූ, අනුග්‍රහයෙන් යුක්තවූ කථාවක් වේවා.',
+  '37 එවිට උන්වහන්සේ තමන් ගෝලයන්ට කථාකොට: ගොයම නම් බොහෝය, නුමුත් ගොවියෝ ස්වල්ප දෙනෙක්ය. 38 එබැවින් තමන් ගොයම් කැපීමට ගොවියන් එවන ලෙස ගොයමේ ස්වාමියාට යාච්ඤාකරන්නැයි කීසේක.',
+  'මක්නිසාද ස්වාමීන්වහන්සේ අපට මෙසේ අණකළසේක, කෙසේදයත්: නුඹ පොළොවේ සීමා දක්වා ගැළවීම වන පිණිස අන්‍යජාතීන්ට නුඹ එළියක් කොට තැබුවෙමියි කියා තිබේයයි කීවෝය.',
+  'නුමුත් ශුද්ධාත්මයාණන්වහන්සේ නුඹලා කෙරෙහි පැමිණි කල නුඹලා බලය ලබන්නහුය. එවිට නුඹලා යෙරුසලමෙහිද මුළු යුදයෙහිද සමාරියෙහිද පොළොවේ සීමාව දක්වාද මාගේ සාක්ෂිකාරයෝ වන්නහුයයි කීසේක.',
+  '14 එසේ නම් ඔවුන් තමුන් විසින් අදහා නොගත්තාවූ කෙනෙකුට යාච්ඤාකරන්නේ කොහොමද? තමුන් නොඇසුවාවූ කෙනෙකු අදහන්නේ කොහොමද? දේශනාකරන්නෙකු නැතුව අසන්නේ කොහොමද? 15 සමහරු යවනු ලැබුවොත් මිස දේශනාකරන්නේ කොහොමද? මේ සම්බන්ධව: යහපත් දේ ගැන ශුභාරංචිය ගෙනෙන්නන්ගේ පාද කොපමණ අලංකාරද කියා ලියා තිබේ.',
+  'වචනය දේශනා කරන්න; කලටත් අකලටත් වැඩේ යෙදී සිටින්න; සියලු ආකාර ඉවසිලිවන්තකමෙන් සහ ඉගැන්වීමෙන් තරවටුකර, අවවාදකර, අනුශාසනාකරන්න කියාය.',
+  'උන්වහන්සේගේ මහිමය ජාතීන් අතරේද උන්වහන්සේගේ ආශ්චර්ය ක්‍රියා සියලු මනුෂ්‍ය වර්ගයන් අතරේද ප්‍රකාශ කරව්.',
+  'නුඹලා ලෝකයේ ආලෝකයය. කන්දක් මුදුනෙහි තිබෙන නුවරක් සඟවන්ට නොහැකිය.',
+  '14 මැසිවිලිද විවාදද නැතුව සියල්ල කරපල්ලා; 15 වංකවූ හිතුවක්කාරවූ පරම්පරාවක් අතරේ නුඹලා නිදොස්ව, අහිංසකව, දෙවියන්වහන්සේගේ නිර්දෝෂ දරුවන් වන පිණිස, ඔවුන් අතරේ ජීවනයේ වචනය පාමින් ආලෝකවල් මෙන් ලෝකයෙහි දක්නා ලැබෙන්නහුය.',
+  'නුමුත් අන්ධකාරයෙන් තමන්ගේ විස්මපත් ආලෝකයට නුඹලා කැඳවාගත් තැනන්වහන්සේගේ උත්කෘෂ්ටතාවන් දක්වන පිණිස නුඹලා වනාහි තෝරාගත් වංශයක්ද රාජකීය පූජකයෝද ශුද්ධවූ ජාතියක්ද දෙවියන්වහන්සේ සන්තක සෙනඟක්ද වන්නහුය.'
+];
+
+novPlan.forEach((verse, index) => {
+  verse.si = novemberSinhalaTexts[index];
   verse.fromNovPlan = true;
 });
 
@@ -152,10 +167,10 @@ function displayVerse(verse) {
         <button type="button"
           class="related-verse-button"
           data-related-index="${index}"
-          style="display:block;width:100%;text-align:left;padding:10px;border-radius:10px;border:1px solid #d8e2da;background:#ffffff;color:#94713c;font-family:inherit;font-weight:600;cursor:pointer;">
+          style="display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #b9d0c0;background:#e8f2eb;color:#19382a;font-family:inherit;font-weight:600;cursor:pointer;">
           ${ref} — සම්පූර්ණ පදය බලන්න
         </button>
-        <div style="display:none;margin-top:8px;line-height:1.8;color:#647067;">
+        <div style="display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#f3f8f4;line-height:1.8;color:#2c4839;">
           ${desc}
         </div>
       </div>
@@ -198,13 +213,16 @@ if (novemberList) {
   verseDetail.style.display = 'none';
   verseDetail.style.padding = '18px';
   verseDetail.style.marginTop = '12px';
-  verseDetail.style.border = '1px solid #d8e2da';
+  verseDetail.style.border = '1px solid #b9d0c0';
   verseDetail.style.borderRadius = '12px';
+  verseDetail.style.background = '#f3f8f4';
 
   const verseTitle = document.createElement('h3');
+  verseTitle.style.color = '#19382a';
   const verseText = document.createElement('p');
   verseText.style.fontSize = '1.15rem';
   verseText.style.lineHeight = '1.9';
+  verseText.style.color = '#19382a';
 
   const backButton = document.createElement('button');
   backButton.type = 'button';
@@ -234,14 +252,14 @@ if (novemberList) {
   novemberList.innerHTML = novPlan.map((verse, index) => {
     const dayNum = index + 20;
     const isTodayBtn = dayNum === currentNovDay;
-    const bg = isTodayBtn ? '#19382a' : '#ffffff';
+    const bg = isTodayBtn ? '#19382a' : '#e6f0e9';
     const fg = isTodayBtn ? '#f5f2eb' : '#19382a';
     return `
       <button type="button"
         class="nov-verse-button"
         data-index="${index}"
         data-day="${dayNum}"
-        style="display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border-radius:12px;border:1px solid #d8e2da;background:${bg};color:${fg};font-family:inherit;font-weight:600;cursor:pointer;">
+        style="display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border-radius:12px;border:1px solid #b9d0c0;background:${bg};color:${fg};font-family:inherit;font-weight:600;cursor:pointer;">
         November ${dayNum} — ${verse.ref}
       </button>
     `;
@@ -289,12 +307,12 @@ function renderFavorites() {
 
   if (!favorites.length) {
     element.innerHTML =
-      '<div style="color:#768078;font-size:13px">No saved verses yet.</div>';
+      '<div style="color:#4b6959;font-size:13px">No saved verses yet.</div>';
     return;
   }
 
   element.innerHTML = favorites.map(verse => `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff;border:1px solid #d8e2da;border-radius:12px;padding:12px;margin-bottom:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff;border:1px solid #b9d0c0;border-radius:12px;padding:12px;margin-bottom:8px;">
       <span><strong>${verse.ref}</strong><br>${verse.si}</span>
       <button type="button" data-ref="${verse.ref}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#19382a;color:#f5f2eb;cursor:pointer;">Remove</button>
     </div>
@@ -449,8 +467,9 @@ async function loadReflectionHistory() {
       const entry = document.createElement('div');
       entry.style.padding = '12px';
       entry.style.margin = '8px 0';
-      entry.style.border = '1px solid #ddd';
+      entry.style.border = '1px solid #b9d0c0';
       entry.style.borderRadius = '8px';
+      entry.style.background = '#ffffff';
 
       const heading = document.createElement('strong');
       heading.textContent = data.verseRef || 'Saved reflection';
@@ -461,11 +480,13 @@ async function loadReflectionHistory() {
       const deleteButton = document.createElement('button');
       deleteButton.type = 'button';
       deleteButton.textContent = 'Delete';
-      deleteButton.style.backgroundColor = '#dc3545';
-      deleteButton.style.color = 'white';
+      deleteButton.style.backgroundColor = '#19382a';
+      deleteButton.style.color = '#f5f2eb';
       deleteButton.style.border = 'none';
       deleteButton.style.padding = '8px 14px';
-      deleteButton.style.borderRadius = '5px';
+      deleteButton.style.borderRadius = '8px';
+      deleteButton.style.fontFamily = 'inherit';
+      deleteButton.style.fontWeight = '600';
       deleteButton.style.cursor = 'pointer';
 
       deleteButton.addEventListener('click', async () => {
@@ -515,8 +536,8 @@ function parseLineToVerseObject(rawLine, englishTranslation) {
   const si = match ? match[2].trim() : trimmed;
 
   const related = [
-    ['Psalm 119:105', 'මාර්ගයට ආලෝකය සහ මඟපෙන්වීම ලබා දෙන වචනය.'],
-    ['John 17:17', 'සත්‍යය තුළින් ස්ථිර කිරීමේ මඟපෙන්වීම.']
+    ['Psalm 119:105', 'ඔබගේ වචනය මාගේ පාදවලට පහනක්ද මාගේ මාවතට ආලෝකයක්ද වේ.'],
+    ['John 17:17', 'සත්‍යය තුළින් ඔවුන් ශුද්ධ කරන්න; ඔබගේ වචනය සත්‍යයය.']
   ];
 
   return {
@@ -549,16 +570,16 @@ function renderCustomVersesManagerList() {
   if (!container) return;
 
   if (!customCloudVerses.length) {
-    container.innerHTML = '<div style="color:#768078;font-size:13px;">No admin-uploaded verses yet.</div>';
+    container.innerHTML = '<div style="color:#4b6959;font-size:13px;">No admin-uploaded verses yet.</div>';
     return;
   }
 
   container.innerHTML = customCloudVerses.map(item => `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:#ffffff;border:1px solid #d8e2da;border-radius:12px;padding:12px;margin-top:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:#ffffff;border:1px solid #b9d0c0;border-radius:12px;padding:12px;margin-top:8px;">
       <span>
         <strong>${item.ref}</strong><br>
         ${item.si}<br>
-        <small style="color:#647067;">${item.en || ''}</small>
+        <small style="color:#3e5c4c;">${item.en || ''}</small>
       </span>
       <button type="button" class="delete-custom-verse-btn" data-id="${item.id}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#19382a;color:#f5f2eb;cursor:pointer;">Delete</button>
     </div>

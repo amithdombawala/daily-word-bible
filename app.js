@@ -33,7 +33,7 @@ const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
 
-const ADMIN_EMAILS = ["admin@dailyword.app","amithdombawala@gmail.com"];
+const ADMIN_EMAILS = ["admin@dailyword.app", "amithdombawala@gmail.com"];
 const CUSTOM_VERSES_CACHE_KEY = "dailyword-custom-verses-cache";
 
 const verses = [
@@ -100,29 +100,6 @@ if (dateEl) {
   });
 }
 
-const november2026 = {
-  20: 0, 21: 1, 22: 2, 23: 3, 24: 4, 25: 5,
-  26: 6, 27: 7, 28: 8, 29: 9, 30: 10
-};
-
-const novPlan = [
-  { ref: 'යෙසායා 6:8 / Isaiah 6:8', si: 'එවිට: මම කවරෙකු යවම්ද? අප උදෙසා යන්නේ කවුදැයි කියන්නා වූ ස්වාමීන්වහන්සේගේ හඬ මට ඇසුණේය. මමද: මෙන්න මම මෙහිය; මා යැවුව මැනවයි කීමි.', en: 'Then I heard the Lord ask whom to send, and I answered, "Here I am; send me."', meaningSi: 'දෙවියන්වහන්සේගේ කැඳවීමට කැමැත්තෙන් ප්‍රතිචාර දක්වා සේවයට සූදානම් වීම.', meaningEn: 'Respond willingly to God’s call and be ready to serve.', related: [['Exodus 3:10', 'දෙවියන්වහන්සේ මෝසෙස්ව යැවූ සේක.'], ['1 Samuel 3:10', 'කතා කළ මැනව; ඔබගේ සේවකයා අසයි.']] },
-  { ref: 'කොලොස්සි 4:5–6 / Colossians 4:5-6', si: '5 නුඹලා ප්‍රස්තාව අල්ලාගනිමින්, පිටත සිටින්නන් කෙරෙහි ප්‍රඥාවෙන් ක්‍රියාකරන්න. 6 නුඹලා එකිනෙකාට උත්තරදිය යුතු කෙසේදැයි දැනගන්නා පිණිස, නුඹලාගේ කථාව නිතරම ලුණෙන් රසවත්වූ, අනුග්‍රහයෙන් යුක්තවූ කථාවක් වේවා.', en: 'Act wisely toward outsiders, make the most of every opportunity, and let your speech always be gracious.', meaningSi: 'අන් අය සමඟ ප්‍රඥාවෙන් හා කරුණාවෙන් හැසිරෙන්න.', meaningEn: 'Live wisely and speak to others with grace and kindness.', related: [['Ephesians 5:15-16', 'ප්‍රඥාවෙන් ජීවත් වී කාලය ප්‍රයෝජනයට ගන්න.'], ['Proverbs 15:1', 'මෘදු පිළිතුර කෝපය පහ කරයි.']] },
-  { ref: 'මතෙව් 9:37-38 / Matthew 9:37-38', si: '37 එවිට උන්වහන්සේ තමන් ගෝලයන්ට කථාකොට: ගොයම නම් බොහෝය, නුමුත් ගොවියෝ ස්වල්ප දෙනෙක්ය. 38 එබැවින් තමන් ගොයම් කැපීමට ගොවියන් එවන ලෙස ගොයමේ ස්වාමීන්වහන්සේට යාච්ඤාකරන්නැයි කීසේක.', en: 'The harvest is plentiful, but the workers are few; pray to the Lord of the harvest to send out workers.', meaningSi: 'ශුභාරංචිය අවශ්‍ය අය වෙනුවෙන් යාච්ඤා කරන්න.', meaningEn: 'Pray for those who need the good news and for willing workers.', related: [['Luke 10:2', 'අස්වැන්නට සේවකයන් එවන ලෙස යාච්ඤා කරන්න.'], ['John 4:35', 'අස්වැන්න සඳහා ඇස් ඔසවා බලන්න.']] },
-  { ref: 'ක්‍රියා 13:47 / Acts 13:47', si: 'මක්නිසාද ස්වාමීන්වහන්සේ අපට මෙසේ අණකළසේක, කෙසේදයත්: නුඹ පොළොවේ සීමා දක්වා ගැළවීම වන පිණිස අන්‍යජාතීන්ට නුඹ එළියක් කොට තැබුවෙමියි කියා තිබේයයි කීවෝය.', en: 'I have made you a light for the nations so that salvation may reach to the ends of the earth.', meaningSi: 'දෙවියන්වහන්සේගේ ගැළවීමේ පණිවිඩය බෙදාගන්න.', meaningEn: 'Share God’s message of salvation with people everywhere.', related: [['Isaiah 49:6', 'ජාතීන්ට ආලෝකයක් වීමේ කැඳවීම.'], ['Matthew 28:19', 'සියලු ජාතීන් වෙත ගොස් ගෝලයන් කරන්න.']] },
-  { ref: 'ක්‍රියා 1:8 / Acts 1:8', si: 'නුමුත් ශුද්ධාත්මයාණන්වහන්සේ නුඹලා කෙරෙහි පැමිණි කල නුඹලා බලය ලබන්නහුය. එවිට නුඹලා යෙරුසලමෙහිද මුළු යුදයෙහිද සමාරියෙහිද පොළොවේ සීමාව දක්වාද මාගේ සාක්ෂිකාරයෝ වන්නහුයයි කීසේක.', en: 'You will receive power when the Holy Spirit comes on you, and you will be my witnesses to the ends of the earth.', meaningSi: 'ශුද්ධාත්මයාණන්ගේ උපකාරයෙන් යේසුස්වහන්සේ ගැන සාක්ෂි දරන්න.', meaningEn: 'Witness for Jesus with the help of the Holy Spirit.', related: [['Matthew 28:19-20', 'ගෝලයන් කරන්න.'], ['2 Timothy 1:8', 'ස්වාමීන් ගැන සාක්ෂි දැරීමට ලජ්ජා නොවන්න.']] },
-  { ref: 'රෝම 10:14-15 / Romans 10:14-15', si: '14 එසේ නම් ඔවුන් තමුන් විසින් අදහා නොගත්තාවූ කෙනෙකුට යාච්ඤාකරන්නේ කොහොමද? තමුන් නොඇසුවාවූ කෙනෙකු අදහන්නේ කොහොමද? දේශනාකරන්නෙකු නැතුව අසන්නේ කොහොමද? 15 සමහරු යවනු ලැබුවොත් මිස දේශනාකරන්නේ කොහොමද? මේ සම්බන්ධව: යහපත් දේ ගැන ශුභාරංචිය ගෙනෙන්නන්ගේ පාද කොපමණ අලංකාරද කියා ලියා තිබේ.', en: 'How can people believe without hearing, and how can they hear unless messengers are sent with good news?', meaningSi: 'අන් අයට ශුභාරංචිය ඇසීමට එය බෙදාගන්නා අය අවශ්‍යය.', meaningEn: 'People need to hear the good news.', related: [['Isaiah 52:7', 'සාමයේ ශුභාරංචිය ගෙන එන්නා.'], ['Mark 16:15', 'මුළු ලෝකයටම ශුභාරංචිය දේශනා කරන්න.']] },
-  { ref: '2 තිමෝති 4:2 / 2 Timothy 4:2', si: 'වචනය දේශනා කරන්න; කලටත් අකලටත් වැඩේ යෙදී සිටින්න; සියලු ආකාර ඉවසිලිවන්තකමෙන් සහ ඉගැන්වීමෙන් තරවටුකර, අවවාදකර, අනුශාසනාකරන්න කියාය.', en: 'Preach the word and be ready at all times, correcting, encouraging, and teaching with patience.', meaningSi: 'දෙවියන්වහන්සේගේ වචනය ඉවසීමෙන් හා ප්‍රේමයෙන් බෙදාගන්න.', meaningEn: 'Be ready to share God’s word with patience and love.', related: [['1 Peter 3:15', 'බලාපොරොත්තුව ගැන මෘදුකමින් පිළිතුරු දෙන්න.'], ['Colossians 4:5-6', 'ප්‍රඥාවෙන් හැසිරෙමින් කරුණාවෙන් කතා කරන්න.']] },
-  { ref: 'ගීතාවලිය 96:3 / Psalm 96:3', si: 'උන්වහන්සේගේ මහිමය ජාතීන් අතරේද උන්වහන්සේගේ ආශ්චර්ය ක්‍රියා සියලු මනුෂ්‍ය වර්ගයන් අතරේද ප්‍රකාශ කරව්.', en: 'Declare God’s glory among the nations and wonderful deeds among all peoples.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත් ක්‍රියා අන් අය සමඟ බෙදාගන්න.', meaningEn: 'Share God’s goodness and wonderful works with others.', related: [['Psalm 105:1', 'ස්වාමීන්වහන්සේගේ ක්‍රියා ප්‍රකාශ කරන්න.'], ['Mark 5:19', 'ස්වාමීන් කළ දේ ගැන කියන්න.']] },
-  { ref: 'මතෙව් 5:14 / Matthew 5:14', si: 'නුඹලා ලෝකයේ ආලෝකයය. කන්දක් මුදුනෙහි තිබෙන නුවරක් සඟවන්ට නොහැකිය.', en: 'You are the light of the world; a city set on a hill cannot be hidden.', meaningSi: 'කරුණාව හා යහපත් ක්‍රියා තුළින් අන් අයට ආලෝකයක් වන්න.', meaningEn: 'Be a light to others through kindness and good deeds.', related: [['Matthew 5:16', 'ඔබගේ ආලෝකය බැබළෙන්නට ඉඩ දෙන්න.'], ['Philippians 2:15', 'ලෝකය තුළ ආලෝකයන් ලෙස බැබළෙන්න.']] },
-  { ref: 'පිලිප්පි 2:14-15 / Philippians 2:14-15', si: '14 මැසිවිලිද විවාදද නැතුව සියල්ල කරපල්ලා; 15 වංකවූ හිතුවක්කාරවූ පරම්පරාවක් අතරේ නුඹලා නිදොස්ව, අහිංසකව, දෙවියන්වහන්සේගේ නිර්දෝෂ දරුවන් වන පිණිස, ඔවුන් අතරේ ජීවනයේ වචනය පාමින් ආලෝකවල් මෙන් ලෝකයෙහි දක්නා ලැබෙන්නහුය.', en: 'Do everything without grumbling or arguing so you shine as lights in the world holding out the word of life.', meaningSi: 'ස්තුතිවන්තකම හා සාමය තෝරාගෙන අන් අයට ආදර්ශයක් වන්න.', meaningEn: 'Choose gratitude and peace instead of grumbling and arguments.', related: [['Colossians 3:23', 'සෑම දෙයක්ම හදවතින් කරන්න.'], ['Ephesians 4:29', 'අන් අය ගොඩනඟන වචන කතා කරන්න.']] },
-  { ref: '1 පේත්‍රස් 2:9 / 1 Peter 2:9', si: 'නුමුත් අන්ධකාරයෙන් තමන්ගේ විස්මපත් ආලෝකයට නුඹලා කැඳවාගත් තැනන්වහන්සේගේ උත්කෘෂ්ටතාවන් දක්වන පිණිස නුඹලා වනාහි තෝරාගත් වංශයක්ද රාජකීය පූජකයෝද ශුද්ධවූ ජාතියක්ද දෙවියන්වහන්සේ සන්තක සෙනඟක්ද වන්නහුය.', en: 'You are a chosen people and royal priesthood called out of darkness into wonderful light to declare God’s praise.', meaningSi: 'දෙවියන්වහන්සේගේ යහපත්කම ඔබගේ ජීවිතයෙන් පෙන්වන්න.', meaningEn: 'Let your life reflect God’s goodness.', related: [['Isaiah 43:21', 'දෙවියන්වහන්සේගේ ප්‍රශංසාව ප්‍රකාශ කරන්න.'], ['Ephesians 5:8', 'ආලෝකයේ දරුවන් ලෙස ජීවත් වන්න.']] }
-];
-
-novPlan.forEach(verse => {
-  verse.fromNovPlan = true;
-});
-
 let customCloudVerses = [];
 let activeVerse = null;
 
@@ -178,98 +155,12 @@ function displayVerse(verse) {
 function resolveDefaultVerse() {
   const pool = getAllVerses();
   const dayIndex = Math.floor(dayStart.getTime() / 86400000) % pool.length;
-  return (
-    localDate.getFullYear() === 2026 &&
-    localDate.getMonth() === 10 &&
-    november2026[localDate.getDate()] !== undefined
-  )
-    ? novPlan[november2026[localDate.getDate()]]
-    : pool[dayIndex];
+  return pool[dayIndex];
 }
 
 const today = resolveDefaultVerse();
 activeVerse = today;
 displayVerse(activeVerse);
-
-const novemberList = document.getElementById('novemberList');
-
-if (novemberList) {
-  const verseDetail = document.createElement('section');
-  verseDetail.style.display = 'none';
-  verseDetail.style.padding = '18px';
-  verseDetail.style.marginTop = '12px';
-  verseDetail.style.border = '1px solid #d5dfd8';
-  verseDetail.style.borderRadius = '14px';
-  verseDetail.style.background = '#f3f7f4';
-
-  const verseTitle = document.createElement('h3');
-  verseTitle.style.color = '#172d22';
-  const verseText = document.createElement('p');
-  verseText.style.fontSize = '1.12rem';
-  verseText.style.lineHeight = '1.9';
-  verseText.style.color = '#172d22';
-
-  const backButton = document.createElement('button');
-  backButton.type = 'button';
-  backButton.textContent = '← නැවත පද ලැයිස්තුවට';
-  backButton.style.fontFamily = 'inherit';
-  backButton.style.fontWeight = '600';
-  backButton.style.borderRadius = '12px';
-  backButton.style.padding = '10px 14px';
-  backButton.style.border = 'none';
-  backButton.style.background = '#1d3b2b';
-  backButton.style.color = '#f5f2eb';
-  backButton.style.cursor = 'pointer';
-
-  backButton.addEventListener('click', () => {
-    verseDetail.style.display = 'none';
-    novemberList.style.display = '';
-  });
-
-  verseDetail.append(verseTitle, verseText, backButton);
-  novemberList.insertAdjacentElement('afterend', verseDetail);
-
-  const currentNovDay =
-    localDate.getFullYear() === 2026 && localDate.getMonth() === 10
-      ? localDate.getDate()
-      : null;
-
-  novemberList.innerHTML = novPlan.map((verse, index) => {
-    const dayNum = index + 20;
-    const isTodayBtn = dayNum === currentNovDay;
-    const bg = isTodayBtn ? '#1d3b2b' : '#f3f7f4';
-    const fg = isTodayBtn ? '#ffffff' : '#172d22';
-    return `
-      <button type="button"
-        class="nov-verse-button"
-        data-index="${index}"
-        data-day="${dayNum}"
-        style="display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border-radius:12px;border:1px solid #d5dfd8;background:${bg};color:${fg};font-family:inherit;font-weight:600;cursor:pointer;">
-        November ${dayNum} — ${verse.ref}
-      </button>
-    `;
-  }).join('');
-
-  novemberList.querySelectorAll('.nov-verse-button').forEach(button => {
-    button.addEventListener('click', () => {
-      const verse = novPlan[Number(button.dataset.index)];
-      if (!verse) return;
-
-      activeVerse = verse;
-      verseTitle.textContent = verse.ref;
-      verseText.textContent = verse.si;
-      novemberList.style.display = 'none';
-      verseDetail.style.display = 'block';
-
-      displayVerse(verse);
-      loadReflectionForRef(activeVerse.ref);
-      document.getElementById('reference')?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-      });
-    });
-  });
-}
 
 function toast(message) {
   const element = document.getElementById('toast');
@@ -610,7 +501,7 @@ function startLiveCustomVersesSync() {
       localStorage.setItem(CUSTOM_VERSES_CACHE_KEY, JSON.stringify(customCloudVerses));
       renderCustomVersesManagerList();
 
-      if (customCloudVerses.length > 0 && !activeVerse?.fromNovPlan) {
+      if (customCloudVerses.length > 0) {
         activeVerse = customCloudVerses[0];
         displayVerse(activeVerse);
       }
@@ -762,13 +653,13 @@ function setupAdminPanel() {
       toast('Publish failed — check Firestore rules & Admin login');
     } finally {
       publishBtn.disabled = false;
-      publishBtn.textContent = 'Translate & Publish';
+      publishBtn.textContent = 'Publish Verses';
     }
   });
 }
 
-setupAdminPanel();
-startLiveCustomVersesSync();
 renderFavorites();
-loadReflectionForRef(today.ref);
+startLiveCustomVersesSync();
+setupAdminPanel();
+loadReflectionForRef((activeVerse || today).ref);
 loadReflectionHistory();

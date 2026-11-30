@@ -107,6 +107,17 @@ function getAllVerses() {
   return [...customCloudVerses, ...verses];
 }
 
+function getDecemberVerses() {
+  return customCloudVerses
+    .filter(v => v.month === 'december')
+    .sort((a, b) => {
+      const dayA = Number(a.day || 999);
+      const dayB = Number(b.day || 999);
+      if (dayA !== dayB) return dayA - dayB;
+      return String(a.id || '').localeCompare(String(b.id || ''));
+    });
+}
+
 function displayVerse(verse) {
   if (!verse) return;
   const refEl = document.getElementById('reference');
@@ -153,9 +164,65 @@ function displayVerse(verse) {
 }
 
 function resolveDefaultVerse() {
+  const decVerses = getDecemberVerses();
+  const isDecember = localDate.getMonth() === 11; // 11 = December
+
+  if (isDecember && decVerses.length > 0) {
+    const todayDay = localDate.getDate();
+    const exactDayMatch = decVerses.find(v => Number(v.day) === todayDay);
+    if (exactDayMatch) return exactDayMatch;
+    const indexByDay = (todayDay - 1) % decVerses.length;
+    return decVerses[indexByDay];
+  }
+
   const pool = getAllVerses();
   const dayIndex = Math.floor(dayStart.getTime() / 86400000) % pool.length;
   return pool[dayIndex];
+}
+
+function renderDecemberList() {
+  const sectionEl = document.getElementById('decemberSection');
+  const listEl = document.getElementById('decemberList');
+  if (!sectionEl || !listEl) return;
+
+  const decVerses = getDecemberVerses();
+  if (!decVerses.length) {
+    sectionEl.style.display = 'none';
+    listEl.innerHTML = '';
+    return;
+  }
+
+  sectionEl.style.display = 'block';
+  const currentDecDay = localDate.getMonth() === 11 ? localDate.getDate() : null;
+
+  listEl.innerHTML = decVerses.map((verse, idx) => {
+    const dayNum = verse.day || (idx + 1);
+    const isTodayBtn = Number(dayNum) === Number(currentDecDay);
+    const bg = isTodayBtn ? '#1d3b2b' : '#f3f7f4';
+    const fg = isTodayBtn ? '#ffffff' : '#172d22';
+    return `
+      <button type="button"
+        class="dec-verse-button"
+        data-id="${verse.id}"
+        style="display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border-radius:12px;border:1px solid #d5dfd8;background:${bg};color:${fg};font-family:inherit;font-weight:600;cursor:pointer;">
+        December ${dayNum} — ${verse.ref}
+      </button>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('.dec-verse-button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const selected = decVerses.find(v => String(v.id) === String(btn.dataset.id));
+      if (!selected) return;
+      activeVerse = selected;
+      displayVerse(selected);
+      loadReflectionForRef(selected.ref);
+      document.getElementById('reference')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    });
+  });
 }
 
 const today = resolveDefaultVerse();
@@ -412,8 +479,28 @@ saveReflectionButton?.addEventListener('click', async () => {
 
 let extractedDocxLines = [];
 
+function detectDecemberInfo(line) {
+  const lower = line.toLowerCase();
+  const hasDecWord = /\bdec(?:ember)?\b|දෙසැම්බර්/i.test(line) || lower.includes('december');
+  const isoDayMatch = line.match(/\b\d{4}-12-(\d{1,2})\b/);
+  const textDayMatch = line.match(/(?:\bdec(?:ember)?\b|දෙසැම්බර්)\s*(\d{1,2})\b/i);
+
+  const isDecember = hasDecWord || Boolean(isoDayMatch);
+  const rawDay = isoDayMatch?.[1] || textDayMatch?.[1] || null;
+  const day = rawDay ? Math.min(31, Math.max(1, Number(rawDay))) : null;
+
+  return { isDecember, day };
+}
+
 function parseLineToVerseObject(rawLine, englishTranslation) {
-  const trimmed = rawLine.trim();
+  let trimmed = rawLine.trim();
+  const { isDecember, day } = detectDecemberInfo(trimmed);
+
+  // මුලින් "December 1:" හෝ "2026-12-01:" වැනි දිනයක් තිබේ නම් එය වෙන් කර ගැනීම
+  trimmed = trimmed
+    .replace(/^(?:\d{4}-12-\d{1,2}|(?:december|dec|දෙසැම්බර්)\s*\d{1,2})\s*[:\-–—|]?\s*/i, '')
+    .trim();
+
   const match = trimmed.match(/^([1-3]?\s*[A-Za-z\u0D80-\u0DFF]+\s+\d+:\d+(?:-\d+)?)\s*[:\-–—]\s*(.+)$/);
 
   const ref = match ? match[1].trim() : `Admin Verse · ${trimmed.slice(0, 24)}`;
@@ -428,6 +515,8 @@ function parseLineToVerseObject(rawLine, englishTranslation) {
     ref,
     si,
     en: englishTranslation || '',
+    month: isDecember ? 'december' : 'general',
+    day,
     meaningSi: 'මෙම පදයේ මූලික අදහස හා දෛනික මඟ පෙන්වීම මෙනෙහි කරන්න.',
     meaningEn: 'Reflect on the core message and daily guidance of this passage in context.',
     related
@@ -458,16 +547,21 @@ function renderCustomVersesManagerList() {
     return;
   }
 
-  container.innerHTML = customCloudVerses.map(item => `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:#ffffff;border:1px solid #d5dfd8;border-radius:12px;padding:12px;margin-top:8px;">
-      <span>
-        <strong>${item.ref}</strong><br>
-        ${item.si}<br>
-        <small style="color:#52695c;">${item.en || ''}</small>
-      </span>
-      <button type="button" class="delete-custom-verse-btn" data-id="${item.id}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#1d3b2b;color:#f5f2eb;cursor:pointer;">Delete</button>
-    </div>
-  `).join('');
+  container.innerHTML = customCloudVerses.map(item => {
+    const tag = item.month === 'december'
+      ? ` <span style="background:#e6efe9;color:#1d3b2b;padding:2px 8px;border-radius:999px;font-size:12px;">December${item.day ? ` ${item.day}` : ''}</span>`
+      : '';
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:#ffffff;border:1px solid #d5dfd8;border-radius:12px;padding:12px;margin-top:8px;">
+        <span>
+          <strong>${item.ref}</strong>${tag}<br>
+          ${item.si}<br>
+          <small style="color:#52695c;">${item.en || ''}</small>
+        </span>
+        <button type="button" class="delete-custom-verse-btn" data-id="${item.id}" style="font-family:inherit;font-weight:600;border-radius:10px;padding:8px 12px;border:none;background:#1d3b2b;color:#f5f2eb;cursor:pointer;">Delete</button>
+      </div>
+    `;
+  }).join('');
 
   container.querySelectorAll('.delete-custom-verse-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -490,6 +584,7 @@ function startLiveCustomVersesSync() {
     if (cached) {
       customCloudVerses = JSON.parse(cached) || [];
       renderCustomVersesManagerList();
+      renderDecemberList();
     }
   } catch {}
 
@@ -500,10 +595,13 @@ function startLiveCustomVersesSync() {
       customCloudVerses = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       localStorage.setItem(CUSTOM_VERSES_CACHE_KEY, JSON.stringify(customCloudVerses));
       renderCustomVersesManagerList();
+      renderDecemberList();
 
-      if (customCloudVerses.length > 0) {
-        activeVerse = customCloudVerses[0];
+      const resolved = resolveDefaultVerse();
+      if (resolved) {
+        activeVerse = resolved;
         displayVerse(activeVerse);
+        loadReflectionForRef(activeVerse.ref);
       }
     },
     err => {
@@ -605,12 +703,20 @@ function setupAdminPanel() {
       return;
     }
 
+    const isDecFile = /dec(?:ember)?|දෙසැම්බර්/i.test(file.name);
     const arrayBuffer = await file.arrayBuffer();
     const result = await window.mammoth.extractRawText({ arrayBuffer });
     extractedDocxLines = result.value
       .split(/\r?\n/)
       .map(line => line.trim())
-      .filter(Boolean);
+      .filter(Boolean)
+      .map((line, index) => {
+        const info = detectDecemberInfo(line);
+        if (isDecFile && !info.isDecember) {
+          return `December ${index + 1}: ${line}`;
+        }
+        return line;
+      });
 
     if (previewBox) {
       previewBox.innerHTML =
@@ -644,7 +750,7 @@ function setupAdminPanel() {
         });
       }
 
-      toast(`Published ${extractedDocxLines.length} verses to all users`);
+      toast(`Published ${extractedDocxLines.length} verses & saved to app`);
       extractedDocxLines = [];
       if (docxFileInput) docxFileInput.value = '';
       if (previewBox) previewBox.innerHTML = '';
@@ -653,12 +759,13 @@ function setupAdminPanel() {
       toast('Publish failed — check Firestore rules & Admin login');
     } finally {
       publishBtn.disabled = false;
-      publishBtn.textContent = 'Publish Verses';
+      publishBtn.textContent = 'Translate & Publish';
     }
   });
 }
 
 renderFavorites();
+renderDecemberList();
 startLiveCustomVersesSync();
 setupAdminPanel();
 loadReflectionForRef((activeVerse || today).ref);

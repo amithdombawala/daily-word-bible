@@ -401,32 +401,6 @@
     })();
   </script>
 
-  <script>
-    (() => {
-      const openBtn = document.getElementById('otherToggleBtn');
-      const modal = document.getElementById('verseImageModal');
-      const closeBtn = document.getElementById('closeVerseImageModalBtn');
-      const openModal = () => {
-        modal.hidden = false;
-        openBtn?.setAttribute('aria-expanded', 'true');
-        closeBtn?.focus();
-      };
-      const closeModal = () => {
-        modal.hidden = true;
-        openBtn?.setAttribute('aria-expanded', 'false');
-        openBtn?.focus();
-      };
-      openBtn?.addEventListener('click', openModal);
-      closeBtn?.addEventListener('click', closeModal);
-      modal?.addEventListener('click', event => {
-        if (event.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && modal && !modal.hidden) closeModal();
-      });
-    })();
-  </script>
-
   <script type="module" src="app.js"></script>
 </body>
 </html>

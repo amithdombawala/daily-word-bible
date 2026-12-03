@@ -783,6 +783,7 @@ function openOtherModal() {
   otherToggleButton?.setAttribute('aria-expanded', 'true');
   document.getElementById('otherMenu').hidden = false;
   document.getElementById('dailyDiscussionPanel').hidden = true;
+  document.getElementById('prayerRequestsPanel').hidden = true;
   document.getElementById('closeOtherModalBtn')?.focus();
 }
 
@@ -831,6 +832,133 @@ document.addEventListener('keydown', event => {
     verseImageModal.hidden = true;
     document.body.style.overflow = '';
     otherToggleButton?.focus();
+  }
+});
+
+// Public church prayer requests; only the configured admin can delete.
+const prayerRequestForm = document.getElementById('prayerRequestForm');
+
+async function loadPrayerRequests() {
+  const list = document.getElementById('prayerRequestList');
+  if (!list) return;
+  list.textContent = 'යාච්ඤා ඉල්ලීම් ලබාගනිමින්...';
+
+  try {
+    const currentUser = await connectFirebase();
+    const isPrayerAdmin = currentUser.uid === DAILY_DISCUSSION_ADMIN_UID;
+    const requestsQuery = query(
+      collection(db, 'prayerRequests'),
+      orderBy('createdAt', 'desc'),
+      limit(100)
+    );
+    const snapshot = await getDocs(requestsQuery);
+    list.innerHTML = '';
+
+    if (snapshot.empty) {
+      list.textContent = 'තවම යාච්ඤා ඉල්ලීම් පළ කර නැත. පළමු ඉල්ලීම ඔබට එක් කළ හැකියි.';
+      return;
+    }
+
+    snapshot.forEach(item => {
+      const data = item.data();
+      const card = document.createElement('article');
+      card.style.cssText = 'padding:12px;border:1px solid #d9e2dc;border-radius:12px;background:#ffffff;color:#24352c;';
+      const header = document.createElement('div');
+      header.style.cssText = 'display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;';
+      const author = document.createElement('strong');
+      author.textContent = data.displayName || 'නම සඳහන් කර නැත';
+      const date = document.createElement('span');
+      date.style.cssText = 'font-size:0.78rem;color:#6b7d72;';
+      date.textContent = data.createdAt?.toDate
+        ? data.createdAt.toDate().toLocaleString('si-LK', { dateStyle:'medium', timeStyle:'short' })
+        : (data.dateKey || '');
+      const message = document.createElement('p');
+      message.style.cssText = 'margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;';
+      message.textContent = data.text || '';
+      header.append(author, date);
+      card.append(header, message);
+
+      if (isPrayerAdmin) {
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.textContent = 'මකන්න · Delete';
+        deleteButton.style.cssText = 'margin-top:10px;padding:7px 12px;border:0;border-radius:8px;background:#8b2e2e;color:#ffffff;font:inherit;font-size:0.85rem;cursor:pointer;';
+        deleteButton.addEventListener('click', async () => {
+          if (!window.confirm('මෙම යාච්ඤා ඉල්ලීම මකා දමන්නද?')) return;
+          deleteButton.disabled = true;
+          try {
+            await deleteDoc(doc(db, 'prayerRequests', item.id));
+            toast('යාච්ඤා ඉල්ලීම මකා දමන ලදී');
+            await loadPrayerRequests();
+          } catch (error) {
+            console.error('Could not delete prayer request:', error);
+            toast('මකා දැමීම අසාර්ථකයි: ' + (error.code || error.message || 'permission error'));
+            deleteButton.disabled = false;
+          }
+        });
+        card.appendChild(deleteButton);
+      }
+      list.appendChild(card);
+    });
+  } catch (error) {
+    console.error('Could not load prayer requests:', error);
+    list.textContent = 'යාච්ඤා ඉල්ලීම් ලබාගැනීමට නොහැකි විය. Firebase Firestore Rules පරීක්ෂා කරන්න.';
+  }
+}
+
+document.getElementById('openPrayerRequestsBtn')?.addEventListener('click', async () => {
+  document.getElementById('otherMenu').hidden = true;
+  document.getElementById('dailyDiscussionPanel').hidden = true;
+  document.getElementById('prayerRequestsPanel').hidden = false;
+  await loadPrayerRequests();
+  document.getElementById('prayerRequestText')?.focus();
+});
+
+document.getElementById('backFromPrayerRequestsBtn')?.addEventListener('click', () => {
+  document.getElementById('prayerRequestsPanel').hidden = true;
+  document.getElementById('otherMenu').hidden = false;
+  document.getElementById('openPrayerRequestsBtn')?.focus();
+});
+
+document.getElementById('refreshPrayerRequestsBtn')?.addEventListener('click', loadPrayerRequests);
+
+prayerRequestForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const nameInput = document.getElementById('prayerRequestName');
+  const textInput = document.getElementById('prayerRequestText');
+  const status = document.getElementById('prayerRequestStatus');
+  const submitButton = document.getElementById('submitPrayerRequestBtn');
+  const message = (textInput?.value || '').trim();
+  const displayName = (nameInput?.value || '').trim().slice(0, 40);
+
+  if (!message) {
+    if (status) status.textContent = 'කරුණාකර යාච්ඤා ඉල්ලීම ලියන්න.';
+    textInput?.focus();
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'පළ කරමින්...';
+  if (status) status.textContent = 'ඔබගේ යාච්ඤා ඉල්ලීම සුරකිමින්...';
+
+  try {
+    const user = await connectFirebase();
+    await addDoc(collection(db, 'prayerRequests'), {
+      uid: user.uid,
+      displayName: displayName || 'නම සඳහන් කර නැත',
+      text: message.slice(0, 600),
+      dateKey: getLocalDateKey(new Date()),
+      createdAt: serverTimestamp()
+    });
+    textInput.value = '';
+    if (status) status.textContent = 'ඔබගේ යාච්ඤා ඉල්ලීම සාර්ථකව පළ කළා. ස්තුතියි!';
+    await loadPrayerRequests();
+  } catch (error) {
+    console.error('Could not publish prayer request:', error);
+    if (status) status.textContent = 'යාච්ඤා ඉල්ලීම පළ කිරීමට නොහැකි විය. Firebase Firestore Rules අවසර අවශ්‍යයි.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'යාච්ඤා ඉල්ලීම පළ කරන්න';
   }
 });
 

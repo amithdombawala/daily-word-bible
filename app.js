@@ -842,12 +842,6 @@ async function loadDailyDiscussions() {
   try {
     const currentUser = await connectFirebase();
     const isDiscussionAdmin = currentUser.uid === DAILY_DISCUSSION_ADMIN_UID;
-    if (!isDiscussionAdmin) {
-      const adminHint = document.createElement('p');
-      adminHint.style.cssText = 'font-size:0.78rem;color:#9a5b20;overflow-wrap:anywhere;';
-      adminHint.textContent = 'Delete admin UID එක නොගැළපේ. මෙම App එකේ දැනට භාවිත වන UID: ' + currentUser.uid;
-      list.replaceChildren(adminHint);
-    }
     const discussionQuery = query(
       collection(db, 'dailyDiscussions'),
       orderBy('createdAt', 'desc'),
@@ -855,6 +849,13 @@ async function loadDailyDiscussions() {
     );
     const snapshot = await getDocs(discussionQuery);
     list.innerHTML = '';
+
+    if (!isDiscussionAdmin) {
+      const adminHint = document.createElement('p');
+      adminHint.style.cssText = 'margin:0 0 12px;padding:10px;border-radius:8px;background:#fff4df;color:#80521b;font-size:0.78rem;overflow-wrap:anywhere;';
+      adminHint.textContent = 'Delete option පෙන්වීමට UID එක නොගැළපේ. මෙම App එකේ දැනට භාවිත වන UID: ' + currentUser.uid;
+      list.appendChild(adminHint);
+    }
 
     if (snapshot.empty) {
       const empty = document.createElement('p');

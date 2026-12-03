@@ -51,6 +51,11 @@
       .snow-scripture-card::before,
       .snow-scripture-card::after { animation: none; }
     }
+    /* Reduce the gap between the date/month row and today's verse on phones. */
+    @media (max-width: 600px) {
+      body { padding-top: 8px !important; }
+      main > header { margin-bottom: 8px !important; }
+    }
   </style>
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">

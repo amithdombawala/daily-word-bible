@@ -23,7 +23,7 @@
         </div>
       </div>
 
-      <button type="button" id="otherToggleBtn" aria-expanded="false" style="display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-weight:600;border-radius:999px;padding:9px 14px;background:#e4c38a;color:#182b20;border:1px solid #d5dfd8;cursor:pointer;">Other ▾</button>
+      <button type="button" id="otherToggleBtn" aria-expanded="false" style="display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-weight:600;border-radius:999px;padding:9px 14px;background:#e4c38a;color:#182b20;border:1px solid #d5dfd8;cursor:pointer;">Verse Image</button>
       <button type="button" id="themeToggleBtn" aria-label="Switch to dark mode" aria-pressed="false" style="font-family:inherit;font-weight:600;border-radius:999px;padding:9px 14px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:1px solid #d5dfd8;">🌙 Dark Mode</button>
       <div id="date" style="background:#f7f9f7;border:1px solid #d5dfd8;color:#3d5448;padding:8px 16px;border-radius:999px;font-size:0.88rem;font-weight:500;"></div>
     </header>
@@ -61,8 +61,12 @@
     </section>
 
     <!-- Verse Image Generator -->
-    <section id="verseImageSection" hidden style="background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin-bottom:18px;">
-      <h2 style="margin:0 0 4px;font-size:1.15rem;color:#172d22;">Verse Image Generator · බයිබල් පද පින්තූරය</h2>
+    <div id="verseImageModal" hidden role="dialog" aria-modal="true" aria-label="Verse Image Generator" style="position:fixed;inset:0;z-index:1000;background:rgba(8,20,13,0.78);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;">
+    <section id="verseImageSection" style="background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin:0;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;box-sizing:border-box;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+        <h2 style="margin:0;font-size:1.15rem;color:#172d22;">Verse Image Generator · බයිබල් පද පින්තූරය</h2>
+        <button type="button" id="closeVerseImageModalBtn" aria-label="Close" style="flex-shrink:0;border:0;border-radius:50%;width:36px;height:36px;background:#e4c38a;color:#182b20;font-size:1.2rem;cursor:pointer;">×</button>
+      </div>
       <p style="margin:0 0 14px;color:#52695c;font-size:0.9rem;">අද දවසේ සිංහල බයිබල් පදය ලස්සන පින්තූරයක් කරගන්න.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
         <button type="button" class="verse-image-style" data-style="dark-green" aria-pressed="true" style="border:1px solid #1d3b2b;border-radius:999px;padding:8px 12px;background:#1d3b2b;color:#fff;font-family:inherit;cursor:pointer;">Dark Green</button>
@@ -77,6 +81,7 @@
       </div>
       <div id="verseImageStatus" role="status" aria-live="polite" style="margin-top:10px;color:#52695c;font-size:0.85rem;"></div>
     </section>
+    </div>
 
     <!-- December Plan (Shown automatically when December verses are published) -->
     <section id="decemberSection" style="display:none;background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin-bottom:18px;">
@@ -189,6 +194,10 @@
     body[data-theme="dark"] #themeToggleBtn { background:#e4c38a !important; color:#182b20 !important; border-color:#e4c38a !important; }
     body[data-theme="dark"] footer button { color:#9cafa2 !important; }
     body[data-theme="dark"] .related-verse-button { color:#edf5ef !important; }
+    body[data-theme="dark"] #verseImageSection { background:#1b2921 !important; border-color:#34483b !important; }
+    body[data-theme="dark"] #verseImageSection h2,
+    body[data-theme="dark"] #verseImageSection p,
+    body[data-theme="dark"] #verseImageSection #verseImageStatus { color:#dce8e0 !important; }
 
     /* Ensure dynamically-created verse controls remain readable in dark mode. */
     body[data-theme="dark"] #related .related-verse-button {
@@ -240,14 +249,26 @@
 
   <script>
     (() => {
-      const otherBtn = document.getElementById('otherToggleBtn');
-      const verseImageSection = document.getElementById('verseImageSection');
-      otherBtn?.addEventListener('click', () => {
-        const isOpening = verseImageSection.hidden;
-        verseImageSection.hidden = !isOpening;
-        otherBtn.setAttribute('aria-expanded', String(isOpening));
-        otherBtn.textContent = isOpening ? 'Other ▴' : 'Other ▾';
-        if (isOpening) verseImageSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const openBtn = document.getElementById('otherToggleBtn');
+      const modal = document.getElementById('verseImageModal');
+      const closeBtn = document.getElementById('closeVerseImageModalBtn');
+      const openModal = () => {
+        modal.hidden = false;
+        openBtn?.setAttribute('aria-expanded', 'true');
+        closeBtn?.focus();
+      };
+      const closeModal = () => {
+        modal.hidden = true;
+        openBtn?.setAttribute('aria-expanded', 'false');
+        openBtn?.focus();
+      };
+      openBtn?.addEventListener('click', openModal);
+      closeBtn?.addEventListener('click', closeModal);
+      modal?.addEventListener('click', event => {
+        if (event.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal && !modal.hidden) closeModal();
       });
     })();
   </script>

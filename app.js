@@ -1238,6 +1238,72 @@ function stopVerseSpeech(clearStatus = false) {
   if (status) status.textContent = clearStatus ? '' : 'හඬ නවතා ඇත.';
 }
 
+function numberToSinhalaOrdinal(value) {
+  const words = {
+    1: 'පළමුවන', 2: 'දෙවන', 3: 'තුන්වන', 4: 'හතරවන', 5: 'පස්වන',
+    6: 'හයවන', 7: 'හත්වන', 8: 'අටවන', 9: 'නවවන', 10: 'දහවන',
+    11: 'එකොළොස්වන', 12: 'දොළොස්වන', 13: 'දහතුන්වන', 14: 'දහහතරවන',
+    15: 'පහළොස්වන', 16: 'දහසයවන', 17: 'දහහත්වන', 18: 'දහඅටවන',
+    19: 'දහනවවන', 20: 'විසිවන', 21: 'විසි එක්වන', 22: 'විසි දෙවන',
+    23: 'විසි තුන්වන', 24: 'විසි හතරවන', 25: 'විසි පස්වන',
+    26: 'විසි හයවන', 27: 'විසි හත්වන', 28: 'විසි අටවන',
+    29: 'විසි නවවන', 30: 'තිස්වන', 31: 'තිස් එක්වන'
+  };
+  if (words[value]) return words[value];
+  if (value >= 32 && value <= 99) {
+    const tens = Math.floor(value / 10) * 10;
+    const units = value % 10;
+    const tensWords = {40:'හතළිස්', 50:'පනස්', 60:'හැට', 70:'හැත්තෑ', 80:'අසූ', 90:'අනූ'};
+    const prefix = tensWords[tens] || ({30:'තිස්'}[tens]);
+    if (!prefix) return String(value);
+    if (!units) return prefix + 'වන';
+    const unitWords = {1:'එක්',2:'දෙ',3:'තුන්',4:'හතර',5:'පහ',6:'හය',7:'හත්',8:'අට',9:'නව'};
+    return prefix + ' ' + unitWords[units] + 'වන';
+  }
+  return String(value);
+}
+
+function getSinhalaSpokenReference(reference) {
+  const books = {
+    'Genesis':'උත්පත්ති', 'Exodus':'නික්මයාම', 'Leviticus':'ලෙවී කථාව',
+    'Numbers':'ගණන් කථාව', 'Deuteronomy':'ද්විතීය කථාව',
+    'Joshua':'යෝෂුවා', 'Judges':'විනිශ්චයකාරයන්ගේ පොත', 'Ruth':'රූත්',
+    '1 Samuel':'පළමුවන සාමුවෙල්', '2 Samuel':'දෙවන සාමුවෙල්',
+    '1 Kings':'පළමුවන රාජාවලිය', '2 Kings':'දෙවන රාජාවලිය',
+    '1 Chronicles':'පළමුවන ලේකම්', '2 Chronicles':'දෙවන ලේකම්',
+    'Ezra':'එස්රා', 'Nehemiah':'නෙහෙමියා', 'Esther':'එස්තර්',
+    'Job':'යෝබ්', 'Psalm':'ගීතාවලිය', 'Psalms':'ගීතාවලිය',
+    'Proverbs':'හිතෝපදේශ', 'Ecclesiastes':'දේශනාකාරයා', 'Song of Solomon':'සලමොන්ගේ ගීතිකාව',
+    'Isaiah':'යෙසායා', 'Jeremiah':'යෙරෙමියා', 'Lamentations':'විලාප ගී',
+    'Ezekiel':'එසකියෙල්', 'Daniel':'දානියෙල්', 'Hosea':'හොෂෙයා',
+    'Joel':'යෝවෙල්', 'Amos':'ආමොස්', 'Obadiah':'ඔබදියා', 'Jonah':'යෝනා',
+    'Micah':'මීකා', 'Nahum':'නාහුම්', 'Habakkuk':'හබක්කුක්',
+    'Zephaniah':'ශෙපනියා', 'Haggai':'හග්ගයි', 'Zechariah':'සෙකරියා',
+    'Malachi':'මලාකි', 'Matthew':'මතෙව්', 'Mark':'මාර්ක්', 'Luke':'ලූක්',
+    'John':'යොහන්', 'Acts':'ක්‍රියා', 'Romans':'රෝම',
+    '1 Corinthians':'පළමුවන කොරින්ති', '2 Corinthians':'දෙවන කොරින්ති',
+    'Galatians':'ගලාති', 'Ephesians':'එපීස', 'Philippians':'පිලිප්පි',
+    'Colossians':'කොලොස්සි', '1 Thessalonians':'පළමුවන තෙසලෝනික',
+    '2 Thessalonians':'දෙවන තෙසලෝනික', '1 Timothy':'පළමුවන තිමෝති',
+    '2 Timothy':'දෙවන තිමෝති', 'Titus':'තීතස්', 'Philemon':'පිලෙමොන්',
+    'Hebrews':'හෙබ්‍රෙව්', 'James':'යාකොබ්', '1 Peter':'පළමුවන පේතෘස්',
+    '2 Peter':'දෙවන පේතෘස්', '1 John':'පළමුවන යොහන්',
+    '2 John':'දෙවන යොහන්', '3 John':'තුන්වන යොහන්',
+    'Jude':'යූදස්', 'Revelation':'එළිදරව්'
+  };
+
+  const match = String(reference || '').trim().match(/^(.+?)\\s+(\\d+):(\\d+)(?:\\s*[–-]\\s*(\\d+))?$/);
+  if (!match) return String(reference || '');
+  const book = books[match[1]] || match[1];
+  const chapter = numberToSinhalaOrdinal(Number(match[2]));
+  const verseStart = numberToSinhalaOrdinal(Number(match[3]));
+  const verseEnd = match[4] ? numberToSinhalaOrdinal(Number(match[4])) : null;
+  const verseText = verseEnd
+    ? `${verseStart} සිට ${verseEnd} පදය දක්වා`
+    : `${verseStart} පදය`;
+  return `${book} පොත, ${chapter} පරිච්ඡේදය, ${verseText}`;
+}
+
 function speakActiveVerse() {
   const verse = activeVerse || today;
   const status = document.getElementById('verseAudioStatus');
@@ -1260,7 +1326,7 @@ function speakActiveVerse() {
   // Read the introduction and reference first, then start the verse
   // as a separate utterance for better compatibility with Android TTS.
   const referenceUtterance = new SpeechSynthesisUtterance(
-    `අද දවසේ බයිබල් පදයයි. ${verse.ref}.`
+    `අද දවසේ බයිබල් පදයයි. ${getSinhalaSpokenReference(verse.ref)}.`
   );
   referenceUtterance.lang = 'si-LK';
   referenceUtterance.rate = 0.78;

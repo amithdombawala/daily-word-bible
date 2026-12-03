@@ -14,6 +14,110 @@ firebase.initializeApp({
 
 const messaging = firebase.messaging();
 
+// Offline app shell. The app's Bible verses are bundled in app.js.
+const STATIC_CACHE = 'dailyword-offline-v1';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './app.js',
+  './manifest.json',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+const TRUSTED_STATIC_HOSTS = [
+  'www.gstatic.com',
+  'cdn.jsdelivr.net',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(STATIC_CACHE);
+    await cache.addAll(APP_SHELL);
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(
+      names
+        .filter(name => name.startsWith('dailyword-') && name !== STATIC_CACHE)
+        .map(name => caches.delete(name))
+    );
+    await self.clients.claim();
+  })());
+});
+
+function isCacheableStaticRequest(request, url) {
+  if (request.method !== 'GET') return false;
+
+  const sameOrigin = url.origin === self.location.origin;
+  const trustedExternal = TRUSTED_STATIC_HOSTS.includes(url.hostname);
+  const staticDestination = ['script', 'style', 'image', 'font'].includes(request.destination);
+  const staticExtension = /\\.(?:js|mjs|css|png|jpe?g|webp|svg|woff2?)$/i.test(url.pathname);
+
+  return (sameOrigin || trustedExternal) && (staticDestination || staticExtension);
+}
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+
+  // Keep page navigation working offline, including the GitHub Pages sub-path.
+  if (request.mode === 'navigate' && url.origin === self.location.origin) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          const cache = await caches.open(STATIC_CACHE);
+          await cache.put('./index.html', response.clone());
+        }
+        return response;
+      } catch (error) {
+        const cachedPage = await caches.match(request, { ignoreSearch: true })
+          || await caches.match('./index.html');
+        if (cachedPage) return cachedPage;
+        throw error;
+      }
+    })());
+    return;
+  }
+
+  if (!isCacheableStaticRequest(request, url)) return;
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request, { ignoreSearch: true });
+
+    const networkUpdate = fetch(request).then(async response => {
+      if (response && response.ok) {
+        const cache = await caches.open(STATIC_CACHE);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    });
+
+    if (cached) {
+      event.waitUntil(networkUpdate.catch(() => undefined));
+      return cached;
+    }
+
+    try {
+      return await networkUpdate;
+    } catch (error) {
+      const fallback = await caches.match(request, { ignoreSearch: true });
+      if (fallback) return fallback;
+      throw error;
+    }
+  })());
+});
+
 messaging.onBackgroundMessage(payload => {
   const title = payload.notification?.title || 'Daily Word';
   const options = {
@@ -47,17 +151,4 @@ self.addEventListener('notificationclick', event => {
     }
     if (clients.openWindow) await clients.openWindow(targetUrl);
   })());
-});
-
-self.addEventListener("install", event => {
-  self.skipWaiting();
-});
-
-self.addEventListener("activate", event => {
-  event.waitUntil(self.clients.claim());
-});
-
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
 });

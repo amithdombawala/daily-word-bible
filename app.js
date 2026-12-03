@@ -842,6 +842,12 @@ async function loadDailyDiscussions() {
   try {
     const currentUser = await connectFirebase();
     const isDiscussionAdmin = currentUser.uid === DAILY_DISCUSSION_ADMIN_UID;
+    if (!isDiscussionAdmin) {
+      const adminHint = document.createElement('p');
+      adminHint.style.cssText = 'font-size:0.78rem;color:#9a5b20;overflow-wrap:anywhere;';
+      adminHint.textContent = 'Delete admin UID එක නොගැළපේ. මෙම App එකේ දැනට භාවිත වන UID: ' + currentUser.uid;
+      list.replaceChildren(adminHint);
+    }
     const discussionQuery = query(
       collection(db, 'dailyDiscussions'),
       orderBy('createdAt', 'desc'),
@@ -900,7 +906,7 @@ async function loadDailyDiscussions() {
             await loadDailyDiscussions();
           } catch (error) {
             console.error('Could not delete Daily Discussion:', error);
-            toast('අදහස මැකීමට නොහැකි විය. අවසර පරීක්ෂා කරන්න.');
+            toast('Delete අසාර්ථකයි: ' + (error.code || error.message || 'permission error'));
             deleteButton.disabled = false;
           }
         });

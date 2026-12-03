@@ -784,6 +784,7 @@ function openOtherModal() {
   document.getElementById('otherMenu').hidden = false;
   document.getElementById('dailyDiscussionPanel').hidden = true;
   document.getElementById('prayerRequestsPanel').hidden = true;
+  document.getElementById('dailyTestimoniesPanel').hidden = true;
   document.getElementById('closeOtherModalBtn')?.focus();
 }
 
@@ -905,6 +906,121 @@ async function loadPrayerRequests() {
     list.textContent = 'යාච්ඤා ඉල්ලීම් ලබාගැනීමට නොහැකි විය. Firebase Firestore Rules පරීක්ෂා කරන්න.';
   }
 }
+
+// Public Daily Testimonies; only the configured admin can delete.
+const dailyTestimonyForm = document.getElementById('dailyTestimonyForm');
+
+async function loadDailyTestimonies() {
+  const list = document.getElementById('dailyTestimonyList');
+  if (!list) return;
+  list.textContent = 'සාක්ෂි ලබාගනිමින්...';
+  try {
+    const currentUser = await connectFirebase();
+    const isTestimonyAdmin = currentUser.uid === DAILY_DISCUSSION_ADMIN_UID;
+    const testimoniesQuery = query(collection(db, 'dailyTestimonies'), orderBy('createdAt', 'desc'), limit(100));
+    const snapshot = await getDocs(testimoniesQuery);
+    list.innerHTML = '';
+    if (snapshot.empty) {
+      list.textContent = 'තවම සාක්ෂි පළ කර නැත. පළමු සාක්ෂිය ඔබට එක් කළ හැකියි.';
+      return;
+    }
+    snapshot.forEach(item => {
+      const data = item.data();
+      const card = document.createElement('article');
+      card.style.cssText = 'padding:12px;border:1px solid #d9e2dc;border-radius:12px;background:#ffffff;color:#24352c;';
+      const header = document.createElement('div');
+      header.style.cssText = 'display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;';
+      const author = document.createElement('strong');
+      author.textContent = data.displayName || 'නම සඳහන් කර නැත';
+      const date = document.createElement('span');
+      date.style.cssText = 'font-size:0.78rem;color:#6b7d72;';
+      date.textContent = data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString('si-LK', { dateStyle:'medium', timeStyle:'short' }) : (data.dateKey || '');
+      const message = document.createElement('p');
+      message.style.cssText = 'margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;';
+      message.textContent = data.text || '';
+      header.append(author, date);
+      card.append(header, message);
+      if (isTestimonyAdmin) {
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.textContent = 'මකන්න · Delete';
+        deleteButton.style.cssText = 'margin-top:10px;padding:7px 12px;border:0;border-radius:8px;background:#8b2e2e;color:#ffffff;font:inherit;font-size:0.85rem;cursor:pointer;';
+        deleteButton.addEventListener('click', async () => {
+          if (!window.confirm('මෙම සාක්ෂිය මකා දමන්නද?')) return;
+          deleteButton.disabled = true;
+          try {
+            await deleteDoc(doc(db, 'dailyTestimonies', item.id));
+            toast('සාක්ෂිය මකා දමන ලදී');
+            await loadDailyTestimonies();
+          } catch (error) {
+            console.error('Could not delete testimony:', error);
+            toast('මකා දැමීම අසාර්ථකයි: ' + (error.code || error.message || 'permission error'));
+            deleteButton.disabled = false;
+          }
+        });
+        card.appendChild(deleteButton);
+      }
+      list.appendChild(card);
+    });
+  } catch (error) {
+    console.error('Could not load daily testimonies:', error);
+    list.textContent = 'සාක්ෂි ලබාගැනීමට නොහැකි විය. Firebase Firestore Rules පරීක්ෂා කරන්න.';
+  }
+}
+
+document.getElementById('openDailyTestimoniesBtn')?.addEventListener('click', async () => {
+  document.getElementById('otherMenu').hidden = true;
+  document.getElementById('dailyDiscussionPanel').hidden = true;
+  document.getElementById('prayerRequestsPanel').hidden = true;
+  document.getElementById('dailyTestimoniesPanel').hidden = false;
+  await loadDailyTestimonies();
+  document.getElementById('dailyTestimonyText')?.focus();
+});
+
+document.getElementById('backFromDailyTestimoniesBtn')?.addEventListener('click', () => {
+  document.getElementById('dailyTestimoniesPanel').hidden = true;
+  document.getElementById('otherMenu').hidden = false;
+  document.getElementById('openDailyTestimoniesBtn')?.focus();
+});
+
+document.getElementById('refreshDailyTestimoniesBtn')?.addEventListener('click', loadDailyTestimonies);
+
+dailyTestimonyForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const nameInput = document.getElementById('dailyTestimonyName');
+  const textInput = document.getElementById('dailyTestimonyText');
+  const status = document.getElementById('dailyTestimonyStatus');
+  const submitButton = document.getElementById('submitDailyTestimonyBtn');
+  const message = (textInput?.value || '').trim();
+  const displayName = (nameInput?.value || '').trim().slice(0, 40);
+  if (!message) {
+    if (status) status.textContent = 'කරුණාකර ඔබගේ සාක්ෂිය ලියන්න.';
+    textInput?.focus();
+    return;
+  }
+  submitButton.disabled = true;
+  submitButton.textContent = 'පළ කරමින්...';
+  if (status) status.textContent = 'ඔබගේ සාක්ෂිය සුරකිමින්...';
+  try {
+    const user = await connectFirebase();
+    await addDoc(collection(db, 'dailyTestimonies'), {
+      uid: user.uid,
+      displayName: displayName || 'නම සඳහන් කර නැත',
+      text: message.slice(0, 800),
+      dateKey: getLocalDateKey(new Date()),
+      createdAt: serverTimestamp()
+    });
+    textInput.value = '';
+    if (status) status.textContent = 'ඔබගේ සාක්ෂිය සාර්ථකව පළ කළා. ස්තුතියි!';
+    await loadDailyTestimonies();
+  } catch (error) {
+    console.error('Could not publish testimony:', error);
+    if (status) status.textContent = 'සාක්ෂිය පළ කිරීමට නොහැකි විය. Firebase Firestore Rules අවසර පරීක්ෂා කරන්න.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'සාක්ෂිය පළ කරන්න';
+  }
+});
 
 document.getElementById('openPrayerRequestsBtn')?.addEventListener('click', async () => {
   document.getElementById('otherMenu').hidden = true;

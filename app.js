@@ -629,33 +629,36 @@ function displayVerse(verse) {
 
   if (relatedEl) {
     const relatedList = Array.isArray(verse.related) ? verse.related : [];
+    relatedEl.innerHTML = '';
 
-    relatedEl.innerHTML = relatedList.map(([ref, desc], index) => `
-      <div style="margin-bottom:10px;">
-        <button type="button"
-          class="related-verse-button"
-          data-related-index="${index}"
-          style="display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid #d5dfd8;background:#f3f7f4;color:#172d22;font-family:inherit;font-weight:600;cursor:pointer;">
-          ${ref} — පදයේ අදහස / පදය බලන්න
-        </button>
-        <div style="display:none;margin-top:8px;padding:10px 14px;border-radius:12px;background:#eef3ef;line-height:1.8;color:#3d5448;">
-          ${desc}
-        </div>
-      </div>
-    `).join('');
+    relatedList.forEach(([ref, description]) => {
+      // Use the complete Sinhala verse from the app's verse library when available.
+      // Keep the existing Sinhala text as a fallback for older/custom related entries.
+      const savedVerse = getAllVerses().find(item => item.ref === ref);
+      const fullSinhalaText = savedVerse?.si || description || '';
 
-    relatedEl.querySelectorAll('.related-verse-button').forEach(button => {
+      const item = document.createElement('div');
+      item.style.marginBottom = '10px';
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'related-verse-button';
+      button.textContent = ref + ' — සම්පූර්ණ පදය කියවන්න';
+      button.style.cssText = 'display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid #d5dfd8;background:#f3f7f4;color:#172d22;font-family:inherit;font-weight:600;cursor:pointer;';
+
+      const verseText = document.createElement('div');
+      verseText.textContent = fullSinhalaText;
+      verseText.style.cssText = 'display:none;white-space:pre-wrap;margin-top:8px;padding:10px 14px;border-radius:12px;background:#eef3ef;line-height:1.8;color:#3d5448;';
+
       button.addEventListener('click', () => {
-        const verseText = button.nextElementSibling;
         const isHidden = verseText.style.display === 'none';
-
         verseText.style.display = isHidden ? 'block' : 'none';
-
-        button.textContent = button.textContent.replace(
-          isHidden ? 'පදයේ අදහස / පදය බලන්න' : 'පදය සඟවන්න',
-          isHidden ? 'පදය සඟවන්න' : 'පදයේ අදහස / පදය බලන්න'
-        );
+        button.textContent = ref + (isHidden ? ' — පදය සඟවන්න' : ' — සම්පූර්ණ පදය කියවන්න');
       });
+
+      item.appendChild(button);
+      item.appendChild(verseText);
+      relatedEl.appendChild(item);
     });
   }
 }

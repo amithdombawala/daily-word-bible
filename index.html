@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1a3829" />
+  <link rel="manifest" href="./manifest.json" />
   <title>Daily Word</title>
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">
@@ -118,6 +119,13 @@
   <div id="toast" role="status" aria-live="polite" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d3b2b;color:#f5f2eb;padding:10px 18px;border-radius:999px;display:none;z-index:999;"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error => console.error("Service worker registration failed:", error));
+      });
+    }
+  </script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

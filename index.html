@@ -54,6 +54,13 @@
       </div>
     </section>
 
+    <!-- Verse Meaning -->
+    <section style="background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin-bottom:18px;">
+      <h2 style="margin:0 0 10px;font-size:1.15rem;color:#172d22;">පදයේ තේරුම · Verse Meaning</h2>
+      <p id="meaningSi" style="margin:0 0 8px;color:#172d22;"></p>
+      <p id="meaningEn" style="margin:0;color:#52695c;"></p>
+    </section>
+
     <!-- Reading Streak -->
     <section id="readingStreakSection" style="background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:18px 20px;margin-bottom:18px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
@@ -78,13 +85,6 @@
       <div id="readingStreakWeek" aria-label="පසුගිය දින හතේ කියවීම්" style="display:flex;justify-content:space-between;gap:5px;margin:10px 0 14px;"></div>
       <button type="button" id="markVerseReadBtn" style="width:100%;font-family:inherit;font-weight:600;border-radius:12px;padding:12px 16px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:none;">✓ අද දවසේ පදය කියෙව්වා</button>
       <div id="readingStreakStatus" role="status" aria-live="polite" style="margin-top:9px;color:#52695c;font-size:0.85rem;">අද පදය කියවා අවසන් වූ පසු බොත්තම ඔබන්න.</div>
-    </section>
-
-    <!-- Verse Meaning -->
-    <section style="background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin-bottom:18px;">
-      <h2 style="margin:0 0 10px;font-size:1.15rem;color:#172d22;">පදයේ තේරුම · Verse Meaning</h2>
-      <p id="meaningSi" style="margin:0 0 8px;color:#172d22;"></p>
-      <p id="meaningEn" style="margin:0;color:#52695c;"></p>
     </section>
 
     <!-- Related Verses -->
@@ -137,6 +137,13 @@
       <div style="font-size:0.88rem;color:#52695c;margin-bottom:10px;">මෙම දේව වචනය ගැන ඔබගේ සිතුවිලි සහ යාච්ඤා සටහන් කරන්න</div>
       <textarea id="reflection" rows="4" placeholder="මෙම පදය ගැන ඔබගේ සිතුවිලි ලියන්න... (Write your reflection for this verse...)" style="width:100%;box-sizing:border-box;font-family:inherit;border:1px solid #cfd9d2;border-radius:12px;padding:11px 12px;background:#ffffff;color:#172d22;margin-bottom:10px;"></textarea>
       <button type="button" id="saveReflection" style="font-family:inherit;font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:none;">සටහන සුරකින්න · Save Reflection</button>
+      <div id="monthlyJournal" style="margin-top:20px;padding-top:16px;border-top:1px solid #d9e2dc;">
+        <h3 style="margin:0 0 8px;color:#172d22;font-size:1.05rem;">මාසික සටහන් සහ සාරාංශය · Monthly Journal</h3>
+        <label for="journalMonth" style="display:block;font-size:0.88rem;color:#52695c;margin-bottom:6px;">මාසය තෝරන්න</label>
+        <input type="month" id="journalMonth" style="font:inherit;border:1px solid #cfd9d2;border-radius:10px;padding:9px 12px;background:#fff;color:#172d22;margin-bottom:12px;">
+        <div id="monthlyJournalSummary" aria-live="polite" style="background:#f0f5f1;border:1px solid #d9e2dc;border-radius:12px;padding:12px;color:#172d22;">මාසික සාරාංශය ලබාගනිමින්...</div>
+        <div id="monthlyJournalEntries" style="margin-top:10px;"></div>
+      </div>
     </section>
 
     <!-- Saved Favorites -->

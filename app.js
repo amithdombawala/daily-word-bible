@@ -39,6 +39,7 @@ const db = getFirestore(firebaseApp);
 const VAPID_PUBLIC_KEY = "BHbaV8Ta7SIB976ynBfRjWxqcb7TEJUAbh_VqvsIAGr0BDmRCPTNehhjJnz0HoZNZ0z6E6bihFJrDV6_AgQyAv8";
 
 const ADMIN_EMAILS = ["admin@dailyword.app", "amithdombawala@gmail.com"];
+const DAILY_DISCUSSION_ADMIN_UID = "E0MxFKHdOuZN1AuB6iiI7v7OT5G3";
 const CUSTOM_VERSES_CACHE_KEY = "dailyword-custom-verses-cache";
 
 const verses = [
@@ -839,7 +840,8 @@ async function loadDailyDiscussions() {
   list.textContent = 'අදහස් ලබාගනිමින්...';
 
   try {
-    await connectFirebase();
+    const currentUser = await connectFirebase();
+    const isDiscussionAdmin = currentUser.uid === DAILY_DISCUSSION_ADMIN_UID;
     const discussionQuery = query(
       collection(db, 'dailyDiscussions'),
       orderBy('createdAt', 'desc'),
@@ -883,6 +885,28 @@ async function loadDailyDiscussions() {
       header.append(author, date);
       card.append(header, message);
       if (data.verseRef) card.appendChild(verse);
+
+      if (isDiscussionAdmin) {
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.textContent = 'මකන්න · Delete';
+        deleteButton.style.cssText = 'margin-top:10px;padding:7px 12px;border:0;border-radius:8px;background:#8b2e2e;color:#ffffff;font:inherit;font-size:0.85rem;cursor:pointer;';
+        deleteButton.addEventListener('click', async () => {
+          if (!window.confirm('මෙම අදහස මකා දමන්නද?')) return;
+          deleteButton.disabled = true;
+          try {
+            await deleteDoc(doc(db, 'dailyDiscussions', item.id));
+            toast('අදහස මකා දමන ලදී · Discussion deleted');
+            await loadDailyDiscussions();
+          } catch (error) {
+            console.error('Could not delete Daily Discussion:', error);
+            toast('අදහස මැකීමට නොහැකි විය. අවසර පරීක්ෂා කරන්න.');
+            deleteButton.disabled = false;
+          }
+        });
+        card.appendChild(deleteButton);
+      }
+
       list.appendChild(card);
     });
   } catch (error) {

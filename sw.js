@@ -23,7 +23,13 @@ messaging.onBackgroundMessage(payload => {
     data: { url: payload.data?.url || './' }
   };
 
-  self.registration.showNotification(title, options);
+  console.log('[Daily Word] Background message received:', payload);
+  return self.registration.showNotification(title, options).then(() => {
+    console.log('[Daily Word] Notification displayed successfully.');
+  }).catch(error => {
+    console.error('[Daily Word] Notification display failed:', error);
+    throw error;
+  });
 });
 
 self.addEventListener('notificationclick', event => {

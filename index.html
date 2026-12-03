@@ -187,11 +187,38 @@
             🙏 Prayer Notes · සභාවේ යාච්ඤා ඉල්ලීම්
             <span style="display:block;font-size:0.82rem;font-weight:400;opacity:.85;margin-top:3px;">සභාවේ අන් අයගේ දෛනික යාච්ඤා ඉල්ලීම් මෙහි සටහන් කරන්න</span>
           </button>
+          <button type="button" id="openDailyTestimoniesBtn" style="width:100%;text-align:left;font-family:inherit;font-weight:600;border-radius:14px;padding:15px;background:#1d3b2b;color:#f5f2eb;border:none;cursor:pointer;">
+            🌿 Daily Testimony · දිනපතා සාක්ෂි
+            <span style="display:block;font-size:0.82rem;font-weight:400;opacity:.85;margin-top:3px;">දෙවියන්වහන්සේ ඔබගේ ජීවිතයේ කළ දේවල් සහ පිළිතුරු ලැබුණු යාච්ඤා බෙදාගන්න</span>
+          </button>
           <button type="button" id="openVerseImageFromOtherBtn" style="width:100%;text-align:left;font-family:inherit;font-weight:600;border-radius:14px;padding:15px;background:#e4c38a;color:#182b20;border:none;cursor:pointer;">
             🖼 Verse Image · බයිබල් පද පින්තූර
             <span style="display:block;font-size:0.82rem;font-weight:400;margin-top:3px;">අද පදයෙන් පින්තූරයක් නිර්මාණය කරන්න</span>
           </button>
         </div>
+        <section id="dailyTestimoniesPanel" hidden style="margin-top:4px;">
+          <button type="button" id="backFromDailyTestimoniesBtn" style="font-family:inherit;font-weight:600;border:1px solid #cfd9d2;border-radius:10px;padding:8px 12px;background:#fff;color:#1d3b2b;cursor:pointer;margin-bottom:12px;">← Other වෙත</button>
+          <h3 style="margin:0 0 5px;font-size:1.12rem;color:#172d22;">Daily Testimony · දිනපතා සාක්ෂි</h3>
+          <p style="margin:0 0 12px;color:#52695c;font-size:0.88rem;">දෙවියන්වහන්සේ ඔබගේ ජීවිතයේ කළ යහපත් දේවල්, පිළිතුරු ලැබුණු යාච්ඤා සහ ස්තුතිවන්ත විය හැකි අත්දැකීම් මෙහි බෙදාගන්න. ඔබ පළ කරන සාක්ෂි App එක භාවිත කරන සියලු දෙනාටම පෙනේ.</p>
+          <form id="dailyTestimonyForm">
+            <label for="dailyTestimonyName" style="display:block;font-size:0.88rem;color:#52695c;margin-bottom:5px;">ඔබගේ නම (අත්‍යවශ්‍ය නැත)</label>
+            <input id="dailyTestimonyName" type="text" maxlength="40" placeholder="නම ඇතුළත් කරන්න (optional)" style="width:100%;box-sizing:border-box;font:inherit;border:1px solid #cfd9d2;border-radius:10px;padding:10px 12px;background:#fff;color:#172d22;margin-bottom:10px;">
+            <label for="dailyTestimonyText" style="display:block;font-size:0.88rem;color:#52695c;margin-bottom:5px;">ඔබගේ සාක්ෂිය</label>
+            <textarea id="dailyTestimonyText" rows="4" maxlength="800" required placeholder="ඔබගේ අත්දැකීම හෝ ස්තුතිවන්ත විය හැකි කරුණ මෙහි ලියන්න..." style="width:100%;box-sizing:border-box;font:inherit;border:1px solid #cfd9d2;border-radius:10px;padding:10px 12px;background:#fff;color:#172d22;margin-bottom:8px;resize:vertical;"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span style="font-size:0.78rem;color:#52695c;">අක්ෂර 800ක් දක්වා</span>
+              <button id="submitDailyTestimonyBtn" type="submit" style="font-family:inherit;font-weight:600;border-radius:10px;padding:10px 15px;background:#1d3b2b;color:#f5f2eb;border:none;cursor:pointer;">සාක්ෂිය පළ කරන්න</button>
+            </div>
+          </form>
+          <div id="dailyTestimonyStatus" role="status" aria-live="polite" style="font-size:0.85rem;color:#52695c;margin-bottom:10px;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 8px;">
+            <h4 style="margin:0;color:#172d22;font-size:1rem;">සභාවේ දිනපතා සාක්ෂි</h4>
+            <button type="button" id="refreshDailyTestimoniesBtn" style="font-family:inherit;font-size:0.82rem;border:1px solid #cfd9d2;border-radius:9px;padding:7px 10px;background:#fff;color:#1d3b2b;cursor:pointer;">↻ යාවත්කාලීන</button>
+          </div>
+          <div id="dailyTestimonyList" aria-live="polite" style="display:grid;gap:8px;">
+            <p style="margin:0;color:#52695c;font-size:0.88rem;">සාක්ෂි ලබාගනිමින්...</p>
+          </div>
+        </section>
         <section id="prayerRequestsPanel" hidden style="margin-top:4px;">
           <button type="button" id="backFromPrayerRequestsBtn" style="font-family:inherit;font-weight:600;border:1px solid #cfd9d2;border-radius:10px;padding:8px 12px;background:#fff;color:#1d3b2b;cursor:pointer;margin-bottom:12px;">← Other වෙත</button>
           <h3 style="margin:0 0 5px;font-size:1.12rem;color:#172d22;">Prayer Notes · සභාවේ යාච්ඤා ඉල්ලීම්</h3>

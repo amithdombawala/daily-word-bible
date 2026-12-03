@@ -901,6 +901,117 @@ const today = resolveDefaultVerse();
 activeVerse = today;
 displayVerse(activeVerse);
 
+// Reading streak: one manual completion per local calendar day.
+const READING_STREAK_KEY = 'dailyWordReadingDates';
+
+function getLocalDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function shiftLocalDate(date, offset) {
+  const shifted = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  shifted.setDate(shifted.getDate() + offset);
+  return shifted;
+}
+
+function getReadingDates() {
+  try {
+    const dates = JSON.parse(localStorage.getItem(READING_STREAK_KEY) || '[]');
+    return Array.isArray(dates)
+      ? [...new Set(dates.filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value)))].sort()
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function calculateReadingStreaks(dates) {
+  const dateSet = new Set(dates);
+  const todayKey = getLocalDateKey(new Date());
+  const yesterdayKey = getLocalDateKey(shiftLocalDate(new Date(), -1));
+  let current = 0;
+  let cursor = dateSet.has(todayKey)
+    ? new Date()
+    : dateSet.has(yesterdayKey) ? shiftLocalDate(new Date(), -1) : null;
+
+  while (cursor && dateSet.has(getLocalDateKey(cursor))) {
+    current += 1;
+    cursor = shiftLocalDate(cursor, -1);
+  }
+
+  let best = 0;
+  let run = 0;
+  let previous = null;
+  dates.forEach(key => {
+    const date = new Date(key + 'T12:00:00');
+    const gap = previous ? Math.round((date - previous) / 86400000) : null;
+    run = gap === 1 ? run + 1 : 1;
+    best = Math.max(best, run);
+    previous = date;
+  });
+
+  return { current, best, todayKey, dateSet };
+}
+
+function renderReadingStreak() {
+  const currentEl = document.getElementById('currentReadingStreak');
+  const bestEl = document.getElementById('bestReadingStreak');
+  const weekEl = document.getElementById('readingStreakWeek');
+  const button = document.getElementById('markVerseReadBtn');
+  const status = document.getElementById('readingStreakStatus');
+  if (!currentEl || !bestEl || !weekEl || !button || !status) return;
+
+  const { current, best, todayKey, dateSet } = calculateReadingStreaks(getReadingDates());
+  currentEl.textContent = String(current);
+  bestEl.textContent = String(best);
+
+  const dayNames = ['ඉ', 'ස', 'අ', 'බ', 'බ්‍ර', 'සි', 'සෙ'];
+  weekEl.innerHTML = '';
+  for (let offset = 6; offset >= 0; offset--) {
+    const date = shiftLocalDate(new Date(), -offset);
+    const key = getLocalDateKey(date);
+    const done = dateSet.has(key);
+    const item = document.createElement('div');
+    item.style.cssText = 'flex:1;min-width:0;text-align:center;';
+    const circle = document.createElement('div');
+    circle.textContent = done ? '✓' : '·';
+    circle.style.cssText = `width:30px;height:30px;margin:0 auto 4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:${done ? '#1d3b2b' : '#e8eee9'};color:${done ? '#ffffff' : '#819187'};`;
+    const label = document.createElement('span');
+    label.textContent = dayNames[date.getDay()];
+    label.style.cssText = 'font-size:0.72rem;color:#52695c;';
+    item.append(circle, label);
+    weekEl.appendChild(item);
+  }
+
+  const completedToday = dateSet.has(todayKey);
+  button.disabled = completedToday;
+  button.textContent = completedToday ? '✓ අද කියවීම සම්පූර්ණයි' : '✓ අද දවසේ පදය කියෙව්වා';
+  button.style.opacity = completedToday ? '0.75' : '1';
+  status.textContent = completedToday
+    ? 'අද දවසේ කියවීම සටහන් කර ඇත. හෙටත් නැවත කියවමු!'
+    : 'අද පදය කියවා අවසන් වූ පසු බොත්තම ඔබන්න.';
+}
+
+document.getElementById('markVerseReadBtn')?.addEventListener('click', () => {
+  const dates = getReadingDates();
+  const todayKey = getLocalDateKey(new Date());
+  if (!dates.includes(todayKey)) {
+    dates.push(todayKey);
+    dates.sort();
+    try {
+      localStorage.setItem(READING_STREAK_KEY, JSON.stringify(dates));
+    } catch (error) {
+      console.error('Could not save reading streak:', error);
+    }
+  }
+  renderReadingStreak();
+});
+
+renderReadingStreak();
+
 function toast(message) {
   const element = document.getElementById('toast');
   if (!element) return;

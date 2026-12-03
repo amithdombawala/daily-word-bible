@@ -441,6 +441,142 @@ const verses = [
     ]
   }
 ];
+
+const verseMeanings = {
+  "Isaiah 9:6": {
+    meaningSi: "යේසුස් ක්‍රිස්තුස්වහන්සේ අපට දෙන ලද දෙවියන්වහන්සේගේ මහත් දීමනාවයි. උන්වහන්සේ ප්‍රඥාව, බලය සහ සමාදානයේ මූලාශ්‍රයයි. අපගේ ජීවිතයේ පාලනය උන්වහන්සේට භාර දීමෙන් සැබෑ සමාදානය සොයාගත හැකිය.",
+    meaningEn: "Jesus Christ is God's wonderful gift to us. He is the source of wisdom, power, and peace. When we surrender the direction of our lives to Him, we can find true peace."
+  },
+  "Micah 5:2": {
+    meaningSi: "දෙවියන්වහන්සේ කුඩා හා නොවැදගත් ලෙස පෙනෙන ස්ථානයකින් පවා මහත් දෙයක් ඉටු කළ හැකිය. බෙත්ලෙහෙමෙන් පැමිණෙන පාලකයා පිළිබඳ මෙම අනාවැකිය දෙවියන්වහන්සේගේ සැලැස්ම සහ පොරොන්දු විශ්වාස කිරීමට අපට උගන්වයි.",
+    meaningEn: "God can accomplish great things through places and people that seem small or insignificant. This prophecy about the ruler coming from Bethlehem teaches us to trust God's plans and promises."
+  },
+  "Isaiah 7:14": {
+    meaningSi: "එම්මානුවෙල් යන නාමයේ අර්ථය 'දෙවියන්වහන්සේ අප සමඟය' යන්නයි. අප අභියෝග හා බිය මැද සිටියත් දෙවියන්වහන්සේ අප සමඟ සිටින බව මෙම පොරොන්දුව අපට මතක් කර දෙයි.",
+    meaningEn: "The name Immanuel means 'God with us.' This promise reminds us that God is with us even when we face fear, uncertainty, and difficult situations."
+  },
+  "Jeremiah 23:5": {
+    meaningSi: "දෙවියන්වහන්සේ පොරොන්දු වූ ධර්මිෂ්ඨ රජු වන ක්‍රිස්තුස්වහන්සේ යුක්තියෙන් හා ප්‍රඥාවෙන් පාලනය කරනසේක. මිනිසුන්ගේ අසාධාරණය වෙනුවට දෙවියන්වහන්සේගේ ධර්මිෂ්ඨකම කෙරෙහි බලාපොරොත්තු තබාගැනීමට මෙය අපට උගන්වයි.",
+    meaningEn: "God promised a righteous King who would rule with wisdom and justice. This reminds us to place our hope in God's righteousness rather than the injustice we see in the world."
+  },
+  "Luke 1:30–31": {
+    meaningSi: "මරියාට බිය නොවන්නැයි පැවසූ දෙවියන්වහන්සේ ඇයට විශේෂ කාර්යයක් භාර දුන්සේක. අපට නොතේරෙන දේවල් ඉදිරියේ වුවද දෙවියන්වහන්සේගේ කරුණාව විශ්වාස කර බියෙන් තොරව ඉදිරියට යාමට මෙය දිරිගන්වයි.",
+    meaningEn: "God told Mary not to be afraid and entrusted her with a special purpose. This encourages us to trust God's grace and move forward in faith, even when we do not understand what lies ahead."
+  },
+  "Matthew 1:21": {
+    meaningSi: "යේසුස්වහන්සේ මනුෂ්‍යයන් පාපයෙන් ගළවාගැනීමට පැමිණි ගැළවුම්කාරයාණන්ය. උන්වහන්සේ තුළින් සමාව, නව ජීවිතයක් සහ දෙවියන්වහන්සේ සමඟ නැවත සම්බන්ධතාවයක් ලබාගත හැකිය.",
+    meaningEn: "Jesus came to save people from their sins. Through Him, we can receive forgiveness, a new life, and restoration in our relationship with God."
+  },
+  "Galatians 4:4–5": {
+    meaningSi: "දෙවියන්වහන්සේ නියම කළ කාලයේදී තම පුත්‍රයාණන් එවා අපව මුදාගත්සේක. එමඟින් අපට දෙවියන්වහන්සේගේ දරුවන් වීමේ වරප්‍රසාදය ලැබේ. අප උන්වහන්සේට අයිති බව සිහි කරමින් ජීවත් විය යුතුය.",
+    meaningEn: "At the right time, God sent His Son to redeem us. Through Christ, we receive the privilege of becoming God's children. We should live each day remembering that we belong to Him."
+  },
+  "Luke 1:38": {
+    meaningSi: "මරියා දෙවියන්වහන්සේගේ කැමැත්තට යටත් වී එය පිළිගත්තාය. අපගේ සැලසුම්වලට වඩා දෙවියන්වහන්සේගේ කැමැත්ත උසස් බව විශ්වාස කර, කීකරු හදවතකින් උන්වහන්සේට පිළිතුරු දීමට මෙය අපට ආදර්ශයකි.",
+    meaningEn: "Mary accepted God's will with humility and obedience. Her response teaches us to trust that God's plans are greater than our own and to surrender to Him with a willing heart."
+  },
+  "Luke 1:46–47": {
+    meaningSi: "මරියා තම ප්‍රීතිය හා ප්‍රශංසාව දෙවියන්වහන්සේ වෙත යොමු කළාය. අපගේ තත්ත්වයන් කුමක් වුවත්, අපට ගැළවීම හා කරුණාව ලබා දෙන දෙවියන්වහන්සේට ස්තුති කර ප්‍රශංසා කළ යුතුය.",
+    meaningEn: "Mary directed her joy and praise toward God. Whatever our circumstances may be, we should thank and praise the Lord who gives us salvation and grace."
+  },
+  "Matthew 1:24": {
+    meaningSi: "යෝසෙප් දේවදූතයාගේ උපදෙස් අනුව ක්‍රියා කළේය. සැබෑ විශ්වාසය වචනවලට පමණක් සීමා නොවී, දෙවියන්වහන්සේගේ වචනයට කීකරු ක්‍රියාවලින් පෙන්විය යුතු බව මෙයින් අපට උගන්වයි.",
+    meaningEn: "Joseph acted according to the angel's instruction. This teaches us that genuine faith is not limited to words but is demonstrated through obedience to God's word."
+  },
+  "Philippians 2:7–8": {
+    meaningSi: "යේසුස්වහන්සේ තමන්ව පහත් කරගෙන සේවකයෙකුගේ ස්වරූපය ගෙන මරණය දක්වා කීකරු වූසේක. සැබෑ ශ්‍රේෂ්ඨත්වය ආඩම්බරයෙන් නොව, නිහතමානිකමෙන්, සේවයෙන් සහ කීකරුකමෙන් පෙන්වන බව මෙය අපට උගන්වයි.",
+    meaningEn: "Jesus humbled Himself, took the form of a servant, and obeyed even to death. This teaches us that true greatness is shown through humility, service, and obedience rather than pride."
+  },
+  "John 1:14": {
+    meaningSi: "දෙවියන්වහන්සේගේ වචනය මනුෂ්‍ය ස්වරූපයෙන් අප අතරට පැමිණියේය. යේසුස්වහන්සේ තුළින් දෙවියන්වහන්සේගේ කරුණාව සහ සත්‍යය අපට දැකගත හැකිය. උන්වහන්සේ අපට සමීපව සිටින බව මෙය මතක් කර දෙයි.",
+    meaningEn: "The Word became human and lived among us. Through Jesus, we see God's grace and truth. This reminds us that God came near to us and understands our human experience."
+  },
+  "Luke 2:4–5": {
+    meaningSi: "යෝසෙප් සහ මරියා දුෂ්කර ගමනක යෙදුණත් දෙවියන්වහන්සේගේ සැලැස්ම ඉදිරියට ගියේය. අපට නොපහසු ගමන් මාර්ග හරහා යාමට සිදු වුවත් දෙවියන්වහන්සේගේ මඟපෙන්වීම විශ්වාස කළ යුතුය.",
+    meaningEn: "Joseph and Mary faced a difficult journey, yet God's plan continued to unfold. Even when our journey is challenging, we can trust God's guidance and purpose."
+  },
+  "2 Corinthians 8:9": {
+    meaningSi: "යේසුස්වහන්සේ අප වෙනුවෙන් තමන්ව පහත් කරගත්සේක. උන්වහන්සේගේ පරිත්‍යාගශීලී ප්‍රේමය අපටද අන් අය වෙනුවෙන් ත්‍යාගශීලීව හා කරුණාවෙන් ජීවත් වීමට ආදර්ශයක් වේ.",
+    meaningEn: "Jesus humbled Himself for our sake. His generous love is an example for us to live with kindness, generosity, and compassion toward others."
+  },
+  "Luke 2:6–7": {
+    meaningSi: "ලෝකයේ ගැළවුම්කාරයාණන් සරල හා නිහතමානී තත්ත්වයක උපන්සේක. සැබෑ වටිනාකම බාහිර සම්පත් හෝ තත්ත්වය මත නොව දෙවියන්වහන්සේගේ අරමුණ තුළ පවතින බව මෙය අපට සිහි කරයි.",
+    meaningEn: "The Savior of the world was born in humble circumstances. This reminds us that true worth is not found in wealth or status but in God's purpose and presence."
+  },
+  "Luke 2:10–11": {
+    meaningSi: "යේසුස්වහන්සේගේ උපත සියලු මනුෂ්‍යයන්ට ප්‍රීතිය ගෙනෙන සුබ ආරංචියකි. බිය වෙනුවට දෙවියන්වහන්සේ කෙරෙහි විශ්වාසය තබා, උන්වහන්සේ දෙන ගැළවීමේ බලාපොරොත්තුවෙන් ජීවත් වීමට මෙය අපට ආරාධනා කරයි.",
+    meaningEn: "The birth of Jesus is good news of great joy for all people. It invites us to replace fear with trust in God and live with the hope of His salvation."
+  },
+  "Luke 2:13–14": {
+    meaningSi: "ස්වර්ගීය සේනාව දෙවියන්වහන්සේට මහිමයත් පොළොවෙහි සමාදානයත් ප්‍රකාශ කළේය. අපගේ ජීවිත තුළ දෙවියන්වහන්සේට මහිමය ලබා දෙමින් අන් අය සමඟ සමාදානයෙන් ජීවත් වීමට අප උත්සාහ කළ යුතුය.",
+    meaningEn: "The heavenly host praised God and proclaimed peace on earth. We should seek to glorify God through our lives and pursue peace in our relationships with others."
+  },
+  "Luke 2:16–17": {
+    meaningSi: "එඬේරුන් යේසුස්වහන්සේ දැකීමෙන් පසු තමන්ට ඇසුණු පණිවිඩය අන් අයට පැවසූහ. දෙවියන්වහන්සේගෙන් ලැබෙන යහපත් දේ අන් අය සමඟ බෙදාගැනීමට අපද සූදානම් විය යුතුය.",
+    meaningEn: "After seeing Jesus, the shepherds shared what they had been told. We too should be willing to share the good news and the blessings we receive from God."
+  },
+  "Matthew 2:1–2": {
+    meaningSi: "ශාස්ත්‍රවන්තයෝ යේසුස්වහන්සේ සොයා නමස්කාර කිරීමට දුර ගමනක් පැමිණියහ. දෙවියන්වහන්සේ සොයා යාමට උනන්දුව, කැපවීම සහ විශ්වාසය අවශ්‍ය බව ඔවුන්ගේ ක්‍රියාව අපට පෙන්වයි.",
+    meaningEn: "The wise men travelled a long distance to seek and worship Jesus. Their journey shows us the importance of dedication, faith, and a sincere desire to seek God."
+  },
+  "Matthew 2:10–11": {
+    meaningSi: "ශාස්ත්‍රවන්තයෝ යේසුස්වහන්සේ හමුවූ විට ප්‍රීතියෙන් නමස්කාර කර වටිනා තෑගි පිදූහ. අපගේ හොඳම දේ සහ අවංක හදවත දෙවියන්වහන්සේට පිරිනැමීමට මෙය අපට මතක් කර දෙයි.",
+    meaningEn: "The wise men rejoiced, worshipped Jesus, and offered Him valuable gifts. This reminds us to give God our best and approach Him with sincere hearts."
+  },
+  "John 1:9": {
+    meaningSi: "යේසුස්වහන්සේ ලෝකයට පැමිණි සැබෑ ආලෝකයයි. අඳුර, ව්‍යාකූලත්වය සහ වැරදි මාර්ග මැද උන්වහන්සේගේ සත්‍යය අපට නිවැරදි මඟ පෙන්වයි.",
+    meaningEn: "Jesus is the true light who came into the world. In times of darkness, confusion, and uncertainty, His truth guides us toward the right path."
+  },
+  "1 John 4:9": {
+    meaningSi: "දෙවියන්වහන්සේ තම පුත්‍රයාණන් ලෝකයට එවීමෙන් තම ප්‍රේමය අපට පෙන්වා දුන්සේක. සැබෑ ප්‍රේමය වචනවලින් පමණක් නොව කැපවීමෙන් හා ක්‍රියාවෙන් පෙන්විය යුතු බව මෙය අපට උගන්වයි.",
+    meaningEn: "God demonstrated His love by sending His Son into the world. This teaches us that genuine love is shown not only through words but also through sacrifice and action."
+  },
+  "John 3:16": {
+    meaningSi: "දෙවියන්වහන්සේ ලෝකයට දැක්වූ අසීමිත ප්‍රේමය නිසා යේසුස්වහන්සේ අප වෙනුවෙන් දෙන ලදසේක. උන්වහන්සේ කෙරෙහි විශ්වාස කිරීමෙන් සදාකාල ජීවනයේ බලාපොරොත්තුව අපට ලැබේ.",
+    meaningEn: "Because of His immeasurable love for the world, God gave His Son for us. Through faith in Jesus, we receive the hope of eternal life."
+  },
+  "Luke 2:19": {
+    meaningSi: "මරියා සිදුවූ සියල්ල තම සිතේ තබාගෙන මෙනෙහි කළාය. අපගේ ජීවිතයේ දෙවියන්වහන්සේ කරන දේවල් ගැන ඉක්මන් නොවී සිතා, ඒවායේ අර්ථය තේරුම් ගැනීමට කාලය වෙන් කළ යුතුය.",
+    meaningEn: "Mary treasured everything in her heart and reflected on it. We should also take time to remember and thoughtfully consider what God is doing in our lives."
+  },
+  "2 Corinthians 9:15": {
+    meaningSi: "යේසුස් ක්‍රිස්තුස්වහන්සේ දෙවියන්වහන්සේගෙන් ලැබුණු කියා නිම කළ නොහැකි මහත් දීමනාවයි. එම දීමනාව සිහි කරමින් කෘතඥ හදවතකින් දෙවියන්වහන්සේට ස්තුති කළ යුතුය.",
+    meaningEn: "Jesus Christ is God's indescribable gift to us. Remembering this precious gift should fill our hearts with gratitude and thanksgiving to God."
+  },
+  "1 Samuel 7:12": {
+    meaningSi: "සාමුවෙල් එබෙන්-එසෙර් ගල තබා දෙවියන්වහන්සේ මෙතෙක් උපකාර කළ බව සිහි කළේය. අපගේ අතීතය දෙස බලමින් දෙවියන්වහන්සේ දුන් උපකාර මතක් කර උන්වහන්සේට ස්තුති කළ යුතුය.",
+    meaningEn: "Samuel set up the stone of Ebenezer to remember how the Lord had helped them. Looking back, we should remember God's faithfulness and give Him thanks for His help."
+  },
+  "Psalm 65:11": {
+    meaningSi: "දෙවියන්වහන්සේගේ යහපත්කම අපගේ ජීවිතය පුරා පවතී. වසර පුරා ලැබුණු ආශීර්වාද සිහි කරමින්, අපට අවශ්‍ය දේ සපයන උන්වහන්සේ කෙරෙහි කෘතඥ විය යුතුය.",
+    meaningEn: "God's goodness is present throughout our lives. As we remember the blessings of the year, we should remain grateful to the One who provides for us."
+  },
+  "Psalm 103:2–4": {
+    meaningSi: "දෙවියන්වහන්සේ අපට සමාව, සුවය, මිදීම සහ ප්‍රේමය ලබා දෙනසේක. උන්වහන්සේ කළ යහපත් දේ අමතක නොකර, කෘතඥතාවයෙන් උන්වහන්සේට ප්‍රශංසා කිරීමට මෙම පද අපට මතක් කර දෙයි.",
+    meaningEn: "God offers forgiveness, healing, redemption, love, and mercy. These verses remind us not to forget His goodness but to praise Him with grateful hearts."
+  },
+  "Philippians 3:13–14": {
+    meaningSi: "පාවුල් අතීතයේ දේවල්වලට බැඳී නොසිට දෙවියන්වහන්සේගේ කැඳවීමේ ඉලක්කය දෙසට ඉදිරියට ගියේය. අපගේ අතීත අසාර්ථකත්වයන්ගෙන් ඉගෙනගෙන, ක්‍රිස්තුස්වහන්සේ තුළ ඉදිරියට යාමට මෙය දිරිගන්වයි.",
+    meaningEn: "Paul refused to remain held back by the past and pressed forward toward God's calling. This encourages us to learn from our past and keep moving forward in Christ."
+  },
+  "Isaiah 43:18–19": {
+    meaningSi: "දෙවියන්වහන්සේ අලුත් දෙයක් කිරීමට හැකියාව ඇතිසේක. අතීතයේ දුක් හා අසාර්ථකත්වයන්ට පමණක් අවධානය යොමු නොකර, උන්වහන්සේ විවෘත කරන නව මාර්ග සහ අවස්ථා කෙරෙහි විශ්වාසයෙන් බලා සිටිය යුතුය.",
+    meaningEn: "God is able to do a new thing. Rather than focusing only on past pain and failure, we should trust Him to open new paths and opportunities in our lives."
+  },
+  "Psalm 90:12": {
+    meaningSi: "අපගේ ජීවිතයේ දවස් සීමිත බව තේරුම්ගෙන ඒවා ප්‍රඥාවෙන් භාවිත කිරීමට දෙවියන්වහන්සේගෙන් ඉල්ලා සිටිය යුතුය. කාලය අපතේ නොයවා උන්වහන්සේට ප්‍රිය ජීවිතයක් ගත කිරීමට මෙය අපට උගන්වයි.",
+    meaningEn: "We should ask God to help us understand that our days are limited and use them wisely. This teaches us not to waste time but to live lives that are pleasing to Him."
+  }
+};
+
+verses.forEach((verse) => {
+  const meaning = verseMeanings[verse.ref];
+  if (meaning) {
+    verse.meaningSi = meaning.meaningSi;
+    verse.meaningEn = meaning.meaningEn;
+  }
+});
+
 const localDate = new Date();
 const dayStart = new Date(localDate.getFullYear(), localDate.getMonth(), localDate.getDate());
 

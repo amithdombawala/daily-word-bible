@@ -170,6 +170,24 @@
     body[data-theme="dark"] #themeToggleBtn { background:#e4c38a !important; color:#182b20 !important; border-color:#e4c38a !important; }
     body[data-theme="dark"] footer button { color:#9cafa2 !important; }
     body[data-theme="dark"] .related-verse-button { color:#edf5ef !important; }
+
+    /* Ensure dynamically-created verse controls remain readable in dark mode. */
+    body[data-theme="dark"] #related .related-verse-button {
+      background:#26382d !important;
+      color:#f0f6f1 !important;
+      border-color:#526b5a !important;
+    }
+    body[data-theme="dark"] #related > div > div {
+      background:#202f25 !important;
+      color:#e5eee8 !important;
+      border-color:#405747 !important;
+    }
+    body[data-theme="dark"] #decemberList .dec-verse-button {
+      background:#26382d !important;
+      color:#f0f6f1 !important;
+      border-color:#526b5a !important;
+    }
+
   </style>
 
   <script>

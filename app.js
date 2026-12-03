@@ -39,7 +39,7 @@ const db = getFirestore(firebaseApp);
 const VAPID_PUBLIC_KEY = "BHbaV8Ta7SIB976ynBfRjWxqcb7TEJUAbh_VqvsIAGr0BDmRCPTNehhjJnz0HoZNZ0z6E6bihFJrDV6_AgQyAv8";
 
 const ADMIN_EMAILS = ["admin@dailyword.app", "amithdombawala@gmail.com"];
-const DAILY_DISCUSSION_ADMIN_UID = "ytusq6vnfOZW7aquQ2JTgNw11wh2";
+const DAILY_DISCUSSION_ADMIN_UID = "E0MxFKHdOuZN1AuB6iiI7v7OT5G3";
 const CUSTOM_VERSES_CACHE_KEY = "dailyword-custom-verses-cache";
 
 const verses = [

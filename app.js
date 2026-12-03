@@ -1992,6 +1992,7 @@ function setupAdminPanel() {
       }
 
       toast('Admin logged in');
+      await loadDailyDiscussions();
     } catch (err) {
       console.error('Admin login failed:', err);
       toast('Invalid admin credentials');

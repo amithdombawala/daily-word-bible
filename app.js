@@ -1227,8 +1227,79 @@ dailyDiscussionForm?.addEventListener('submit', async event => {
   }
 });
 
+let currentVerseUtterance = null;
+
+function stopVerseSpeech(clearStatus = false) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  currentVerseUtterance = null;
+  const status = document.getElementById('verseAudioStatus');
+  if (status) status.textContent = clearStatus ? '' : 'හඬ නවතා ඇත.';
+}
+
+function speakActiveVerse() {
+  const verse = activeVerse || today;
+  const status = document.getElementById('verseAudioStatus');
+
+  if (!verse?.si) {
+    if (status) status.textContent = 'සවන් දීමට බයිබල් පදයක් නොමැත.';
+    return;
+  }
+
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    if (status) status.textContent = 'මෙම උපකරණයේ හඬ කියවීමේ පහසුකම නොමැත.';
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(verse.si);
+  utterance.lang = 'si-LK';
+  utterance.rate = 0.85;
+  utterance.pitch = 1;
+
+  const sinhalaVoice = window.speechSynthesis.getVoices()
+    .find(voice => /^si([-_]|$)/i.test(voice.lang || ''));
+  if (sinhalaVoice) utterance.voice = sinhalaVoice;
+
+  utterance.onstart = () => {
+    if (status) status.textContent = 'බයිබල් පදයට සවන් දෙමින්...';
+  };
+  utterance.onend = () => {
+    currentVerseUtterance = null;
+    if (status) status.textContent = 'සවන් දීම අවසන්.';
+  };
+  utterance.onerror = () => {
+    currentVerseUtterance = null;
+    if (status) status.textContent = 'සිංහල හඬ ලබාගැනීමට නොහැකි විය. උපකරණයේ Text-to-Speech සැකසුම් පරීක්ෂා කරන්න.';
+  };
+
+  currentVerseUtterance = utterance;
+  window.speechSynthesis.speak(utterance);
+}
+
+document.getElementById('listenVerseBtn')?.addEventListener('click', speakActiveVerse);
+
+document.getElementById('pauseVerseBtn')?.addEventListener('click', () => {
+  if (!('speechSynthesis' in window)) return;
+  if (window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+    const status = document.getElementById('verseAudioStatus');
+    if (status) status.textContent = 'නැවත සවන් දෙමින්...';
+  } else if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.pause();
+    const status = document.getElementById('verseAudioStatus');
+    if (status) status.textContent = 'විරාම කර ඇත.';
+  }
+});
+
+document.getElementById('stopVerseBtn')?.addEventListener('click', () => {
+  stopVerseSpeech(false);
+});
+
 function displayVerse(verse) {
   if (!verse) return;
+  stopVerseSpeech(true);
 
   const refEl = document.getElementById('reference');
   const siEl = document.getElementById('sinhala');

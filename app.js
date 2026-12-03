@@ -921,7 +921,7 @@ function getReadingDates() {
   try {
     const dates = JSON.parse(localStorage.getItem(READING_STREAK_KEY) || '[]');
     return Array.isArray(dates)
-      ? [...new Set(dates.filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value)))].sort()
+      ? [...new Set(dates.filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value)))].sort()
       : [];
   } catch {
     return [];

@@ -1370,23 +1370,115 @@ async function loadReflectionHistory() {
       '<p style="color:#a33;">Reflection History load කිරීමට නොහැක.</p>';
   }
 }
-saveReflectionButton?.addEventListener('click', async () => {
-  if (!reflectionBox) return;
 
-  const targetRef = (activeVerse || today).ref;
-  const value = reflectionBox.value.trim();
+async function saveDailyJournalEntry(verseRef, value) {
+  const user = await connectFirebase();
+  const dateKey = getLocalDateKey(new Date());
+  await setDoc(doc(db, 'users', user.uid, 'dailyJournal', dateKey), {
+    dateKey,
+    verseRef,
+    reflection: value,
+    updatedAt: serverTimestamp()
+  }, { merge: true });
+}
 
-  localStorage.setItem('dailyword-reflection-' + targetRef, value);
+async function loadMonthlyJournal() {
+  const monthInput = document.getElementById('journalMonth');
+  const summary = document.getElementById('monthlyJournalSummary');
+  const entriesEl = document.getElementById('monthlyJournalEntries');
+  if (!monthInput || !summary || !entriesEl) return;
+
+  const currentMonth = getLocalDateKey(new Date()).slice(0, 7);
+  const selectedMonth = monthInput.value || currentMonth;
+  monthInput.value = selectedMonth;
+  summary.textContent = 'මාසික සාරාංශය ලබාගනිමින්...';
+  entriesEl.innerHTML = '';
 
   try {
+    const user = await connectFirebase();
+    const journalRef = collection(db, 'users', user.uid, 'dailyJournal');
+    const journalQuery = query(journalRef, orderBy('dateKey', 'desc'));
+    const snapshot = await getDocs(journalQuery);
+    const monthEntries = snapshot.docs
+      .map(item => ({ id: item.id, ...item.data() }))
+      .filter(item => String(item.dateKey || item.id).startsWith(selectedMonth));
+
+    const readingDates = getReadingDates().filter(date => date.startsWith(selectedMonth));
+    const monthParts = selectedMonth.split('-').map(Number);
+    const daysInMonth = new Date(monthParts[0], monthParts[1], 0).getDate();
+    const daysElapsed = selectedMonth === currentMonth
+      ? new Date().getDate()
+      : selectedMonth < currentMonth ? daysInMonth : 0;
+
+    summary.innerHTML = '';
+    const stats = document.createElement('div');
+    stats.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;';
+    [
+      ['කියවූ දින', readingDates.length + ' / ' + daysElapsed],
+      ['සටහන් කළ දින', monthEntries.length]
+    ].forEach(([label, value]) => {
+      const card = document.createElement('div');
+      card.style.cssText = 'background:#ffffff;border:1px solid #d9e2dc;border-radius:10px;padding:10px;';
+      const name = document.createElement('div');
+      name.style.cssText = 'font-size:0.8rem;color:#52695c;';
+      name.textContent = label;
+      const number = document.createElement('strong');
+      number.style.cssText = 'display:block;font-size:1.25rem;color:#1d3b2b;';
+      number.textContent = value;
+      card.append(name, number);
+      stats.appendChild(card);
+    });
+    summary.appendChild(stats);
+
+    const title = document.createElement('p');
+    title.style.cssText = 'margin:10px 0 0;font-size:0.86rem;color:#52695c;';
+    title.textContent = monthEntries.length
+      ? 'මෙම මාසයේ සුරැකි මෙනෙහි කිරීම් ' + monthEntries.length + 'ක් ඇත.'
+      : 'මෙම මාසයට තවම දිනපතා සටහන් නැත.';
+    summary.appendChild(title);
+
+    monthEntries.forEach(entry => {
+      const card = document.createElement('article');
+      card.style.cssText = 'padding:12px;margin:8px 0;border:1px solid #d9e2dc;border-radius:10px;background:#ffffff;';
+      const heading = document.createElement('strong');
+      heading.textContent = entry.dateKey + ' · ' + (entry.verseRef || 'දිනපතා සටහන');
+      const note = document.createElement('p');
+      note.style.cssText = 'margin:6px 0 0;white-space:pre-wrap;color:#3d5448;';
+      note.textContent = entry.reflection || 'සටහනක් ඇතුළත් කර නැත.';
+      card.append(heading, note);
+      entriesEl.appendChild(card);
+    });
+  } catch (error) {
+    console.error('Could not load monthly journal:', error);
+    summary.textContent = 'මාසික සටහන් ලබාගැනීමට නොහැක. අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න.';
+  }
+}
+
+document.getElementById('journalMonth')?.addEventListener('change', loadMonthlyJournal);
+
+saveReflectionButton?.addEventListener('click', async () => {
+  if (!reflectionBox) return;
+  const targetRef = (activeVerse || today).ref;
+  const value = reflectionBox.value.trim();
+  if (!value) {
+    toast('කරුණාකර අද දවසේ සටහන ලියන්න.');
+    reflectionBox.focus();
+    return;
+  }
+  localStorage.setItem('dailyword-reflection-' + targetRef, value);
+  try {
     await saveReflectionToFirebase(targetRef, value);
-    toast('සටහන සුරකින ලදී · Reflection saved');
+    await saveDailyJournalEntry(targetRef, value);
+    toast('දිනපතා සටහන සුරකින ලදී · Saved to Monthly Journal');
     await loadReflectionHistory();
+    await loadMonthlyJournal();
   } catch (error) {
     console.error('Could not save reflection:', error);
-    toast('Local වල සුරැකුණා; cloud sync අසාර්ථකයි');
+    toast('සටහන Cloud එකට සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න.');
   }
 });
+
+loadMonthlyJournal();
 
 let extractedDocxLines = [];
 

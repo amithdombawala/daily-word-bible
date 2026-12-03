@@ -10,12 +10,14 @@ import {
   getFirestore,
   collection,
   doc,
+  addDoc,
   getDoc,
   getDocs,
   setDoc,
   deleteDoc,
   query,
   orderBy,
+  limit,
   onSnapshot,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
@@ -765,6 +767,188 @@ document.getElementById('shareVerseImageBtn')?.addEventListener('click', async (
       if (error?.name !== 'AbortError') toast('Share කිරීම අසාර්ථක විය');
     }
   }, 'image/png');
+});
+
+// Other menu and public Daily Discussion
+const otherModal = document.getElementById('otherModal');
+const otherToggleButton = document.getElementById('otherToggleBtn');
+const verseImageModal = document.getElementById('verseImageModal');
+const dailyDiscussionForm = document.getElementById('dailyDiscussionForm');
+
+function openOtherModal() {
+  if (!otherModal) return;
+  otherModal.hidden = false;
+  otherToggleButton?.setAttribute('aria-expanded', 'true');
+  document.getElementById('otherMenu').hidden = false;
+  document.getElementById('dailyDiscussionPanel').hidden = true;
+  document.getElementById('closeOtherModalBtn')?.focus();
+}
+
+function closeOtherModal() {
+  if (!otherModal) return;
+  otherModal.hidden = true;
+  otherToggleButton?.setAttribute('aria-expanded', 'false');
+  if (verseImageModal?.hidden !== false) document.body.style.overflow = '';
+  otherToggleButton?.focus();
+}
+
+otherToggleButton?.addEventListener('click', openOtherModal);
+document.getElementById('closeOtherModalBtn')?.addEventListener('click', closeOtherModal);
+otherModal?.addEventListener('click', event => {
+  if (event.target === otherModal) closeOtherModal();
+});
+
+document.getElementById('openVerseImageFromOtherBtn')?.addEventListener('click', () => {
+  closeOtherModal();
+  if (verseImageModal) {
+    verseImageModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    drawVerseImage(activeVerse || today);
+    document.getElementById('closeVerseImageModalBtn')?.focus();
+  }
+});
+
+document.getElementById('closeVerseImageModalBtn')?.addEventListener('click', () => {
+  if (verseImageModal) verseImageModal.hidden = true;
+  document.body.style.overflow = '';
+  otherToggleButton?.focus();
+});
+
+verseImageModal?.addEventListener('click', event => {
+  if (event.target === verseImageModal) {
+    verseImageModal.hidden = true;
+    document.body.style.overflow = '';
+    otherToggleButton?.focus();
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (otherModal && !otherModal.hidden) closeOtherModal();
+  else if (verseImageModal && !verseImageModal.hidden) {
+    verseImageModal.hidden = true;
+    document.body.style.overflow = '';
+    otherToggleButton?.focus();
+  }
+});
+
+async function loadDailyDiscussions() {
+  const list = document.getElementById('dailyDiscussionList');
+  if (!list) return;
+  list.textContent = 'අදහස් ලබාගනිමින්...';
+
+  try {
+    await connectFirebase();
+    const discussionQuery = query(
+      collection(db, 'dailyDiscussions'),
+      orderBy('createdAt', 'desc'),
+      limit(50)
+    );
+    const snapshot = await getDocs(discussionQuery);
+    list.innerHTML = '';
+
+    if (snapshot.empty) {
+      const empty = document.createElement('p');
+      empty.style.cssText = 'margin:0;color:#52695c;font-size:0.88rem;';
+      empty.textContent = 'තවම අදහස් පළ කර නැත. ඔබගේ අදහස පළ කර සාකච්ඡාව ආරම්භ කරන්න.';
+      list.appendChild(empty);
+      return;
+    }
+
+    snapshot.forEach(item => {
+      const data = item.data();
+      const card = document.createElement('article');
+      card.style.cssText = 'padding:12px;border:1px solid #d9e2dc;border-radius:12px;background:#ffffff;color:#24352c;';
+      const header = document.createElement('div');
+      header.style.cssText = 'display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;';
+      const author = document.createElement('strong');
+      author.textContent = data.displayName || 'නම සඳහන් කර නැත';
+      const date = document.createElement('span');
+      date.style.cssText = 'font-size:0.78rem;color:#6b7d72;';
+      let dateLabel = data.dateKey || '';
+      if (data.createdAt?.toDate) {
+        dateLabel = data.createdAt.toDate().toLocaleString('si-LK', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        });
+      }
+      date.textContent = dateLabel;
+      const message = document.createElement('p');
+      message.style.cssText = 'margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;';
+      message.textContent = data.text || '';
+      const verse = document.createElement('div');
+      verse.style.cssText = 'margin-top:8px;font-size:0.8rem;color:#52695c;';
+      verse.textContent = data.verseRef ? 'අද පදය: ' + data.verseRef : '';
+      header.append(author, date);
+      card.append(header, message);
+      if (data.verseRef) card.appendChild(verse);
+      list.appendChild(card);
+    });
+  } catch (error) {
+    console.error('Could not load Daily Discussion:', error);
+    list.textContent = 'අදහස් ලබාගැනීමට නොහැකි විය. Firebase Firestore Rules අවසර පරීක්ෂා කරන්න.';
+  }
+}
+
+document.getElementById('openDailyDiscussionBtn')?.addEventListener('click', async () => {
+  const menu = document.getElementById('otherMenu');
+  const panel = document.getElementById('dailyDiscussionPanel');
+  if (menu) menu.hidden = true;
+  if (panel) panel.hidden = false;
+  const currentRef = (activeVerse || today)?.ref || 'අද දවසේ බයිබල් පදය';
+  const refEl = document.getElementById('discussionVerseReference');
+  if (refEl) refEl.textContent = currentRef;
+  await loadDailyDiscussions();
+  document.getElementById('discussionText')?.focus();
+});
+
+document.getElementById('backToOtherMenuBtn')?.addEventListener('click', () => {
+  document.getElementById('dailyDiscussionPanel').hidden = true;
+  document.getElementById('otherMenu').hidden = false;
+  document.getElementById('openDailyDiscussionBtn')?.focus();
+});
+
+document.getElementById('refreshDailyDiscussionsBtn')?.addEventListener('click', loadDailyDiscussions);
+
+dailyDiscussionForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const nameInput = document.getElementById('discussionDisplayName');
+  const textInput = document.getElementById('discussionText');
+  const status = document.getElementById('dailyDiscussionStatus');
+  const submitButton = document.getElementById('submitDailyDiscussionBtn');
+  const message = (textInput?.value || '').trim();
+  const displayName = (nameInput?.value || '').trim().slice(0, 40);
+
+  if (!message) {
+    if (status) status.textContent = 'කරුණාකර ඔබගේ අදහස ලියන්න.';
+    textInput?.focus();
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'පළ කරමින්...';
+  if (status) status.textContent = 'ඔබගේ අදහස සුරකිමින්...';
+
+  try {
+    const user = await connectFirebase();
+    await addDoc(collection(db, 'dailyDiscussions'), {
+      uid: user.uid,
+      displayName: displayName || 'නම සඳහන් කර නැත',
+      text: message.slice(0, 600),
+      verseRef: (activeVerse || today)?.ref || '',
+      dateKey: getLocalDateKey(new Date()),
+      createdAt: serverTimestamp()
+    });
+    textInput.value = '';
+    if (status) status.textContent = 'ඔබගේ අදහස සාර්ථකව පළ කළා. ස්තුතියි!';
+    await loadDailyDiscussions();
+  } catch (error) {
+    console.error('Could not publish Daily Discussion:', error);
+    if (status) status.textContent = 'අදහස පළ කිරීමට නොහැකි විය. Firebase Firestore Rules අවසර යාවත්කාලීන කළ යුතු විය හැකියි.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'අදහස පළ කරන්න';
+  }
 });
 
 function displayVerse(verse) {

@@ -19,6 +19,7 @@ import {
   onSnapshot,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+import { getMessaging, getToken, onMessage, isSupported } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyCsC5eU1ZjxObi6ARA49BoFLmV8U8vDm9I",
@@ -32,6 +33,8 @@ const firebaseConfig = {
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
+
+const VAPID_PUBLIC_KEY = "BHbaV8Ta7SIB976ynBfRjWxqcb7TEJUAbh_VqvsIAGr0BDmRCPTNehhjJnz0HoZNZ0z6E6bihFJrDV6_AgQyAv8";
 
 const ADMIN_EMAILS = ["admin@dailyword.app", "amithdombawala@gmail.com"];
 const CUSTOM_VERSES_CACHE_KEY = "dailyword-custom-verses-cache";
@@ -847,6 +850,85 @@ async function connectFirebase() {
 
   return currentUser;
 }
+
+
+let messagingInstancePromise = isSupported()
+  .then(supported => supported ? getMessaging(firebaseApp) : null)
+  .catch(error => {
+    console.warn('Firebase Messaging is not supported:', error);
+    return null;
+  });
+
+async function enableDailyNotifications() {
+  const button = document.getElementById('enableNotificationsBtn');
+  const status = document.getElementById('notificationStatus');
+
+  if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+    if (status) status.textContent = 'මෙම browser එකේ notifications සහාය නොදක්වයි.';
+    return;
+  }
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Enabling...';
+  }
+
+  try {
+    const permission = await Notification.requestPermission();
+
+    if (permission !== 'granted') {
+      if (status) status.textContent = 'Notifications අවසරය ලබා දී නැත. Browser settings වලින් අවසර දෙන්න.';
+      return;
+    }
+
+    const messaging = await messagingInstancePromise;
+    if (!messaging) {
+      if (status) status.textContent = 'මෙම browser එකේ Firebase notifications සහාය නොදක්වයි.';
+      return;
+    }
+
+    const registration = await navigator.serviceWorker.ready;
+    const token = await getToken(messaging, {
+      vapidKey: VAPID_PUBLIC_KEY,
+      serviceWorkerRegistration: registration
+    });
+
+    if (!token) {
+      if (status) status.textContent = 'Notification token එක ලබාගත නොහැකි විය.';
+      return;
+    }
+
+    const user = await connectFirebase();
+    await setDoc(doc(db, 'notificationTokens', user.uid), {
+      uid: user.uid,
+      token,
+      platform: 'web',
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    if (status) status.textContent = 'දිනපතා දැනුම්දීම් සක්‍රියයි · Daily notifications enabled.';
+    if (button) button.textContent = 'Notifications Enabled';
+
+    onMessage(messaging, payload => {
+      const title = payload.notification?.title || 'Daily Word';
+      const body = payload.notification?.body || 'අද දවසේ දේව වචනය කියවන්න.';
+      toast(title + ' — ' + body);
+    });
+  } catch (error) {
+    console.error('Unable to enable notifications:', error);
+    if (status) status.textContent = 'සක්‍රිය කළ නොහැක. නැවත උත්සාහ කරන්න.';
+    if (button) button.textContent = 'Enable Daily Notifications';
+  } finally {
+    if (button && button.textContent === 'Enabling...') {
+      button.disabled = false;
+      button.textContent = 'Enable Daily Notifications';
+    } else if (button && button.textContent !== 'Notifications Enabled') {
+      button.disabled = false;
+    }
+  }
+}
+
+document.getElementById('enableNotificationsBtn')?.addEventListener('click', enableDailyNotifications);
 
 function reflectionDocumentId(ref) {
   return encodeURIComponent(ref);

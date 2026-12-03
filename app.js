@@ -956,6 +956,16 @@ function calculateReadingStreaks(dates) {
   return { current, best, todayKey, dateSet };
 }
 
+function placeReadingStreakAfterMeaning() {
+  const meaningSection = document.getElementById('meaningSi')?.closest('section');
+  const streakSection = document.getElementById('readingStreakSection');
+  if (meaningSection && streakSection && meaningSection.nextElementSibling !== streakSection) {
+    meaningSection.insertAdjacentElement('afterend', streakSection);
+  }
+}
+
+placeReadingStreakAfterMeaning();
+
 function renderReadingStreak() {
   const currentEl = document.getElementById('currentReadingStreak');
   const bestEl = document.getElementById('bestReadingStreak');
@@ -1386,6 +1396,8 @@ async function loadMonthlyJournal() {
   const monthInput = document.getElementById('journalMonth');
   const summary = document.getElementById('monthlyJournalSummary');
   const entriesEl = document.getElementById('monthlyJournalEntries');
+  const journalSection = document.getElementById('monthlyJournalSection');
+  if (journalSection) { journalSection.style.display = 'block'; journalSection.style.visibility = 'visible'; }
   if (!monthInput || !summary || !entriesEl) return;
 
   const currentMonth = getLocalDateKey(new Date()).slice(0, 7);

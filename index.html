@@ -51,10 +51,13 @@
       .snow-scripture-card::before,
       .snow-scripture-card::after { animation: none; }
     }
-    /* Reduce the gap between the date/month row and today's verse on phones. */
+    /* Keep the date/month row close to today's verse on phones. */
     @media (max-width: 600px) {
       body { padding-top: 8px !important; }
-      main > header { margin-bottom: 8px !important; }
+      main > header {
+        row-gap: 4px !important;
+        margin-bottom: 4px !important;
+      }
     }
   </style>
 </head>

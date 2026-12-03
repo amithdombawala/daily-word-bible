@@ -611,6 +611,154 @@ function getDecemberVerses() {
     });
 }
 
+let selectedVerseImageStyle = 'dark-green';
+
+function drawVerseImage(verse) {
+  const canvas = document.getElementById('verseImageCanvas');
+  if (!canvas || !verse) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const themes = {
+    'dark-green': { top:'#244b36', bottom:'#0d2117', text:'#f7f5ed', accent:'#e4c38a', line:'rgba(255,255,255,.24)' },
+    nature: { top:'#8aa88a', bottom:'#203d2b', text:'#fffdf4', accent:'#f0d69b', line:'rgba(255,255,255,.34)' },
+    sunrise: { top:'#f4c58e', bottom:'#9b5545', text:'#fffaf0', accent:'#fff0c9', line:'rgba(255,255,255,.4)' },
+    minimal: { top:'#f7f5ed', bottom:'#e8e5d8', text:'#20382e', accent:'#9b7540', line:'rgba(32,56,46,.25)' }
+  };
+  const theme = themes[selectedVerseImageStyle] || themes['dark-green'];
+  const gradient = ctx.createLinearGradient(0, 0, W, H);
+  gradient.addColorStop(0, theme.top);
+  gradient.addColorStop(1, theme.bottom);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, W, H);
+
+  if (selectedVerseImageStyle === 'nature') {
+    ctx.fillStyle = 'rgba(255,255,255,.08)';
+    for (let n=0;n<9;n++) {
+      ctx.beginPath();
+      ctx.arc(120+n*120, 160+(n%3)*75, 95+(n%2)*35, 0, Math.PI*2);
+      ctx.fill();
+    }
+  } else if (selectedVerseImageStyle === 'sunrise') {
+    const sun = ctx.createRadialGradient(800,220,20,800,220,520);
+    sun.addColorStop(0,'rgba(255,244,204,.72)');
+    sun.addColorStop(1,'rgba(255,244,204,0)');
+    ctx.fillStyle=sun; ctx.fillRect(0,0,W,H);
+  } else if (selectedVerseImageStyle === 'minimal') {
+    ctx.strokeStyle='rgba(32,56,46,.22)'; ctx.lineWidth=3;
+    ctx.strokeRect(54,54,W-108,H-108);
+  }
+
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillStyle=theme.accent;
+  ctx.font='600 30px sans-serif';
+  ctx.fillText('දිනපතා දේව වචනය', W/2, 190);
+  ctx.strokeStyle=theme.line; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(210,255); ctx.lineTo(W-210,255); ctx.stroke();
+
+  const verseText = String(verse.si || '').trim();
+  const maxWidth = 850;
+  let fontSize = 52;
+  let lines = [];
+  function wrapAt(size) {
+    ctx.font = '500 '+size+'px "Noto Sans Sinhala", "Nirmala UI", sans-serif';
+    const words = verseText.split(/\s+/);
+    const result=[]; let line='';
+    for (const word of words) {
+      const test=line ? line+' '+word : word;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        result.push(line); line=word;
+      } else line=test;
+    }
+    if(line) result.push(line);
+    return result;
+  }
+  do {
+    lines=wrapAt(fontSize);
+    if (lines.length*fontSize*1.85 <= 760) break;
+    fontSize-=2;
+  } while(fontSize>30);
+  ctx.font='500 '+fontSize+'px "Noto Sans Sinhala", "Nirmala UI", sans-serif';
+  ctx.fillStyle=theme.text;
+  const lineHeight=fontSize*1.85;
+  const startY=675-(lines.length*lineHeight)/2;
+  lines.forEach((line,index)=>ctx.fillText(line,W/2,startY+index*lineHeight,{maxWidth}));
+  ctx.strokeStyle=theme.line;
+  ctx.beginPath(); ctx.moveTo(210,1110); ctx.lineTo(W-210,1110); ctx.stroke();
+  ctx.fillStyle=theme.accent;
+  ctx.font='600 36px sans-serif';
+  ctx.fillText(String(verse.ref || ''),W/2,1180);
+  ctx.fillStyle=theme.text;
+  ctx.globalAlpha=.78;
+  ctx.font='500 25px sans-serif';
+  ctx.fillText('Daily Word',W/2,1250);
+  ctx.globalAlpha=1;
+}
+
+function getVerseImageTarget() {
+  return activeVerse || today;
+}
+
+document.querySelectorAll('.verse-image-style').forEach(button => {
+  button.addEventListener('click', () => {
+    selectedVerseImageStyle = button.dataset.style || 'dark-green';
+    document.querySelectorAll('.verse-image-style').forEach(item => {
+      const selected = item === button;
+      item.setAttribute('aria-pressed', String(selected));
+      item.style.background = selected ? '#1d3b2b' : '#ffffff';
+      item.style.color = selected ? '#ffffff' : '#172d22';
+      item.style.borderColor = selected ? '#1d3b2b' : '#cfd9d2';
+    });
+    drawVerseImage(getVerseImageTarget());
+  });
+});
+
+document.getElementById('downloadVerseImageBtn')?.addEventListener('click', () => {
+  const canvas = document.getElementById('verseImageCanvas');
+  if (!canvas) return;
+  canvas.toBlob(blob => {
+    if (!blob) {
+      toast('පින්තූරය සකස් කළ නොහැක');
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'daily-word-verse.png';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('පින්තූරය Download විය');
+  }, 'image/png');
+});
+
+document.getElementById('shareVerseImageBtn')?.addEventListener('click', async () => {
+  const canvas = document.getElementById('verseImageCanvas');
+  if (!canvas) return;
+  canvas.toBlob(async blob => {
+    if (!blob) {
+      toast('පින්තූරය සකස් කළ නොහැක');
+      return;
+    }
+    const file = new File([blob], 'daily-word-verse.png', { type: 'image/png' });
+    try {
+      if (navigator.share && navigator.canShare && navigator.canShare({ files:[file] })) {
+        await navigator.share({ title:'Daily Word', files:[file] });
+      } else {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href=url; link.download='daily-word-verse.png';
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast('මෙම browser එකේ direct share නැහැ. පින්තූරය Download කළා.');
+      }
+    } catch (error) {
+      if (error?.name !== 'AbortError') toast('Share කිරීම අසාර්ථක විය');
+    }
+  }, 'image/png');
+});
+
 function displayVerse(verse) {
   if (!verse) return;
 
@@ -624,6 +772,7 @@ function displayVerse(verse) {
   if (refEl) refEl.textContent = verse.ref;
   if (siEl) siEl.textContent = `“${verse.si}”`;
   if (enEl) enEl.textContent = `“${verse.en || ''}”`;
+  drawVerseImage(verse);
   if (meaningSiEl) meaningSiEl.textContent = verse.meaningSi || '';
   if (meaningEnEl) meaningEnEl.textContent = verse.meaningEn || '';
 

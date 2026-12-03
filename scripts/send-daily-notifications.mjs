@@ -21,10 +21,14 @@ if (snapshot.empty) {
 }
 
 const entries = snapshot.docs
-  .map((doc) => ({ ref: doc.ref, token: doc.data().token }))
+  .map((doc) => ({ ref: doc.ref, token: doc.data().token, deviceInfo: doc.data().deviceInfo || null, serviceWorkerScope: doc.data().serviceWorkerScope || null }))
   .filter((entry) => typeof entry.token === "string" && entry.token.length > 0);
 
 console.log(`Found ${entries.length} notification token(s).`);
+entries.forEach((entry, index) => {
+  const info = entry.deviceInfo || {};
+  console.log(`Token ${index + 1}: standalone=${info.standalone ?? 'unknown'}, platform=${info.platform || 'unknown'}, scope=${entry.serviceWorkerScope || 'unknown'}`);
+});
 
 for (let start = 0; start < entries.length; start += 500) {
   const batch = entries.slice(start, start + 500);
@@ -46,6 +50,7 @@ for (let start = 0; start < entries.length; start += 500) {
 
   const invalidRefs = [];
   result.responses.forEach((response, index) => {
+    console.log(`Token ${start + index + 1} delivery: ${response.success ? 'ACCEPTED_BY_FCM' : 'FAILED'}${response.error?.code ? ' (' + response.error.code + ')' : ''}`);
     if (!response.success) {
       const code = response.error?.code || "";
       console.error("FCM send failed:", code, response.error?.message || "");

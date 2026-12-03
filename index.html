@@ -25,7 +25,7 @@
 
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
         <button type="button" id="themeToggleBtn" aria-label="Switch to dark mode" aria-pressed="false" style="font-family:inherit;font-weight:600;border-radius:999px;padding:9px 14px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:1px solid #d5dfd8;">🌙 Dark Mode</button>
-        <button type="button" id="otherToggleBtn" aria-expanded="false" style="display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-size:0.78rem;font-weight:600;border-radius:999px;padding:5px 10px;background:#e4c38a;color:#182b20;border:1px solid #d5dfd8;cursor:pointer;">Verse Image</button>
+        <button type="button" id="otherToggleBtn" aria-expanded="false" style="display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-size:0.78rem;font-weight:600;border-radius:999px;padding:5px 12px;background:#e4c38a;color:#182b20;border:1px solid #d5dfd8;cursor:pointer;">Other</button>
         <div id="fontSizeControls" role="group" aria-label="අකුරු ප්‍රමාණය" style="display:flex;align-items:center;gap:4px;margin-top:2px;">
           <span style="font-size:0.72rem;color:#52695c;margin-right:2px;">අකුරු</span>
           <button type="button" id="fontSizeDecrease" aria-label="අකුරු කුඩා කරන්න" title="අකුරු කුඩා කරන්න" style="font-family:inherit;font-size:0.78rem;font-weight:700;border:1px solid #cfd9d2;border-radius:8px;padding:4px 8px;background:#fafbfa;color:#1d3b2b;cursor:pointer;">A−</button>
@@ -115,6 +115,52 @@
       </div>
       <div id="verseImageStatus" role="status" aria-live="polite" style="margin-top:10px;color:#52695c;font-size:0.85rem;"></div>
     </section>
+    </div>
+
+    <!-- Other menu: community discussion and verse image tools -->
+    <div id="otherModal" hidden role="dialog" aria-modal="true" aria-label="Other options" style="position:fixed;inset:0;z-index:1100;background:rgba(8,20,13,0.78);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;">
+      <section style="background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin:0;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-sizing:border-box;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+          <h2 style="margin:0;font-size:1.2rem;color:#172d22;">Other · වෙනත් පහසුකම්</h2>
+          <button type="button" id="closeOtherModalBtn" aria-label="Close" style="flex-shrink:0;border:0;border-radius:50%;width:36px;height:36px;background:#e4c38a;color:#182b20;font-size:1.2rem;cursor:pointer;">×</button>
+        </div>
+        <div id="otherMenu" style="display:grid;gap:10px;">
+          <button type="button" id="openDailyDiscussionBtn" style="width:100%;text-align:left;font-family:inherit;font-weight:600;border-radius:14px;padding:15px;background:#1d3b2b;color:#f5f2eb;border:none;cursor:pointer;">
+            💬 Daily Discussion · අද දවසේ අදහස්
+            <span style="display:block;font-size:0.82rem;font-weight:400;opacity:.85;margin-top:3px;">අද බයිබල් පදය ගැන ඔබගේ අදහස බෙදාගන්න</span>
+          </button>
+          <button type="button" id="openVerseImageFromOtherBtn" style="width:100%;text-align:left;font-family:inherit;font-weight:600;border-radius:14px;padding:15px;background:#e4c38a;color:#182b20;border:none;cursor:pointer;">
+            🖼 Verse Image · බයිබල් පද පින්තූර
+            <span style="display:block;font-size:0.82rem;font-weight:400;margin-top:3px;">අද පදයෙන් පින්තූරයක් නිර්මාණය කරන්න</span>
+          </button>
+        </div>
+        <section id="dailyDiscussionPanel" hidden style="margin-top:4px;">
+          <button type="button" id="backToOtherMenuBtn" style="font-family:inherit;font-weight:600;border:1px solid #cfd9d2;border-radius:10px;padding:8px 12px;background:#fff;color:#1d3b2b;cursor:pointer;margin-bottom:12px;">← Other වෙත</button>
+          <h3 style="margin:0 0 5px;font-size:1.12rem;color:#172d22;">Daily Discussion · අද දවසේ අදහස්</h3>
+          <p style="margin:0 0 12px;color:#52695c;font-size:0.88rem;">අද දවසේ බයිබල් පදය ගැන ඔබට ලැබුණු අදහස සභාවේ අනෙක් අය සමඟ බෙදාගන්න.</p>
+          <div style="background:#f0f5f1;border:1px solid #d9e2dc;border-radius:12px;padding:10px;margin-bottom:12px;color:#1d3b2b;font-size:0.9rem;">
+            අද දවසේ පදය: <strong id="discussionVerseReference">—</strong>
+          </div>
+          <form id="dailyDiscussionForm">
+            <label for="discussionDisplayName" style="display:block;font-size:0.88rem;color:#52695c;margin-bottom:5px;">ඔබගේ නම (අත්‍යවශ්‍ය නැත)</label>
+            <input id="discussionDisplayName" type="text" maxlength="40" placeholder="නම ඇතුළත් කරන්න (optional)" style="width:100%;box-sizing:border-box;font:inherit;border:1px solid #cfd9d2;border-radius:10px;padding:10px 12px;background:#fff;color:#172d22;margin-bottom:10px;">
+            <label for="discussionText" style="display:block;font-size:0.88rem;color:#52695c;margin-bottom:5px;">ඔබගේ අදහස</label>
+            <textarea id="discussionText" rows="4" maxlength="600" required placeholder="අද දේව වචනයෙන් ඔබට ලැබුණු පණිවිඩය ලියන්න..." style="width:100%;box-sizing:border-box;font:inherit;border:1px solid #cfd9d2;border-radius:10px;padding:10px 12px;background:#fff;color:#172d22;margin-bottom:8px;resize:vertical;"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span style="font-size:0.78rem;color:#52695c;">අක්ෂර 600ක් දක්වා</span>
+              <button id="submitDailyDiscussionBtn" type="submit" style="font-family:inherit;font-weight:600;border-radius:10px;padding:10px 15px;background:#1d3b2b;color:#f5f2eb;border:none;cursor:pointer;">අදහස පළ කරන්න</button>
+            </div>
+          </form>
+          <div id="dailyDiscussionStatus" role="status" aria-live="polite" style="font-size:0.85rem;color:#52695c;margin-bottom:10px;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 8px;">
+            <h4 style="margin:0;color:#172d22;font-size:1rem;">සභාවේ අදහස්</h4>
+            <button type="button" id="refreshDailyDiscussionsBtn" style="font-family:inherit;font-size:0.82rem;border:1px solid #cfd9d2;border-radius:9px;padding:7px 10px;background:#fff;color:#1d3b2b;cursor:pointer;">↻ යාවත්කාලීන</button>
+          </div>
+          <div id="dailyDiscussionList" aria-live="polite" style="display:grid;gap:8px;">
+            <p style="margin:0;color:#52695c;font-size:0.88rem;">අදහස් ලබාගනිමින්...</p>
+          </div>
+        </section>
+      </section>
     </div>
 
     <!-- December Plan (Shown automatically when December verses are published) -->
@@ -210,6 +256,12 @@
   <style>
     :root { color-scheme: light; }
     #verseImageModal[hidden] { display:none !important; }
+    #otherModal[hidden], #dailyDiscussionPanel[hidden] { display:none !important; }
+    body[data-theme="dark"] #otherModal > section { background:#1b2921 !important; border-color:#34483b !important; color:#e5eee8 !important; }
+    body[data-theme="dark"] #dailyDiscussionPanel h3, body[data-theme="dark"] #dailyDiscussionPanel h4 { color:#e5eee8 !important; }
+    body[data-theme="dark"] #dailyDiscussionPanel input, body[data-theme="dark"] #dailyDiscussionPanel textarea { background:#101a15 !important; color:#e5eee8 !important; border-color:#526b5a !important; }
+    body[data-theme="dark"] #dailyDiscussionPanel [style*="background:#f0f5f1"] { background:#26382d !important; border-color:#405747 !important; color:#e5eee8 !important; }
+    body[data-theme="dark"] #dailyDiscussionPanel article { background:#26382d !important; border-color:#405747 !important; color:#e5eee8 !important; }
     #readingStreakSection [id^="currentReadingStreak"],
     #readingStreakSection [id="bestReadingStreak"] { line-height:1.2; }
     body[data-theme="dark"] #readingStreakSection strong { color:#f0d39e !important; }

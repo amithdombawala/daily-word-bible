@@ -1292,7 +1292,7 @@ function getSinhalaSpokenReference(reference) {
     'Jude':'යූදස්', 'Revelation':'එළිදරව්'
   };
 
-  const match = String(reference || '').trim().match(/^(.+?)\\s+(\\d+):(\\d+)(?:\\s*[–-]\\s*(\\d+))?$/);
+  const match = String(reference || '').trim().match(/^(.+?)\s+(\d+):(\d+)(?:\s*[–-]\s*(\d+))?$/);
   if (!match) return String(reference || '');
   const book = books[match[1]] || match[1];
   const chapter = numberToSinhalaOrdinal(Number(match[2]));

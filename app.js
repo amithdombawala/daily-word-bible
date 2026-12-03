@@ -1253,31 +1253,59 @@ function speakActiveVerse() {
   }
 
   window.speechSynthesis.cancel();
-  // Announce today's Scripture reference before reading the Sinhala verse.
-  const spokenText = `අද දවසේ බයිබල් පදයයි. ${verse.ref}. ${verse.si}`;
-  const utterance = new SpeechSynthesisUtterance(spokenText);
-  utterance.lang = 'si-LK';
-  utterance.rate = 0.85;
-  utterance.pitch = 1;
 
-  const sinhalaVoice = window.speechSynthesis.getVoices()
-    .find(voice => /^si([-_]|$)/i.test(voice.lang || ''));
-  if (sinhalaVoice) utterance.voice = sinhalaVoice;
+  const voice = window.speechSynthesis.getVoices()
+    .find(item => /^si([-_]|$)/i.test(item.lang || ''));
 
-  utterance.onstart = () => {
-    if (status) status.textContent = 'අද දවසේ බයිබල් පදය කියවමින්...';
+  // Read the introduction and reference first, then start the verse
+  // as a separate utterance for better compatibility with Android TTS.
+  const referenceUtterance = new SpeechSynthesisUtterance(
+    `අද දවසේ බයිබල් පදයයි. ${verse.ref}.`
+  );
+  referenceUtterance.lang = 'si-LK';
+  referenceUtterance.rate = 0.85;
+  referenceUtterance.pitch = 1;
+  if (voice) referenceUtterance.voice = voice;
+
+  const verseUtterance = new SpeechSynthesisUtterance(verse.si);
+  verseUtterance.lang = 'si-LK';
+  verseUtterance.rate = 0.85;
+  verseUtterance.pitch = 1;
+  if (voice) verseUtterance.voice = voice;
+
+  referenceUtterance.onstart = () => {
+    if (status) status.textContent = 'අද දවසේ බයිබල් පදයේ යොමුව කියවමින්...';
   };
-  utterance.onend = () => {
+
+  referenceUtterance.onend = () => {
+    if (currentVerseUtterance !== referenceUtterance) return;
+    currentVerseUtterance = verseUtterance;
+    if (status) status.textContent = 'දැන් බයිබල් පදය කියවමින්...';
+    window.speechSynthesis.speak(verseUtterance);
+  };
+
+  referenceUtterance.onerror = () => {
+    if (currentVerseUtterance !== referenceUtterance) return;
+    currentVerseUtterance = null;
+    if (status) status.textContent = 'පදයේ යොමුව කියවීමට නොහැකි විය. Text-to-Speech සැකසුම් පරීක්ෂා කරන්න.';
+  };
+
+  verseUtterance.onstart = () => {
+    if (status) status.textContent = 'බයිබල් පදයට සවන් දෙමින්...';
+  };
+  verseUtterance.onend = () => {
+    if (currentVerseUtterance !== verseUtterance) return;
     currentVerseUtterance = null;
     if (status) status.textContent = 'සවන් දීම අවසන්.';
   };
-  utterance.onerror = () => {
+  verseUtterance.onerror = () => {
+    if (currentVerseUtterance !== verseUtterance) return;
     currentVerseUtterance = null;
-    if (status) status.textContent = 'සිංහල හඬ ලබාගැනීමට නොහැකි විය. උපකරණයේ Text-to-Speech සැකසුම් පරීක්ෂා කරන්න.';
+    if (status) status.textContent = 'බයිබල් පදය කියවීමට නොහැකි විය. Android Text-to-Speech හි සිංහල හඬ පරීක්ෂා කරන්න.';
   };
 
-  currentVerseUtterance = utterance;
-  window.speechSynthesis.speak(utterance);
+  currentVerseUtterance = referenceUtterance;
+  window.speechSynthesis.speak(referenceUtterance);
 }
 
 document.getElementById('listenVerseBtn')?.addEventListener('click', speakActiveVerse);

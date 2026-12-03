@@ -1253,7 +1253,9 @@ function speakActiveVerse() {
   }
 
   window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(verse.si);
+  // Announce today's Scripture reference before reading the Sinhala verse.
+  const spokenText = `අද දවසේ බයිබල් පදයයි. ${verse.ref}. ${verse.si}`;
+  const utterance = new SpeechSynthesisUtterance(spokenText);
   utterance.lang = 'si-LK';
   utterance.rate = 0.85;
   utterance.pitch = 1;
@@ -1263,7 +1265,7 @@ function speakActiveVerse() {
   if (sinhalaVoice) utterance.voice = sinhalaVoice;
 
   utterance.onstart = () => {
-    if (status) status.textContent = 'බයිබල් පදයට සවන් දෙමින්...';
+    if (status) status.textContent = 'අද දවසේ බයිබල් පදය කියවමින්...';
   };
   utterance.onend = () => {
     currentVerseUtterance = null;

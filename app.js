@@ -688,7 +688,7 @@ function drawVerseImage(verse) {
   ctx.fillStyle=theme.text;
   const lineHeight=fontSize*1.85;
   const startY=675-(lines.length*lineHeight)/2;
-  lines.forEach((line,index)=>ctx.fillText(line,W/2,startY+index*lineHeight,{maxWidth}));
+  lines.forEach((line,index)=>ctx.fillText(line,W/2,startY+index*lineHeight,maxWidth));
   ctx.strokeStyle=theme.line;
   ctx.beginPath(); ctx.moveTo(210,1110); ctx.lineTo(W-210,1110); ctx.stroke();
   ctx.fillStyle=theme.accent;

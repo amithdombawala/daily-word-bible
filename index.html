@@ -26,6 +26,12 @@
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
         <button type="button" id="themeToggleBtn" aria-label="Switch to dark mode" aria-pressed="false" style="font-family:inherit;font-weight:600;border-radius:999px;padding:9px 14px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:1px solid #d5dfd8;">🌙 Dark Mode</button>
         <button type="button" id="otherToggleBtn" aria-expanded="false" style="display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-size:0.78rem;font-weight:600;border-radius:999px;padding:5px 10px;background:#e4c38a;color:#182b20;border:1px solid #d5dfd8;cursor:pointer;">Verse Image</button>
+        <div id="fontSizeControls" role="group" aria-label="අකුරු ප්‍රමාණය" style="display:flex;align-items:center;gap:4px;margin-top:2px;">
+          <span style="font-size:0.72rem;color:#52695c;margin-right:2px;">අකුරු</span>
+          <button type="button" id="fontSizeDecrease" aria-label="අකුරු කුඩා කරන්න" title="අකුරු කුඩා කරන්න" style="font-family:inherit;font-size:0.78rem;font-weight:700;border:1px solid #cfd9d2;border-radius:8px;padding:4px 8px;background:#fafbfa;color:#1d3b2b;cursor:pointer;">A−</button>
+          <button type="button" id="fontSizeReset" aria-label="සාමාන්‍ය අකුරු ප්‍රමාණය" title="සාමාන්‍ය ප්‍රමාණය" style="font-family:inherit;font-size:0.78rem;font-weight:700;border:1px solid #cfd9d2;border-radius:8px;padding:4px 8px;background:#fafbfa;color:#1d3b2b;cursor:pointer;">A</button>
+          <button type="button" id="fontSizeIncrease" aria-label="අකුරු විශාල කරන්න" title="අකුරු විශාල කරන්න" style="font-family:inherit;font-size:0.78rem;font-weight:700;border:1px solid #cfd9d2;border-radius:8px;padding:4px 8px;background:#fafbfa;color:#1d3b2b;cursor:pointer;">A+</button>
+        </div>
       </div>
       <div id="date" style="background:#f7f9f7;border:1px solid #d5dfd8;color:#3d5448;padding:8px 16px;border-radius:999px;font-size:0.88rem;font-weight:500;"></div>
     </header>
@@ -165,6 +171,21 @@
   <style>
     :root { color-scheme: light; }
     #verseImageModal[hidden] { display:none !important; }
+    body { --dw-font-scale: 1; }
+    #sinhala { font-size:calc(1.18rem * var(--dw-font-scale)) !important; }
+    #english { font-size:calc(1rem * var(--dw-font-scale)) !important; }
+    #meaningSi, #meaningEn, #reflection, #reflectionHistory,
+    #favorites, #decemberList, #related {
+      font-size:calc(1rem * var(--dw-font-scale)) !important;
+    }
+    #related *, #favorites *, #decemberList *, #reflectionHistory * {
+      font-size:calc(1em * var(--dw-font-scale)) !important;
+    }
+    #reflection { font-size:calc(1rem * var(--dw-font-scale)) !important; }
+    body[data-theme="dark"] #fontSizeControls span { color:#dce8e0 !important; }
+    body[data-theme="dark"] #fontSizeControls button {
+      background:#26382d !important; color:#f0f6f1 !important; border-color:#526b5a !important;
+    }
     body[data-theme="dark"] { color-scheme: dark; background:#101a15 !important; color:#e5eee8 !important; }
     body[data-theme="dark"] main > section:not(:first-of-type) {
       background:#1b2921 !important; border-color:#34483b !important; color:#e5eee8 !important;
@@ -246,6 +267,39 @@
           applyTheme(next);
           try { localStorage.setItem(key, next); } catch {}
         });
+      });
+    })();
+
+    // Adjustable reading text size, saved on this device.
+    (function () {
+      const storageKey = 'dailyWordFontScale';
+      const minScale = 0.8;
+      const maxScale = 1.5;
+      const step = 0.1;
+      let scale = 1;
+
+      function applyFontScale(nextScale) {
+        scale = Math.max(minScale, Math.min(maxScale, Math.round(nextScale * 10) / 10));
+        document.body.style.setProperty('--dw-font-scale', String(scale));
+        try { localStorage.setItem(storageKey, String(scale)); } catch {}
+        const decrease = document.getElementById('fontSizeDecrease');
+        const increase = document.getElementById('fontSizeIncrease');
+        if (decrease) decrease.disabled = scale <= minScale;
+        if (increase) increase.disabled = scale >= maxScale;
+        if (decrease) decrease.style.opacity = scale <= minScale ? '0.45' : '1';
+        if (increase) increase.style.opacity = scale >= maxScale ? '0.45' : '1';
+      }
+
+      try {
+        const stored = Number(localStorage.getItem(storageKey));
+        if (Number.isFinite(stored) && stored >= minScale && stored <= maxScale) scale = stored;
+      } catch {}
+      applyFontScale(scale);
+
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('fontSizeDecrease')?.addEventListener('click', () => applyFontScale(scale - step));
+        document.getElementById('fontSizeReset')?.addEventListener('click', () => applyFontScale(1));
+        document.getElementById('fontSizeIncrease')?.addEventListener('click', () => applyFontScale(scale + step));
       });
     })();
   </script>

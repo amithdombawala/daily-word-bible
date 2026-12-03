@@ -1263,14 +1263,14 @@ function speakActiveVerse() {
     `අද දවසේ බයිබල් පදයයි. ${verse.ref}.`
   );
   referenceUtterance.lang = 'si-LK';
-  referenceUtterance.rate = 0.85;
-  referenceUtterance.pitch = 1;
+  referenceUtterance.rate = 0.78;
+  referenceUtterance.pitch = 1.08;
   if (voice) referenceUtterance.voice = voice;
 
   const verseUtterance = new SpeechSynthesisUtterance(verse.si);
   verseUtterance.lang = 'si-LK';
-  verseUtterance.rate = 0.85;
-  verseUtterance.pitch = 1;
+  verseUtterance.rate = 0.78;
+  verseUtterance.pitch = 1.08;
   if (voice) verseUtterance.voice = voice;
 
   referenceUtterance.onstart = () => {

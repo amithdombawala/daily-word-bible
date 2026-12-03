@@ -175,11 +175,38 @@
             💬 Daily Discussion · අද දවසේ අදහස්
             <span style="display:block;font-size:0.82rem;font-weight:400;opacity:.85;margin-top:3px;">අද බයිබල් පදය ගැන ඔබගේ අදහස බෙදාගන්න</span>
           </button>
+          <button type="button" id="openPrayerRequestsBtn" style="width:100%;text-align:left;font-family:inherit;font-weight:600;border-radius:14px;padding:15px;background:#1d3b2b;color:#f5f2eb;border:none;cursor:pointer;">
+            🙏 Prayer Notes · සභාවේ යාච්ඤා ඉල්ලීම්
+            <span style="display:block;font-size:0.82rem;font-weight:400;opacity:.85;margin-top:3px;">සභාවේ අන් අයගේ දෛනික යාච්ඤා ඉල්ලීම් මෙහි සටහන් කරන්න</span>
+          </button>
           <button type="button" id="openVerseImageFromOtherBtn" style="width:100%;text-align:left;font-family:inherit;font-weight:600;border-radius:14px;padding:15px;background:#e4c38a;color:#182b20;border:none;cursor:pointer;">
             🖼 Verse Image · බයිබල් පද පින්තූර
             <span style="display:block;font-size:0.82rem;font-weight:400;margin-top:3px;">අද පදයෙන් පින්තූරයක් නිර්මාණය කරන්න</span>
           </button>
         </div>
+        <section id="prayerRequestsPanel" hidden style="margin-top:4px;">
+          <button type="button" id="backFromPrayerRequestsBtn" style="font-family:inherit;font-weight:600;border:1px solid #cfd9d2;border-radius:10px;padding:8px 12px;background:#fff;color:#1d3b2b;cursor:pointer;margin-bottom:12px;">← Other වෙත</button>
+          <h3 style="margin:0 0 5px;font-size:1.12rem;color:#172d22;">Prayer Notes · සභාවේ යාච්ඤා ඉල්ලීම්</h3>
+          <p style="margin:0 0 12px;color:#52695c;font-size:0.88rem;">සභාවේ අන් අයගේ දෛනික යාච්ඤා ඉල්ලීම් මෙහි සටහන් කරන්න. මෙහි පළ කරන ඉල්ලීම් සභාවේ සියලු දෙනාටම පෙනේ.</p>
+          <form id="prayerRequestForm">
+            <label for="prayerRequestName" style="display:block;font-size:0.88rem;color:#52695c;margin-bottom:5px;">ඔබගේ නම (අත්‍යවශ්‍ය නැත)</label>
+            <input id="prayerRequestName" type="text" maxlength="40" placeholder="නම ඇතුළත් කරන්න (optional)" style="width:100%;box-sizing:border-box;font:inherit;border:1px solid #cfd9d2;border-radius:10px;padding:10px 12px;background:#fff;color:#172d22;margin-bottom:10px;">
+            <label for="prayerRequestText" style="display:block;font-size:0.88rem;color:#52695c;margin-bottom:5px;">ඔබගේ යාච්ඤා ඉල්ලීම</label>
+            <textarea id="prayerRequestText" rows="4" maxlength="600" required placeholder="ඔබ වෙනුවෙන් හෝ වෙනත් අයෙකු වෙනුවෙන් යාච්ඤා කළ යුතු ඉල්ලීම මෙහි ලියන්න..." style="width:100%;box-sizing:border-box;font:inherit;border:1px solid #cfd9d2;border-radius:10px;padding:10px 12px;background:#fff;color:#172d22;margin-bottom:8px;resize:vertical;"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span style="font-size:0.78rem;color:#52695c;">අක්ෂර 600ක් දක්වා</span>
+              <button id="submitPrayerRequestBtn" type="submit" style="font-family:inherit;font-weight:600;border-radius:10px;padding:10px 15px;background:#1d3b2b;color:#f5f2eb;border:none;cursor:pointer;">යාච්ඤා ඉල්ලීම පළ කරන්න</button>
+            </div>
+          </form>
+          <div id="prayerRequestStatus" role="status" aria-live="polite" style="font-size:0.85rem;color:#52695c;margin-bottom:10px;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 8px;">
+            <h4 style="margin:0;color:#172d22;font-size:1rem;">සභාවේ යාච්ඤා ඉල්ලීම්</h4>
+            <button type="button" id="refreshPrayerRequestsBtn" style="font-family:inherit;font-size:0.82rem;border:1px solid #cfd9d2;border-radius:9px;padding:7px 10px;background:#fff;color:#1d3b2b;cursor:pointer;">↻ යාවත්කාලීන</button>
+          </div>
+          <div id="prayerRequestList" aria-live="polite" style="display:grid;gap:8px;">
+            <p style="margin:0;color:#52695c;font-size:0.88rem;">යාච්ඤා ඉල්ලීම් ලබාගනිමින්...</p>
+          </div>
+        </section>
         <section id="dailyDiscussionPanel" hidden style="margin-top:4px;">
           <button type="button" id="backToOtherMenuBtn" style="font-family:inherit;font-weight:600;border:1px solid #cfd9d2;border-radius:10px;padding:8px 12px;background:#fff;color:#1d3b2b;cursor:pointer;margin-bottom:12px;">← Other වෙත</button>
           <h3 style="margin:0 0 5px;font-size:1.12rem;color:#172d22;">Daily Discussion · අද දවසේ අදහස්</h3>

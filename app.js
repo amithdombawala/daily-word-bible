@@ -778,6 +778,7 @@ const dailyDiscussionForm = document.getElementById('dailyDiscussionForm');
 function openOtherModal() {
   if (!otherModal) return;
   otherModal.hidden = false;
+  document.body.style.overflow = 'hidden';
   otherToggleButton?.setAttribute('aria-expanded', 'true');
   document.getElementById('otherMenu').hidden = false;
   document.getElementById('dailyDiscussionPanel').hidden = true;

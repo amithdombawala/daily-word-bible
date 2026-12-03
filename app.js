@@ -903,6 +903,12 @@ async function enableDailyNotifications() {
       uid: user.uid,
       token,
       platform: 'web',
+      deviceInfo: {
+        userAgent: navigator.userAgent,
+        platform: navigator.platform || 'unknown',
+        standalone: window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
+      },
+      serviceWorkerScope: registration.scope,
       updatedAt: serverTimestamp()
     }, { merge: true });
 

@@ -615,8 +615,14 @@ let selectedVerseImageStyle = 'dark-green';
 
 function drawVerseImage(verse) {
   const canvas = document.getElementById('verseImageCanvas');
-  if (!canvas || !verse) return;
+  if (!verse) return;
+  const versePreview = document.getElementById('verseImageVersePreview');
+  if (versePreview) {
+    versePreview.textContent = (verse.si || '') + (verse.ref ? '  —  ' + verse.ref : '');
+  }
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
   const W = canvas.width, H = canvas.height;
   const themes = {
     'dark-green': { top:'#244b36', bottom:'#0d2117', text:'#f7f5ed', accent:'#e4c38a', line:'rgba(255,255,255,.24)' },
@@ -699,18 +705,20 @@ function getVerseImageTarget() {
   return activeVerse || today;
 }
 
-document.querySelectorAll('.verse-image-style').forEach(button => {
-  button.addEventListener('click', () => {
-    selectedVerseImageStyle = button.dataset.style || 'dark-green';
-    document.querySelectorAll('.verse-image-style').forEach(item => {
-      const selected = item === button;
-      item.setAttribute('aria-pressed', String(selected));
-      item.style.background = selected ? '#1d3b2b' : '#ffffff';
-      item.style.color = selected ? '#ffffff' : '#172d22';
-      item.style.borderColor = selected ? '#1d3b2b' : '#cfd9d2';
-    });
-    drawVerseImage(getVerseImageTarget());
+// Use delegated handling so style buttons remain functional even if the section is
+// re-rendered or the app is opened as an installed PWA.
+document.addEventListener('click', event => {
+  const button = event.target.closest('.verse-image-style');
+  if (!button) return;
+  selectedVerseImageStyle = button.dataset.style || 'dark-green';
+  document.querySelectorAll('.verse-image-style').forEach(item => {
+    const selected = item === button;
+    item.setAttribute('aria-pressed', String(selected));
+    item.style.background = selected ? '#1d3b2b' : '#ffffff';
+    item.style.color = selected ? '#ffffff' : '#172d22';
+    item.style.borderColor = selected ? '#1d3b2b' : '#cfd9d2';
   });
+  drawVerseImage(activeVerse || today);
 });
 
 document.getElementById('downloadVerseImageBtn')?.addEventListener('click', () => {

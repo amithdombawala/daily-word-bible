@@ -796,6 +796,53 @@ function closeBibleTimeline() {
   bibleTimelineToggleButton?.focus();
 }
 
+
+/* Interactive Bible history chronology, era filters and search */
+const timelineEventCards = Array.from(bibleTimelineModal?.querySelectorAll('.bible-timeline-list > .bible-event') || []);
+const chronologyTrack = document.getElementById('bibleChronologyTrack');
+const timelineSearch = document.getElementById('bibleTimelineSearch');
+const timelineCount = document.getElementById('bibleTimelineCount');
+const timelineEraTabs = Array.from(bibleTimelineModal?.querySelectorAll('[data-era-filter]') || []);
+const timelineEraByIndex = ['origins','origins','origins','israel','israel','israel','israel','israel','christ','christ'];
+timelineEventCards.forEach((card,index) => {
+  card.dataset.era = timelineEraByIndex[index] || 'israel';
+  const summary = card.querySelector('summary');
+  const title = summary?.querySelector('.bible-event-heading strong')?.textContent?.trim() || 'සිදුවීම';
+  const period = summary?.querySelector('.bible-event-heading small')?.textContent?.trim() || String(index+1).padStart(2,'0');
+  const node = document.createElement('button');
+  node.type = 'button';
+  node.className = 'bible-chronology-node';
+  node.dataset.eventIndex = String(index);
+  node.innerHTML = '<small>' + period.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</small><strong>' + title.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</strong>';
+  node.addEventListener('click', () => {
+    card.hidden = false;
+    card.open = true;
+    card.scrollIntoView({behavior:'smooth',block:'center'});
+    chronologyTrack.querySelectorAll('.bible-chronology-node').forEach(item => item.setAttribute('aria-current', item === node ? 'true' : 'false'));
+  });
+  chronologyTrack?.appendChild(node);
+});
+function applyBibleTimelineFilters() {
+  const activeEra = timelineEraTabs.find(tab => tab.getAttribute('aria-pressed') === 'true')?.dataset.eraFilter || 'all';
+  const term = (timelineSearch?.value || '').trim().toLocaleLowerCase();
+  let visible = 0;
+  timelineEventCards.forEach((card,index) => {
+    const matchesEra = activeEra === 'all' || card.dataset.era === activeEra;
+    const matchesText = !term || card.textContent.toLocaleLowerCase().includes(term);
+    const show = matchesEra && matchesText;
+    card.hidden = !show;
+    if(show) visible++;
+    const node = chronologyTrack?.querySelector('[data-event-index="' + index + '"]');
+    if(node) node.hidden = !show;
+  });
+  if(timelineCount) timelineCount.textContent = 'සිදුවීම් ' + visible + 'ක්';
+}
+timelineEraTabs.forEach(tab => tab.addEventListener('click', () => {
+  timelineEraTabs.forEach(item => item.setAttribute('aria-pressed', item === tab ? 'true' : 'false'));
+  applyBibleTimelineFilters();
+}));
+timelineSearch?.addEventListener('input', applyBibleTimelineFilters);
+
 bibleTimelineToggleButton?.addEventListener('click', openBibleTimeline);
 closeBibleTimelineButton?.addEventListener('click', closeBibleTimeline);
 bibleTimelineModal?.addEventListener('click', event => {

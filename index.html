@@ -185,7 +185,7 @@
       <section class="bible-timeline-panel" style="background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin:0;width:100%;max-width:620px;max-height:90vh;overflow-y:auto;box-sizing:border-box;color:#172d22;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
           <h2 id="bibleTimelineTitle" style="margin:0;font-size:1.2rem;color:inherit;">📖 Bible Timeline · බයිබල් කාලරේඛාව</h2>
-          <button type="button" id="closeBibleTimelineBtn" aria-label="Close Bible Timeline" style="flex-shrink:0;border:0;border-radius:50%;width:36px;height:36px;background:#e4c38a;color:#182b20;font-size:1.2rem;cursor:pointer;">×</button>
+          <button type="button" id="closeBibleTimelineBtn" aria-label="Close Bible Timeline" onclick="document.getElementById(\'bibleTimelineModal\').hidden=true; document.body.style.overflow=\'\'; document.getElementById(\'bibleTimelineToggleBtn\')?.setAttribute(\'aria-expanded\',\'false\');" style="flex-shrink:0;border:0;border-radius:50%;width:36px;height:36px;background:#e4c38a;color:#182b20;font-size:1.2rem;cursor:pointer;">×</button>
         </div>
         <p style="margin:0 0 14px;color:inherit;font-size:0.9rem;">ශුද්ධ බයිබලයේ ප්‍රධාන සිදුවීම් කාලානුक्रमයෙන් / Explore major events of the Bible in chronological order.</p>
         <div class="bible-timeline-list" style="display:grid;gap:9px;">

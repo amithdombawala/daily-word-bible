@@ -68,23 +68,22 @@
     .bible-timeline-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
     .bible-event { min-width:0;border:1px solid #d8dfd8;border-radius:17px;overflow:hidden;background:#fffefa;box-shadow:0 7px 18px rgba(24,50,35,.08);transition:transform .2s ease,box-shadow .2s ease; }
     .bible-event[open] { grid-column:1/-1;box-shadow:0 12px 28px rgba(24,50,35,.14);border-color:#b9c9bc; }
-    .bible-event summary { display:flex;align-items:center;gap:12px;min-height:112px;padding:10px;cursor:pointer;list-style:none; }
+    .bible-event summary { display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:10px;cursor:pointer;list-style:none; }
     .bible-event summary::-webkit-details-marker { display:none; }
     .bible-event summary::marker { content:""; }
-    .bible-scene { position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 108px;height:100px;overflow:hidden;border-radius:13px;perspective:500px;isolation:isolate;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 7px 12px rgba(0,0,0,.13); }
-    .bible-scene::before { content:"";position:absolute;width:78px;height:78px;border-radius:24px;transform:rotateX(58deg) rotateZ(-35deg) translateY(15px);background:rgba(255,255,255,.22);box-shadow:12px 12px 0 rgba(0,0,0,.08),24px 24px 0 rgba(0,0,0,.06); }
-    .bible-scene span { position:relative;z-index:2;font-size:3.3rem;filter:drop-shadow(0 8px 4px rgba(0,0,0,.24));transform:translateY(-2px) rotateY(-12deg); }
-    .bible-scene i { position:absolute;z-index:3;right:9px;bottom:8px;font-style:normal;font-size:1.5rem;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22)); }
-    .scene-creation { background:radial-gradient(circle at 70% 20%,#f8e7a7,#7ab7a0 38%,#245b4b 100%); }
-    .scene-flood { background:linear-gradient(155deg,#b9e4ed,#438ca7 55%,#164b67); }
-    .scene-patriarchs { background:radial-gradient(circle at 75% 22%,#f7d98a,#b77c4c 45%,#5b493b); }
-    .scene-exodus { background:linear-gradient(150deg,#f3d48b,#398d91 54%,#173e50); }
-    .scene-judges { background:linear-gradient(145deg,#d8c58e,#8b9b75 52%,#3d5948); }
-    .scene-kings { background:linear-gradient(145deg,#f7d77e,#bd9146 50%,#59402b); }
-    .scene-exile { background:linear-gradient(145deg,#d6b48d,#9b745e 50%,#3d3940); }
-    .scene-return { background:linear-gradient(145deg,#f0d69b,#b77d4e 50%,#4c6653); }
-    .scene-jesus { background:radial-gradient(circle at 65% 20%,#fff0c2,#d49c67 42%,#5b473b); }
-    .scene-church { background:radial-gradient(circle at 70% 20%,#ffe7a0,#d68b4d 42%,#4e6148); }
+    .bible-scene { position:relative;display:block;flex:none;width:100%;aspect-ratio:16/9;height:auto;overflow:hidden;border-radius:13px;isolation:isolate;background-image:url('./timeline-scenes.webp.png');background-repeat:no-repeat;background-size:202% 510%;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 7px 12px rgba(0,0,0,.13); }
+    .bible-scene::before { display:none; }
+    .bible-scene span,.bible-scene i { display:none !important; }
+    .scene-creation { background-position:0% 0%; }
+    .scene-flood { background-position:100% 0%; }
+    .scene-patriarchs { background-position:0% 25%; }
+    .scene-exodus { background-position:100% 25%; }
+    .scene-judges { background-position:0% 50%; }
+    .scene-kings { background-position:100% 50%; }
+    .scene-exile { background-position:0% 75%; }
+    .scene-return { background-position:100% 75%; }
+    .scene-jesus { background-position:0% 100%; }
+    .scene-church { background-position:100% 100%; }
     .bible-event-heading { display:flex;flex-direction:column;gap:2px;min-width:0; }
     .bible-event-heading small { color:#b18443;font-size:.68rem;font-weight:800;letter-spacing:.08em; }
     .bible-event-heading strong { color:#1c3929;font-size:.93rem;line-height:1.35; }
@@ -107,9 +106,8 @@
       .bible-timeline-panel { padding:13px !important;border-radius:18px !important; }
       .bible-timeline-list { grid-template-columns:1fr;gap:9px; }
       .bible-event[open] { grid-column:auto; }
-      .bible-event summary { min-height:96px; }
-      .bible-scene { flex-basis:94px;height:88px; }
-      .bible-scene span { font-size:2.9rem; }
+      .bible-event summary { min-height:0; }
+      .bible-scene { width:100%;aspect-ratio:16/9;height:auto; }
       .bible-learning-grid { grid-template-columns:1fr; }
     }
     @media(prefers-reduced-motion:reduce) { .bible-event { transition:none; } }
@@ -659,6 +657,6 @@
     })();
   </script>
 
-  <script type="module" src="app.js?v=20261204-bible-timeline-3d-1"></script>
+  <script type="module" src="app.js?v=20261204-bible-timeline-real-images-1"></script>
 </body>
 </html>

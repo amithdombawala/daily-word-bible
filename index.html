@@ -80,6 +80,7 @@
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
         <button type="button" id="themeToggleBtn" aria-label="Switch to dark mode" aria-pressed="false" style="font-family:inherit;font-weight:600;border-radius:999px;padding:9px 14px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:1px solid #d5dfd8;">🌙 Dark Mode</button>
         <button type="button" id="otherToggleBtn" aria-expanded="false" style="font-family:inherit;font-weight:600;border-radius:999px;padding:9px 14px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:1px solid #d5dfd8;">Other</button>
+        <button type="button" id="bibleTimelineToggleBtn" aria-haspopup="dialog" aria-controls="bibleTimelineModal" style="font-family:inherit;font-weight:600;border-radius:999px;padding:9px 14px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:1px solid #d5dfd8;">📖 Bible Timeline</button>
         <div id="fontSizeControls" role="group" aria-label="අකුරු ප්‍රමාණය" style="display:flex;align-items:center;gap:4px;margin-top:2px;">
           <span style="font-size:0.72rem;color:#52695c;margin-right:2px;">අකුරු</span>
           <button type="button" id="fontSizeDecrease" aria-label="අකුරු කුඩා කරන්න" title="අකුරු කුඩා කරන්න" style="font-family:inherit;font-size:0.78rem;font-weight:700;border:1px solid #cfd9d2;border-radius:8px;padding:4px 8px;background:#fafbfa;color:#1d3b2b;cursor:pointer;">A−</button>
@@ -176,6 +177,61 @@
       </div>
       <div id="verseImageStatus" role="status" aria-live="polite" style="margin-top:10px;color:#52695c;font-size:0.85rem;"></div>
     </section>
+    </div>
+
+
+    <!-- Bible Timeline: bilingual overview -->
+    <div id="bibleTimelineModal" hidden role="dialog" aria-modal="true" aria-labelledby="bibleTimelineTitle" style="position:fixed;inset:0;z-index:1200;background:rgba(8,20,13,0.78);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;">
+      <section class="bible-timeline-panel" style="background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin:0;width:100%;max-width:620px;max-height:90vh;overflow-y:auto;box-sizing:border-box;color:#172d22;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+          <h2 id="bibleTimelineTitle" style="margin:0;font-size:1.2rem;color:inherit;">📖 Bible Timeline · බයිබල් කාලරේඛාව</h2>
+          <button type="button" id="closeBibleTimelineBtn" aria-label="Close Bible Timeline" style="flex-shrink:0;border:0;border-radius:50%;width:36px;height:36px;background:#e4c38a;color:#182b20;font-size:1.2rem;cursor:pointer;">×</button>
+        </div>
+        <p style="margin:0 0 14px;color:inherit;font-size:0.9rem;">ශුද්ධ බයිබලයේ ප්‍රධාන සිදුවීම් කාලානුक्रमයෙන් / Explore major events of the Bible in chronological order.</p>
+        <div class="bible-timeline-list" style="display:grid;gap:9px;">
+          <details open style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
+            <summary style="cursor:pointer;font-weight:700;">1. මැවීම සහ ආදම් හා ඒව · Creation and Adam &amp; Eve</summary>
+            <p style="margin:9px 0 5px;">දෙවියන්වහන්සේ අහසත් පොළොවත් මවා මනුෂ්‍යයා මැවූ සේක. / God creates the heavens and the earth and forms humanity.</p><small>බයිබල් යොමු / References: උත්පත්ති 1–3 · Genesis 1–3. නිශ්චිත ඓතිහාසික දිනයක් එකඟ වී නොමැත. / No agreed historical date.</small>
+          </details>
+          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
+            <summary style="cursor:pointer;font-weight:700;">2. නෝවා සහ ජලගැල්ම · Noah and the Flood</summary>
+            <p style="margin:9px 0 5px;">නෝවා සහ ඔහුගේ පවුලේ අය නැව තුළින් ජලගැල්මෙන් ආරක්ෂා කරනු ලැබූහ. / Noah and his family are preserved through the flood in the ark.</p><small>බයිබල් යොමු / References: උත්පත්ති 6–9 · Genesis 6–9. දිනය පිළිබඳ එකඟතාවක් නොමැත. / No agreed date.</small>
+          </details>
+          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
+            <summary style="cursor:pointer;font-weight:700;">3. ආබ්‍රහම්, ඊසාක් සහ යාකොබ් · Abraham, Isaac and Jacob</summary>
+            <p style="margin:9px 0 5px;">දෙවියන්වහන්සේ ආබ්‍රහම් සමඟ ගිවිසුමක් කර ඔහුගේ පරම්පරාව තුළින් ආශීර්වාදය පොරොන්දු වූ සේක. / God makes a covenant with Abraham and promises blessing through his descendants.</p><small>බයිබල් යොමු / References: උත්පත්ති 12–50 · Genesis 12–50. දළ වශයෙන් ක්‍රි.පූ. 2000–1700; ඇස්තමේන්තුවක් පමණි. / Approx. 2000–1700 BC; an estimate.</small>
+          </details>
+          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
+            <summary style="cursor:pointer;font-weight:700;">4. නික්මයාම සහ සීනයි ගිවිසුම · Exodus and the Sinai Covenant</summary>
+            <p style="margin:9px 0 5px;">මෝසෙස්ගේ නායකත්වයෙන් ඉශ්‍රායෙල්වරුන් මිසරයෙන් නික්ම ගොස් සීනයිහිදී දෙවියන්වහන්සේගේ ව්‍යවස්ථාව ලැබූහ. / Under Moses, Israel leaves Egypt and receives God's law at Sinai.</p><small>බයිබල් යොමු / References: නික්මයාම 1–24 · Exodus 1–24. විද්වත් යෝජනා ක්‍රි.පූ. 15වන හෝ 13වන සියවස දක්වා වෙනස් වේ. / Proposed dates vary between the 15th and 13th centuries BC.</small>
+          </details>
+          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
+            <summary style="cursor:pointer;font-weight:700;">5. විනිශ්චයකාරයන්ගේ කාලය · The Period of the Judges</summary>
+            <p style="margin:9px 0 5px;">ඉශ්‍රායෙල්වරුන්ට විනිශ්චයකාරයන් මඟින් දෙවියන්වහන්සේ මඟ පෙන්වූ සේක. / God raises judges to guide and deliver the people of Israel.</p><small>බයිබල් යොමු / References: විනිශ්චයකාරයෝ · Judges. දළ වශයෙන් ක්‍රි.පූ. 1200–1050. / Approx. 1200–1050 BC.</small>
+          </details>
+          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
+            <summary style="cursor:pointer;font-weight:700;">6. සාවුල්, දාවිත් සහ සලමොන් · Saul, David and Solomon</summary>
+            <p style="margin:9px 0 5px;">ඉශ්‍රායෙල්හි රාජාණ්ඩුව පිහිටුවා දාවිත් සහ සලමොන් රජවරුන්ගේ කාලයේ රාජ්‍යය වර්ධනය විය. / Israel's monarchy is established and the kingdom flourishes under David and Solomon.</p><small>බයිබල් යොමු / References: 1 සාමුවෙල්–1 රාජාවලිය · 1 Samuel–1 Kings. දළ වශයෙන් ක්‍රි.පූ. 1050–930. / Approx. 1050–930 BC.</small>
+          </details>
+          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
+            <summary style="cursor:pointer;font-weight:700;">7. බෙදුණු රාජ්‍යය සහ බබිලෝනීය වහල්කම · Divided Kingdom and Exile</summary>
+            <p style="margin:9px 0 5px;">රාජ්‍යය දෙකට බෙදී පසුව යූදා ජනතාව බබිලෝනියට ගෙන යනු ලැබූහ. / The kingdom divides, and later the people of Judah are taken into Babylonian exile.</p><small>බයිබල් යොමු / References: 1–2 රාජාවලිය · 1–2 Kings; 2 ලේකම් · 2 Chronicles. බෙදීම ක්‍රි.පූ. 930 පමණ; යෙරුසලම වැටීම ක්‍රි.පූ. 586. / Division c. 930 BC; Jerusalem fell in 586 BC.</small>
+          </details>
+          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
+            <summary style="cursor:pointer;font-weight:700;">8. වහල්කමෙන් ආපසු පැමිණීම · Return from Exile</summary>
+            <p style="margin:9px 0 5px;">පර්සියානු රජුගේ අවසරයෙන් යුදෙව්වරුන් ආපසු පැමිණ දේවමාළිගාව නැවත ගොඩනැඟූහ. / Under Persian rule, the Jewish people return and rebuild the temple.</p><small>බයිබල් යොමු / References: එස්රා සහ නෙහෙමියා · Ezra and Nehemiah. ක්‍රි.පූ. 539/538 සිට. / From 539/538 BC.</small>
+          </details>
+          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
+            <summary style="cursor:pointer;font-weight:700;">9. යේසුස් ක්‍රිස්තුස්වහන්සේගේ ජීවිතය · The Life of Jesus Christ</summary>
+            <p style="margin:9px 0 5px;">යේසුස්වහන්සේ උපත ලබා දේවරාජ්‍යය දේශනා කර, කුරුසියේ මරණයට පත්වී නැවත නැඟිටුණු සේක. / Jesus is born, proclaims God's kingdom, dies on the cross and rises again.</p><small>බයිබල් යොමු / References: මතෙව්–යොහන් · Matthew–John. උපත ක්‍රි.පූ. 6–4 පමණ; සේවය සහ මරණය ක්‍රි.ව. පළමු සියවසේ. / Birth c. 6–4 BC; ministry and death in the 1st century AD.</small>
+          </details>
+          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
+            <summary style="cursor:pointer;font-weight:700;">10. පෙන්තකොස්තය සහ මුල් සභාව · Pentecost and the Early Church</summary>
+            <p style="margin:9px 0 5px;">ශුද්ධාත්මයාණන්වහන්සේ පැමිණීමෙන් පසු ගෝලයෝ ශුභාරංචිය ලොව පුරා ප්‍රකාශ කිරීමට පටන් ගත්හ. / After the coming of the Holy Spirit, the disciples begin proclaiming the gospel widely.</p><small>බයිබල් යොමු / References: ක්‍රියා 1–2 සහ ඉදිරියට · Acts 1–2 onward. ක්‍රි.ව. 30 දශකයේ සිට. / From the AD 30s.</small>
+          </details>
+        </div>
+        <p style="margin:13px 0 0;padding:10px;border-radius:10px;background:#eef2ee;color:#52695c;font-size:0.82rem;">සටහන: පැරණි සිදුවීම්වල දින බොහෝවිට ඇස්තමේන්තු වේ. මැවීම, ජලගැල්ම සහ නික්මයාම පිළිබඳ කාල නිර්ණයන් සම්බන්ධයෙන් විවිධ මත පවතී. / Note: Dates for ancient events are often estimates. Chronologies for Creation, the Flood and the Exodus vary.</p>
+      </section>
     </div>
 
     <!-- Other menu: community discussion and verse image tools -->
@@ -535,6 +591,6 @@
     })();
   </script>
 
-  <script type="module" src="app.js?v=20261203-listen-verse-1"></script>
+  <script type="module" src="app.js?v=20261204-bible-timeline-1"></script>
 </body>
 </html>

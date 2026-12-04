@@ -151,6 +151,51 @@
     }
     @media(prefers-reduced-motion:reduce) { .bible-event { transition:none; } }
 
+
+    /* Bible History style: immersive horizontal chronology and explorer */
+    #bibleTimelineModal { align-items:stretch !important;justify-content:stretch !important;padding:0 !important;background:rgba(5,15,10,.94) !important; }
+    .bible-timeline-panel { width:100% !important;max-width:none !important;height:100dvh !important;max-height:100dvh !important;border:0 !important;border-radius:0 !important;padding:clamp(14px,2.2vw,30px) !important;overflow-y:auto !important;background:radial-gradient(ellipse at 50% -20%,#f8f2df 0%,#edf1e9 42%,#e2e9df 100%) !important; }
+    .bible-timeline-panel > div:first-child { position:sticky;top:-1px;z-index:10;padding:8px 0 12px;background:linear-gradient(180deg,#f7f5eb 75%,rgba(247,245,235,.92));backdrop-filter:blur(12px); }
+    #bibleTimelineTitle { font-size:clamp(1.25rem,2.5vw,2rem) !important;letter-spacing:-.03em; }
+    .bible-timeline-intro { max-width:900px;margin:4px auto 20px !important;text-align:center;font-size:clamp(.86rem,1.2vw,1rem) !important; }
+    .bible-era-tabs { display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 auto 12px;max-width:1200px;scrollbar-width:thin; }
+    .bible-era-tab { flex:0 0 auto;border:1px solid #cbd6c9;border-radius:999px;padding:9px 16px;background:#fffefa;color:#31513b;font:inherit;font-size:.82rem;font-weight:750;cursor:pointer;transition:.2s; }
+    .bible-era-tab[aria-pressed="true"] { background:#1c3d2b;color:#fff8e8;border-color:#1c3d2b;box-shadow:0 5px 14px #1c3d2b2b; }
+    .bible-timeline-tools { display:flex;gap:10px;align-items:center;max-width:1200px;margin:0 auto 16px;flex-wrap:wrap; }
+    .bible-timeline-search { flex:1 1 230px;min-width:0;border:1px solid #cbd6c9;border-radius:12px;padding:11px 14px;background:#fffefa;color:#213a2b;font:inherit;font-size:.9rem;outline:none; }
+    .bible-timeline-search:focus { border-color:#a67d3d;box-shadow:0 0 0 3px #c39a5430; }
+    .bible-timeline-count { color:#627367;font-size:.78rem;font-weight:700;white-space:nowrap; }
+    .bible-chronology-wrap { max-width:1200px;margin:0 auto 20px;padding:16px 0 12px;overflow:hidden;border-radius:20px;background:linear-gradient(110deg,#183b2a,#315c42 55%,#1a3c2c);box-shadow:0 12px 28px #183b2a22; }
+    .bible-chronology-label { padding:0 18px 12px;color:#f0d59f;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase; }
+    .bible-chronology-track { display:flex;gap:0;overflow-x:auto;padding:4px 18px 13px;scroll-snap-type:x mandatory;scrollbar-color:#b99b69 #244832; }
+    .bible-chronology-node { position:relative;flex:0 0 150px;min-height:88px;padding:0 12px 0 0;border:0;background:none;color:#f6f4e9;text-align:left;cursor:pointer;scroll-snap-align:start; }
+    .bible-chronology-node::before { content:"";position:absolute;left:9px;right:0;top:13px;height:2px;background:#9db19f;opacity:.75; }
+    .bible-chronology-node::after { content:"";position:absolute;left:3px;top:7px;width:12px;height:12px;border:3px solid #f0d59f;border-radius:50%;background:#244832;box-shadow:0 0 0 3px #ffffff18; }
+    .bible-chronology-node[aria-current="true"]::after { background:#e8c58b;box-shadow:0 0 0 5px #e8c58b38; }
+    .bible-chronology-node small { display:block;padding:29px 0 4px;color:#e8c58b;font-size:.64rem;font-weight:800;letter-spacing:.08em; }
+    .bible-chronology-node strong { display:block;font-size:.78rem;line-height:1.35;font-weight:700; }
+    .bible-timeline-progress { max-width:1200px;margin:0 auto 13px !important; }
+    .bible-timeline-list { max-width:1200px;margin:0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start; }
+    .bible-event { border-radius:18px; }
+    .bible-event summary { padding:12px; }
+    .bible-scene { aspect-ratio:16/9; }
+    .bible-event[open] { grid-column:1/-1; }
+    .bible-event[hidden] { display:none !important; }
+    .bible-event-heading strong { font-size:1rem; }
+    .bible-event-body { padding:4px 18px 18px;font-size:.92rem; }
+    .bible-event-body > p:first-child { margin-top:14px; }
+    .bible-learning-grid > div { padding:13px; }
+    .bible-timeline-review { max-width:1160px;margin:22px auto 0; }
+    @media(max-width:850px) { .bible-timeline-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:560px) {
+      .bible-timeline-panel { padding:12px !important; }
+      .bible-timeline-list { grid-template-columns:1fr;gap:11px; }
+      .bible-event[open] { grid-column:auto; }
+      .bible-chronology-node { flex-basis:132px; }
+      .bible-era-tab { padding:8px 13px;font-size:.76rem; }
+      .bible-timeline-progress { font-size:.72rem; }
+    }
+
   </style>
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">
@@ -283,6 +328,21 @@
           <button type="button" id="closeBibleTimelineBtn" aria-label="Close Bible Timeline" style="flex-shrink:0;border:0;border-radius:50%;width:40px;height:40px;background:#e4c38a;color:#182b20;font-size:1.35rem;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.12);">×</button>
         </div>
         <p style="margin:0 0 14px;color:#52695c;font-size:.9rem;">බයිබලයේ ප්‍රධාන සිදුවීම් පියවරෙන් පියවර ඉගෙනගන්න. එක් එක් 3D දර්ශනය ඔබන්න; එවිට සිදුවීමේ කතාව, බයිබල් යොමු සහ මතක තබාගත යුතු කරුණු පෙන්වයි.</p>
+        <div class="bible-timeline-intro">බයිබලයේ ඉතිහාසය කාල අනුපිළිවෙළින් ගවේෂණය කරන්න. කාලරේඛාවේ සිදුවීමක් තෝරන්න, නැතහොත් පහළින් ඇති සිදුවීම විවෘත කර එහි විස්තර, බයිබල් යොමු සහ ඉගෙනුම් කරුණු කියවන්න.</div>
+        <nav class="bible-era-tabs" aria-label="කාලපරිච්ඡේද තෝරන්න">
+          <button type="button" class="bible-era-tab" data-era-filter="all" aria-pressed="true">සියල්ල</button>
+          <button type="button" class="bible-era-tab" data-era-filter="origins" aria-pressed="false">ආරම්භය සහ පීතෘවරු</button>
+          <button type="button" class="bible-era-tab" data-era-filter="israel" aria-pressed="false">ඊශ්‍රායෙල් ඉතිහාසය</button>
+          <button type="button" class="bible-era-tab" data-era-filter="christ" aria-pressed="false">ක්‍රිස්තුස්වහන්සේ සහ සභාව</button>
+        </nav>
+        <div class="bible-timeline-tools">
+          <input id="bibleTimelineSearch" class="bible-timeline-search" type="search" placeholder="සිදුවීමක් හෝ පුද්ගලයෙක් සොයන්න..." aria-label="බයිබල් කාලරේඛාවේ සොයන්න">
+          <span id="bibleTimelineCount" class="bible-timeline-count" aria-live="polite">සිදුවීම් 10ක්</span>
+        </div>
+        <section class="bible-chronology-wrap" aria-label="අන්තර්ක්‍රියාකාරී කාලරේඛාව">
+          <div class="bible-chronology-label">BIBLICAL HISTORY · කාල අනුපිළිවෙළ</div>
+          <div id="bibleChronologyTrack" class="bible-chronology-track"></div>
+        </section>
         <div class="bible-timeline-progress"><span>ඔබගේ ඉගෙනුම් ගමන</span><strong>පැරණි ගිවිසුම → අලුත් ගිවිසුම</strong></div>
         <div class="bible-timeline-list">
           <details class="bible-event" open>

@@ -59,6 +59,61 @@
         margin-bottom: 4px !important;
       }
     }
+  
+    /* Immersive, student-friendly Bible Timeline */
+    #bibleTimelineModal[hidden] { display:none !important; }
+    .bible-timeline-panel { background:linear-gradient(160deg,#fbfcf8,#e9eee8) !important; }
+    .bible-timeline-progress { display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 13px;margin:0 0 13px;border-radius:13px;background:linear-gradient(100deg,#183b2a,#315c42);color:#f6f4e9;font-size:.78rem; }
+    .bible-timeline-progress strong { color:#e8c58b; }
+    .bible-timeline-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+    .bible-event { min-width:0;border:1px solid #d8dfd8;border-radius:17px;overflow:hidden;background:#fffefa;box-shadow:0 7px 18px rgba(24,50,35,.08);transition:transform .2s ease,box-shadow .2s ease; }
+    .bible-event[open] { grid-column:1/-1;box-shadow:0 12px 28px rgba(24,50,35,.14);border-color:#b9c9bc; }
+    .bible-event summary { display:flex;align-items:center;gap:12px;min-height:112px;padding:10px;cursor:pointer;list-style:none; }
+    .bible-event summary::-webkit-details-marker { display:none; }
+    .bible-event summary::marker { content:""; }
+    .bible-scene { position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 108px;height:100px;overflow:hidden;border-radius:13px;perspective:500px;isolation:isolate;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 7px 12px rgba(0,0,0,.13); }
+    .bible-scene::before { content:"";position:absolute;width:78px;height:78px;border-radius:24px;transform:rotateX(58deg) rotateZ(-35deg) translateY(15px);background:rgba(255,255,255,.22);box-shadow:12px 12px 0 rgba(0,0,0,.08),24px 24px 0 rgba(0,0,0,.06); }
+    .bible-scene span { position:relative;z-index:2;font-size:3.3rem;filter:drop-shadow(0 8px 4px rgba(0,0,0,.24));transform:translateY(-2px) rotateY(-12deg); }
+    .bible-scene i { position:absolute;z-index:3;right:9px;bottom:8px;font-style:normal;font-size:1.5rem;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22)); }
+    .scene-creation { background:radial-gradient(circle at 70% 20%,#f8e7a7,#7ab7a0 38%,#245b4b 100%); }
+    .scene-flood { background:linear-gradient(155deg,#b9e4ed,#438ca7 55%,#164b67); }
+    .scene-patriarchs { background:radial-gradient(circle at 75% 22%,#f7d98a,#b77c4c 45%,#5b493b); }
+    .scene-exodus { background:linear-gradient(150deg,#f3d48b,#398d91 54%,#173e50); }
+    .scene-judges { background:linear-gradient(145deg,#d8c58e,#8b9b75 52%,#3d5948); }
+    .scene-kings { background:linear-gradient(145deg,#f7d77e,#bd9146 50%,#59402b); }
+    .scene-exile { background:linear-gradient(145deg,#d6b48d,#9b745e 50%,#3d3940); }
+    .scene-return { background:linear-gradient(145deg,#f0d69b,#b77d4e 50%,#4c6653); }
+    .scene-jesus { background:radial-gradient(circle at 65% 20%,#fff0c2,#d49c67 42%,#5b473b); }
+    .scene-church { background:radial-gradient(circle at 70% 20%,#ffe7a0,#d68b4d 42%,#4e6148); }
+    .bible-event-heading { display:flex;flex-direction:column;gap:2px;min-width:0; }
+    .bible-event-heading small { color:#b18443;font-size:.68rem;font-weight:800;letter-spacing:.08em; }
+    .bible-event-heading strong { color:#1c3929;font-size:.93rem;line-height:1.35; }
+    .bible-event-heading em { color:#63756a;font-size:.77rem;font-style:normal; }
+    .bible-event-heading b { margin-top:5px;color:#356449;font-size:.7rem;font-weight:700; }
+    .bible-event-body { padding:0 14px 14px;border-top:1px solid #e8ece7;color:#263d30;font-size:.88rem;line-height:1.7; }
+    .bible-event-body > p:first-child { margin:12px 0 6px; }
+    .bible-event-body .bible-english { margin:0 0 10px;color:#607267;font-style:italic;font-size:.82rem; }
+    .bible-learning-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+    .bible-learning-grid > div { display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:11px;background:#eef3ed;border:1px solid #e0e8df; }
+    .bible-learning-grid b { color:#28523a;font-size:.78rem; }
+    .bible-learning-grid span { color:#40584a;font-size:.78rem; }
+    .bible-question { margin:10px 0 5px;padding:9px 11px;border-radius:10px;background:#f8efd9;color:#5d4827;font-weight:700;font-size:.8rem; }
+    .bible-date-note { color:#77857c;font-size:.72rem; }
+    .bible-timeline-review { margin-top:14px;padding:14px;border-radius:15px;background:linear-gradient(145deg,#183b2a,#294f39);color:#f5f5eb; }
+    .bible-timeline-review h3 { margin:0 0 9px;color:#f1d39b;font-size:1rem; }
+    .bible-timeline-review p { margin:6px 0;font-size:.8rem;line-height:1.55; }
+    .bible-timeline-review strong { color:#fff0c7; }
+    @media(max-width:560px) {
+      .bible-timeline-panel { padding:13px !important;border-radius:18px !important; }
+      .bible-timeline-list { grid-template-columns:1fr;gap:9px; }
+      .bible-event[open] { grid-column:auto; }
+      .bible-event summary { min-height:96px; }
+      .bible-scene { flex-basis:94px;height:88px; }
+      .bible-scene span { font-size:2.9rem; }
+      .bible-learning-grid { grid-template-columns:1fr; }
+    }
+    @media(prefers-reduced-motion:reduce) { .bible-event { transition:none; } }
+
   </style>
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">
@@ -180,57 +235,67 @@
     </div>
 
 
-    <!-- Bible Timeline: bilingual overview -->
-    <div id="bibleTimelineModal" hidden role="dialog" aria-modal="true" aria-labelledby="bibleTimelineTitle" style="position:fixed;inset:0;z-index:1200;background:rgba(8,20,13,0.78);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;">
-      <section class="bible-timeline-panel" style="background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin:0;width:100%;max-width:620px;max-height:90vh;overflow-y:auto;box-sizing:border-box;color:#172d22;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
-          <h2 id="bibleTimelineTitle" style="margin:0;font-size:1.2rem;color:inherit;">📖 Bible Timeline · බයිබල් කාලරේඛාව</h2>
-          <button type="button" id="closeBibleTimelineBtn" aria-label="Close Bible Timeline" onclick="document.getElementById(\'bibleTimelineModal\').hidden=true; document.body.style.overflow=\'\'; document.getElementById(\'bibleTimelineToggleBtn\')?.setAttribute(\'aria-expanded\',\'false\');" style="flex-shrink:0;border:0;border-radius:50%;width:36px;height:36px;background:#e4c38a;color:#182b20;font-size:1.2rem;cursor:pointer;">×</button>
+    <!-- Bible Timeline: interactive 3D-style learning journey -->
+    <div id="bibleTimelineModal" hidden role="dialog" aria-modal="true" aria-labelledby="bibleTimelineTitle" style="position:fixed;inset:0;z-index:1200;background:rgba(5,18,12,.84);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;">
+      <section class="bible-timeline-panel" style="background:#f4f3ed;border:1px solid #d9e2dc;border-radius:24px;padding:18px;margin:0;width:100%;max-width:760px;max-height:94vh;overflow-y:auto;box-sizing:border-box;color:#172d22;box-shadow:0 24px 70px rgba(0,0,0,.35);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#b18443;">EXPLORE · LEARN · REMEMBER</div>
+            <h2 id="bibleTimelineTitle" style="margin:2px 0 0;font-size:1.35rem;color:#172d22;">📖 Bible Timeline · බයිබල් කාලරේඛාව</h2>
+          </div>
+          <button type="button" id="closeBibleTimelineBtn" aria-label="Close Bible Timeline" style="flex-shrink:0;border:0;border-radius:50%;width:40px;height:40px;background:#e4c38a;color:#182b20;font-size:1.35rem;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.12);">×</button>
         </div>
-        <p style="margin:0 0 14px;color:inherit;font-size:0.9rem;">ශුද්ධ බයිබලයේ ප්‍රධාන සිදුවීම් කාලානුक्रमයෙන් / Explore major events of the Bible in chronological order.</p>
-        <div class="bible-timeline-list" style="display:grid;gap:9px;">
-          <details open style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
-            <summary style="cursor:pointer;font-weight:700;">1. මැවීම සහ ආදම් හා ඒව · Creation and Adam &amp; Eve</summary>
-            <p style="margin:9px 0 5px;">දෙවියන්වහන්සේ අහසත් පොළොවත් මවා මනුෂ්‍යයා මැවූ සේක. / God creates the heavens and the earth and forms humanity.</p><small>බයිබල් යොමු / References: උත්පත්ති 1–3 · Genesis 1–3. නිශ්චිත ඓතිහාසික දිනයක් එකඟ වී නොමැත. / No agreed historical date.</small>
+        <p style="margin:0 0 14px;color:#52695c;font-size:.9rem;">බයිබලයේ ප්‍රධාන සිදුවීම් පියවරෙන් පියවර ඉගෙනගන්න. එක් එක් 3D දර්ශනය ඔබන්න; එවිට සිදුවීමේ කතාව, බයිබල් යොමු සහ මතක තබාගත යුතු කරුණු පෙන්වයි.</p>
+        <div class="bible-timeline-progress"><span>ඔබගේ ඉගෙනුම් ගමන</span><strong>පැරණි ගිවිසුම → අලුත් ගිවිසුම</strong></div>
+        <div class="bible-timeline-list">
+          <details class="bible-event" open>
+            <summary><span class="bible-scene scene-creation"><span>🌍</span><i>✨</i></span><span class="bible-event-heading"><small>01 · ආරම්භය</small><strong>මැවීම සහ ආදම් හා ඒව</strong><em>Creation and Adam &amp; Eve</em><b>විවෘත කර ඉගෙනගන්න　＋</b></span></summary>
+            <div class="bible-event-body"><p>දෙවියන්වහන්සේ අහසත් පොළොවත්, මුහුදත්, ගස්වැල් සහ සතුන්ත් මැවූ සේක. අවසානයේ තම ස්වරූපයෙන් මනුෂ්‍යයා මවා ඒදන් උයනේ තැබූ සේක.</p><p class="bible-english">God created the heavens, the earth, living things and humanity. Adam and Eve lived in the Garden of Eden.</p><div class="bible-learning-grid"><div><b>📚 බයිබල් යොමු</b><span>උත්පත්ති 1–3 · Genesis 1–3</span></div><div><b>💡 මතක තබාගන්න</b><span>දෙවියන්වහන්සේ සියල්ලේ මැවුම්කරුය. මනුෂ්‍යයාට වගකීමක්ද භාර දී ඇත.</span></div></div><p class="bible-question">🧠 සිතා බලන්න: දෙවියන්වහන්සේ මනුෂ්‍යයාට භාර දුන් වගකීම කුමක්ද?</p><small class="bible-date-note">නිශ්චිත ඓතිහාසික දිනයක් එකඟ වී නොමැත. / No agreed historical date.</small></div>
           </details>
-          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
-            <summary style="cursor:pointer;font-weight:700;">2. නෝවා සහ ජලගැල්ම · Noah and the Flood</summary>
-            <p style="margin:9px 0 5px;">නෝවා සහ ඔහුගේ පවුලේ අය නැව තුළින් ජලගැල්මෙන් ආරක්ෂා කරනු ලැබූහ. / Noah and his family are preserved through the flood in the ark.</p><small>බයිබල් යොමු / References: උත්පත්ති 6–9 · Genesis 6–9. දිනය පිළිබඳ එකඟතාවක් නොමැත. / No agreed date.</small>
+          <details class="bible-event">
+            <summary><span class="bible-scene scene-flood"><span>🛶</span><i>🌈</i></span><span class="bible-event-heading"><small>02 · පොරොන්දුව</small><strong>නෝවා සහ ජලගැල්ම</strong><em>Noah and the Flood</em><b>විවෘත කර ඉගෙනගන්න　＋</b></span></summary>
+            <div class="bible-event-body"><p>මිනිසුන්ගේ දුෂ්ටකම වැඩි වූ කාලයේ නෝවා දෙවියන්වහන්සේට කීකරු විය. ඔහු නැවක් සෑදූ අතර ඔහුගේ පවුලේ අය සහ සතුන් ජලගැල්මෙන් ආරක්ෂා වූහ. පසුව දේදුන්න ගිවිසුමේ ලකුණක් විය.</p><p class="bible-english">Noah obeyed God and built an ark. His family and the animals were preserved through the flood. The rainbow became a sign of God's covenant.</p><div class="bible-learning-grid"><div><b>📚 බයිබල් යොමු</b><span>උත්පත්ති 6–9 · Genesis 6–9</span></div><div><b>💡 මතක තබාගන්න</b><span>නෝවාගේ කතාව කීකරුකම සහ දෙවියන්වහන්සේගේ ගිවිසුම සිහිපත් කරයි.</span></div></div><p class="bible-question">🧠 ප්‍රශ්නය: දෙවියන්වහන්සේගේ ගිවිසුමේ ලකුණ වූයේ කුමක්ද?</p><small class="bible-date-note">දිනය පිළිබඳ එකඟතාවක් නොමැත. / No agreed date.</small></div>
           </details>
-          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
-            <summary style="cursor:pointer;font-weight:700;">3. ආබ්‍රහම්, ඊසාක් සහ යාකොබ් · Abraham, Isaac and Jacob</summary>
-            <p style="margin:9px 0 5px;">දෙවියන්වහන්සේ ආබ්‍රහම් සමඟ ගිවිසුමක් කර ඔහුගේ පරම්පරාව තුළින් ආශීර්වාදය පොරොන්දු වූ සේක. / God makes a covenant with Abraham and promises blessing through his descendants.</p><small>බයිබල් යොමු / References: උත්පත්ති 12–50 · Genesis 12–50. දළ වශයෙන් ක්‍රි.පූ. 2000–1700; ඇස්තමේන්තුවක් පමණි. / Approx. 2000–1700 BC; an estimate.</small>
+          <details class="bible-event">
+            <summary><span class="bible-scene scene-patriarchs"><span>⛺</span><i>⭐</i></span><span class="bible-event-heading"><small>03 · ගිවිසුම</small><strong>ආබ්‍රහම්, ඊසාක් සහ යාකොබ්</strong><em>Abraham, Isaac and Jacob</em><b>විවෘත කර ඉගෙනගන්න　＋</b></span></summary>
+            <div class="bible-event-body"><p>දෙවියන්වහන්සේ ආබ්‍රහම්ට තම රටින් පිටත්ව යන ලෙස කැඳවා ඔහුගේ පරම්පරාව මහත් ජාතියක් කරන බවට පොරොන්දු වූ සේක. එම පොරොන්දුව ඊසාක් සහ යාකොබ් හරහා ඉදිරියට ගියේය.</p><p class="bible-english">God called Abraham and promised to bless him and make a great nation through his descendants. The covenant continued through Isaac and Jacob.</p><div class="bible-learning-grid"><div><b>📚 බයිබල් යොමු</b><span>උත්පත්ති 12–50 · Genesis 12–50</span></div><div><b>💡 මතක තබාගන්න</b><span>ආබ්‍රහම්ගේ කතාව විශ්වාසය, කීකරුකම සහ පොරොන්දුව ගැනයි.</span></div></div><p class="bible-question">🧠 ප්‍රශ්නය: දෙවියන්වහන්සේ ආබ්‍රහම්ට දුන් ප්‍රධාන පොරොන්දුව කුමක්ද?</p><small class="bible-date-note">දළ වශයෙන් ක්‍රි.පූ. 2000–1700; ඇස්තමේන්තුවක් පමණි. / Approximate estimate.</small></div>
           </details>
-          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
-            <summary style="cursor:pointer;font-weight:700;">4. නික්මයාම සහ සීනයි ගිවිසුම · Exodus and the Sinai Covenant</summary>
-            <p style="margin:9px 0 5px;">මෝසෙස්ගේ නායකත්වයෙන් ඉශ්‍රායෙල්වරුන් මිසරයෙන් නික්ම ගොස් සීනයිහිදී දෙවියන්වහන්සේගේ ව්‍යවස්ථාව ලැබූහ. / Under Moses, Israel leaves Egypt and receives God's law at Sinai.</p><small>බයිබල් යොමු / References: නික්මයාම 1–24 · Exodus 1–24. විද්වත් යෝජනා ක්‍රි.පූ. 15වන හෝ 13වන සියවස දක්වා වෙනස් වේ. / Proposed dates vary between the 15th and 13th centuries BC.</small>
+          <details class="bible-event">
+            <summary><span class="bible-scene scene-exodus"><span>🌊</span><i>🪨</i></span><span class="bible-event-heading"><small>04 · නිදහස</small><strong>නික්මයාම සහ සීනයි ගිවිසුම</strong><em>Exodus and the Sinai Covenant</em><b>විවෘත කර ඉගෙනගන්න　＋</b></span></summary>
+            <div class="bible-event-body"><p>මෝසෙස්ගේ නායකත්වයෙන් ඉශ්‍රායෙල්වරුන් මිසරයේ වහල්කමින් නිදහස් වූහ. රතු මුහුද හරහා ගමන් කිරීමෙන් පසු සීනයි කන්දේදී දෙවියන්වහන්සේගේ ව්‍යවස්ථාව ලැබූහ.</p><p class="bible-english">Under Moses, the Israelites were freed from slavery in Egypt. At Mount Sinai they received God's commandments.</p><div class="bible-learning-grid"><div><b>📚 බයිබල් යොමු</b><span>නික්මයාම 1–24 · Exodus 1–24</span></div><div><b>💡 මතක තබාගන්න</b><span>දෙවියන්වහන්සේ තම සෙනඟ නිදහස් කර ඔවුන්ට ජීවත්විය යුතු මඟ පෙන්වූ සේක.</span></div></div><p class="bible-question">🧠 ප්‍රශ්නය: ඉශ්‍රායෙල්වරුන්ට ව්‍යවස්ථාව ලැබුණේ කුමන කන්දේදීද?</p><small class="bible-date-note">විද්වත් යෝජනා ක්‍රි.පූ. 15වන හෝ 13වන සියවස දක්වා වෙනස් වේ. / Proposed dates vary.</small></div>
           </details>
-          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
-            <summary style="cursor:pointer;font-weight:700;">5. විනිශ්චයකාරයන්ගේ කාලය · The Period of the Judges</summary>
-            <p style="margin:9px 0 5px;">ඉශ්‍රායෙල්වරුන්ට විනිශ්චයකාරයන් මඟින් දෙවියන්වහන්සේ මඟ පෙන්වූ සේක. / God raises judges to guide and deliver the people of Israel.</p><small>බයිබල් යොමු / References: විනිශ්චයකාරයෝ · Judges. දළ වශයෙන් ක්‍රි.පූ. 1200–1050. / Approx. 1200–1050 BC.</small>
+          <details class="bible-event">
+            <summary><span class="bible-scene scene-judges"><span>⚖️</span><i>🛡️</i></span><span class="bible-event-heading"><small>05 · මඟපෙන්වීම</small><strong>විනිශ්චයකාරයන්ගේ කාලය</strong><em>The Period of the Judges</em><b>විවෘත කර ඉගෙනගන්න　＋</b></span></summary>
+            <div class="bible-event-body"><p>ඉශ්‍රායෙල්වරුන් දෙවියන්වහන්සේගෙන් ඈත් වූ අවස්ථාවලදී ඔවුන් පසුතැවිලි වී උදව් ඉල්ලූහ. දෙවියන්වහන්සේ ඔවුන්ට උපකාර කිරීමට විනිශ්චයකාරයන් නැඟිටවූ සේක.</p><p class="bible-english">God raised judges to guide and deliver Israel when the people turned back to Him.</p><div class="bible-learning-grid"><div><b>📚 බයිබල් යොමු</b><span>විනිශ්චයකාරයෝ · Judges</span></div><div><b>💡 මතක තබාගන්න</b><span>දෙවියන්වහන්සේ තම සෙනඟට නැවත නැවතත් උපකාර කළ සේක.</span></div></div><p class="bible-question">🧠 ප්‍රශ්නය: විනිශ්චයකාරයන්ගේ කාර්යය කුමක්ද?</p><small class="bible-date-note">දළ වශයෙන් ක්‍රි.පූ. 1200–1050. / Approximate.</small></div>
           </details>
-          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
-            <summary style="cursor:pointer;font-weight:700;">6. සාවුල්, දාවිත් සහ සලමොන් · Saul, David and Solomon</summary>
-            <p style="margin:9px 0 5px;">ඉශ්‍රායෙල්හි රාජාණ්ඩුව පිහිටුවා දාවිත් සහ සලමොන් රජවරුන්ගේ කාලයේ රාජ්‍යය වර්ධනය විය. / Israel's monarchy is established and the kingdom flourishes under David and Solomon.</p><small>බයිබල් යොමු / References: 1 සාමුවෙල්–1 රාජාවලිය · 1 Samuel–1 Kings. දළ වශයෙන් ක්‍රි.පූ. 1050–930. / Approx. 1050–930 BC.</small>
+          <details class="bible-event">
+            <summary><span class="bible-scene scene-kings"><span>👑</span><i>🏛️</i></span><span class="bible-event-heading"><small>06 · රාජධානිය</small><strong>සාවුල්, දාවිත් සහ සලමොන්</strong><em>Saul, David and Solomon</em><b>විවෘත කර ඉගෙනගන්න　＋</b></span></summary>
+            <div class="bible-event-body"><p>ඉශ්‍රායෙල්වරුන්ට රජෙකු අවශ්‍ය වූ විට සාවුල් පළමු රජු විය. පසුව දාවිත් රජු යෙරුසලම කේන්ද්‍ර කරගත් අතර සලමොන් රජු දේවමාළිගාව ගොඩනැඟීය.</p><p class="bible-english">Saul became Israel's first king. David established Jerusalem as the royal centre, and Solomon built the Temple.</p><div class="bible-learning-grid"><div><b>📚 බයිබල් යොමු</b><span>1 සාමුවෙල්–1 රාජාවලිය · 1 Samuel–1 Kings</span></div><div><b>💡 මතක තබාගන්න</b><span>දාවිත් සහ සලමොන්ගේ කාලයේ රාජ්‍යය වැදගත් වර්ධනයක් අත්විඳීය.</span></div></div><p class="bible-question">🧠 ප්‍රශ්නය: යෙරුසලමේ දේවමාළිගාව ගොඩනැඟුවේ කුමන රජුද?</p><small class="bible-date-note">දළ වශයෙන් ක්‍රි.පූ. 1050–930. / Approximate.</small></div>
           </details>
-          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
-            <summary style="cursor:pointer;font-weight:700;">7. බෙදුණු රාජ්‍යය සහ බබිලෝනීය වහල්කම · Divided Kingdom and Exile</summary>
-            <p style="margin:9px 0 5px;">රාජ්‍යය දෙකට බෙදී පසුව යූදා ජනතාව බබිලෝනියට ගෙන යනු ලැබූහ. / The kingdom divides, and later the people of Judah are taken into Babylonian exile.</p><small>බයිබල් යොමු / References: 1–2 රාජාවලිය · 1–2 Kings; 2 ලේකම් · 2 Chronicles. බෙදීම ක්‍රි.පූ. 930 පමණ; යෙරුසලම වැටීම ක්‍රි.පූ. 586. / Division c. 930 BC; Jerusalem fell in 586 BC.</small>
+          <details class="bible-event">
+            <summary><span class="bible-scene scene-exile"><span>🏙️</span><i>⛓️</i></span><span class="bible-event-heading"><small>07 · වහල්කම</small><strong>බෙදුණු රාජ්‍යය සහ වහල්කම</strong><em>Divided Kingdom and Exile</em><b>විවෘත කර ඉගෙනගන්න　＋</b></span></summary>
+            <div class="bible-event-body"><p>සලමොන්ගෙන් පසු රාජ්‍යය ඊශ්‍රායෙල් සහ යූදා ලෙස දෙකට බෙදුණි. පසුව බබිලෝනීය හමුදාව යෙරුසලම අල්ලාගෙන යූදාහි බොහෝ ජනතාව වහල්කමට ගෙන ගියේය.</p><p class="bible-english">After Solomon, the kingdom split into Israel and Judah. Babylon later conquered Jerusalem and took many people of Judah into exile.</p><div class="bible-learning-grid"><div><b>📚 බයිබල් යොමු</b><span>1–2 රාජාවලිය · 1–2 Kings; 2 ලේකම් · 2 Chronicles</span></div><div><b>💡 මතක තබාගන්න</b><span>රාජ්‍යය බෙදීම සහ වහල්කම ඉශ්‍රායෙල් ඉතිහාසයේ වැදගත් හැරවුම් ලක්ෂ්‍ය වේ.</span></div></div><p class="bible-question">🧠 ප්‍රශ්නය: යූදාහි ජනතාව වහල්කමට ගෙන ගියේ කුමන අධිරාජ්‍යයද?</p><small class="bible-date-note">රාජ්‍ය බෙදීම ක්‍රි.පූ. 930 පමණ; යෙරුසලම වැටීම ක්‍රි.පූ. 586. / Approximate dates.</small></div>
           </details>
-          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
-            <summary style="cursor:pointer;font-weight:700;">8. වහල්කමෙන් ආපසු පැමිණීම · Return from Exile</summary>
-            <p style="margin:9px 0 5px;">පර්සියානු රජුගේ අවසරයෙන් යුදෙව්වරුන් ආපසු පැමිණ දේවමාළිගාව නැවත ගොඩනැඟූහ. / Under Persian rule, the Jewish people return and rebuild the temple.</p><small>බයිබල් යොමු / References: එස්රා සහ නෙහෙමියා · Ezra and Nehemiah. ක්‍රි.පූ. 539/538 සිට. / From 539/538 BC.</small>
+          <details class="bible-event">
+            <summary><span class="bible-scene scene-return"><span>🏗️</span><i>🧱</i></span><span class="bible-event-heading"><small>08 · නැවත ගොඩනැඟීම</small><strong>වහල්කමෙන් ආපසු පැමිණීම</strong><em>Return from Exile</em><b>විවෘත කර ඉගෙනගන්න　＋</b></span></summary>
+            <div class="bible-event-body"><p>පර්සියානු පාලනය යටතේ ආපසු පැමිණීමට අවසර ලැබුණු පසු යුදෙව්වරුන් යෙරුසලමට පැමිණ දේවමාළිගාව සහ නගර පවුර නැවත ගොඩනැඟූහ. එස්රා සහ නෙහෙමියා මේ කාර්යයට නායකත්වය දුන්හ.</p><p class="bible-english">Under Persian rule, the Jewish people returned to Jerusalem and rebuilt the Temple and city wall, with leaders such as Ezra and Nehemiah.</p><div class="bible-learning-grid"><div><b>📚 බයිබල් යොමු</b><span>එස්රා සහ නෙහෙමියා · Ezra and Nehemiah</span></div><div><b>💡 මතක තබාගන්න</b><span>නැවත ගොඩනැඟීමේදී එකමුතුකම, ධෛර්යය සහ දෙවියන්වහන්සේගේ වචනය වැදගත් විය.</span></div></div><p class="bible-question">🧠 ප්‍රශ්නය: යෙරුසලමේ පවුර නැවත ගොඩනැඟීම සමඟ සම්බන්ධ නායකයා කවුද?</p><small class="bible-date-note">ක්‍රි.පූ. 539/538 සිට. / From 539/538 BC.</small></div>
           </details>
-          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
-            <summary style="cursor:pointer;font-weight:700;">9. යේසුස් ක්‍රිස්තුස්වහන්සේගේ ජීවිතය · The Life of Jesus Christ</summary>
-            <p style="margin:9px 0 5px;">යේසුස්වහන්සේ උපත ලබා දේවරාජ්‍යය දේශනා කර, කුරුසියේ මරණයට පත්වී නැවත නැඟිටුණු සේක. / Jesus is born, proclaims God's kingdom, dies on the cross and rises again.</p><small>බයිබල් යොමු / References: මතෙව්–යොහන් · Matthew–John. උපත ක්‍රි.පූ. 6–4 පමණ; සේවය සහ මරණය ක්‍රි.ව. පළමු සියවසේ. / Birth c. 6–4 BC; ministry and death in the 1st century AD.</small>
+          <details class="bible-event">
+            <summary><span class="bible-scene scene-jesus"><span>✝️</span><i>🌅</i></span><span class="bible-event-heading"><small>09 · ගැලවීමේ පණිවිඩය</small><strong>යේසුස් ක්‍රිස්තුස්වහන්සේගේ ජීවිතය</strong><em>The Life of Jesus Christ</em><b>විවෘත කර ඉගෙනගන්න　＋</b></span></summary>
+            <div class="bible-event-body"><p>යේසුස් ක්‍රිස්තුස්වහන්සේ උපත ලබා දෙවියන්වහන්සේගේ රාජ්‍යය ගැන ඉගැන්වූ සේක. උන්වහන්සේ රෝගීන් සුව කළ සේක, කුරුසියේ මරණයට පත්වූ සේක, තුන්වන දින නැවත නැඟිටුණු සේක.</p><p class="bible-english">Jesus Christ was born, taught about God's kingdom, healed people, died on the cross and rose again on the third day.</p><div class="bible-learning-grid"><div><b>📚 බයිබල් යොමු</b><span>මතෙව්–යොහන් · Matthew–John</span></div><div><b>💡 මතක තබාගන්න</b><span>යේසුස්වහන්සේගේ ජීවිතය, මරණය සහ නැවත නැඟිටීම ක්‍රිස්තියානි විශ්වාසයේ මූලිකය.</span></div></div><p class="bible-question">🧠 ප්‍රශ්නය: යේසුස්වහන්සේ නැවත නැඟිටියේ කුමන දවසේද?</p><small class="bible-date-note">උපත ක්‍රි.පූ. 6–4 පමණ ලෙස බොහෝවිට ඇස්තමේන්තු කරයි; සිදුවීම් ක්‍රි.ව. පළමු සියවසේය. / Common estimates.</small></div>
           </details>
-          <details style="border:1px solid #d9e2dc;border-radius:12px;padding:12px;background:#fff;">
-            <summary style="cursor:pointer;font-weight:700;">10. පෙන්තකොස්තය සහ මුල් සභාව · Pentecost and the Early Church</summary>
-            <p style="margin:9px 0 5px;">ශුද්ධාත්මයාණන්වහන්සේ පැමිණීමෙන් පසු ගෝලයෝ ශුභාරංචිය ලොව පුරා ප්‍රකාශ කිරීමට පටන් ගත්හ. / After the coming of the Holy Spirit, the disciples begin proclaiming the gospel widely.</p><small>බයිබල් යොමු / References: ක්‍රියා 1–2 සහ ඉදිරියට · Acts 1–2 onward. ක්‍රි.ව. 30 දශකයේ සිට. / From the AD 30s.</small>
+          <details class="bible-event">
+            <summary><span class="bible-scene scene-church"><span>🕊️</span><i>🔥</i></span><span class="bible-event-heading"><small>10 · සභාවේ ආරම්භය</small><strong>පෙන්තකොස්තය සහ මුල් සභාව</strong><em>Pentecost and the Early Church</em><b>විවෘත කර ඉගෙනගන්න　＋</b></span></summary>
+            <div class="bible-event-body"><p>පෙන්තකොස්ත දවසේ ශුද්ධාත්මයාණන්වහන්සේ ගෝලයන් මත පැමිණි සේක. ඔවුහු යේසුස්වහන්සේ ගැන නිර්භීතව දේශනා කළ අතර සභාව වර්ධනය වීමට පටන් ගත්තේය.</p><p class="bible-english">At Pentecost, the Holy Spirit came upon the disciples. They boldly shared the message of Jesus, and the early church began to grow.</p><div class="bible-learning-grid"><div><b>📚 බයිබල් යොමු</b><span>ක්‍රියා 1–2 සහ ඉදිරියට · Acts 1–2 onward</span></div><div><b>💡 මතක තබාගන්න</b><span>මුල් සභාව යාච්ඤාව, එකමුතුකම සහ ශුභාරංචිය බෙදාගැනීමෙන් වර්ධනය විය.</span></div></div><p class="bible-question">🧠 ප්‍රශ්නය: පෙන්තකොස්ත දවසේ ගෝලයන්ට ලැබුණේ කුමක්ද?</p><small class="bible-date-note">ක්‍රි.ව. 30 දශකයේ සිට. / From the AD 30s.</small></div>
           </details>
         </div>
-        <p style="margin:13px 0 0;padding:10px;border-radius:10px;background:#eef2ee;color:#52695c;font-size:0.82rem;">සටහන: පැරණි සිදුවීම්වල දින බොහෝවිට ඇස්තමේන්තු වේ. මැවීම, ජලගැල්ම සහ නික්මයාම පිළිබඳ කාල නිර්ණයන් සම්බන්ධයෙන් විවිධ මත පවතී. / Note: Dates for ancient events are often estimates. Chronologies for Creation, the Flood and the Exodus vary.</p>
+        <section class="bible-timeline-review">
+          <h3>🎓 ඔබ ඉගෙනගත් දේ මතක් කරගන්න · Quick Revision</h3>
+          <p>1. ඉශ්‍රායෙල්වරුන් මිසරයෙන් පිටතට ගෙන ගියේ කවුද? <strong>මෝසෙස් · Moses</strong></p>
+          <p>2. දේවමාළිගාව ගොඩනැඟුවේ කවුද? <strong>සලමොන් · Solomon</strong></p>
+          <p>3. යේසුස්වහන්සේ නැවත නැඟිටීමෙන් පසු ගෝලයන්ට පොරොන්දු වූයේ කුමක්ද? <strong>ශුද්ධාත්මයාණන්වහන්සේ · The Holy Spirit</strong></p>
+        </section>
+        <p style="margin:12px 0 0;padding:10px;border-radius:12px;background:#e9eee9;color:#52695c;font-size:.8rem;">සටහන: පැරණි සිදුවීම්වල දින බොහෝවිට ඇස්තමේන්තු වේ. විශේෂයෙන් මැවීම, ජලගැල්ම සහ නික්මයාම පිළිබඳ කාල නිර්ණයන් සම්බන්ධයෙන් විවිධ මත පවතී. / Ancient dates are often estimates and some chronologies differ.</p>
       </section>
     </div>
 

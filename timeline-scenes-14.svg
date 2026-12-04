@@ -1,141 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102d32"/><stop offset=".58" stop-color="#477a75"/><stop offset="1" stop-color="#d9b77b"/></linearGradient>
- <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#182d45"/><stop offset=".55" stop-color="#b76e55"/><stop offset="1" stop-color="#f1d39a"/></linearGradient>
- <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#70b6bb"/><stop offset="1" stop-color="#123f50"/></linearGradient>
- <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe8a7"/><stop offset="1" stop-color="#bd8038"/></linearGradient>
- <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#d8bd8b"/><stop offset="1" stop-color="#74543a"/></linearGradient>
- <linearGradient id="robe" x2="0" y2="1"><stop stop-color="#f1e5c8"/><stop offset="1" stop-color="#9b6545"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#fff8c9" stop-opacity=".95"/><stop offset="1" stop-color="#f6d783" stop-opacity="0"/></radialGradient>
- <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
- <g id="hill"><path d="M0 720 Q250 480 510 690 T1040 650 T1600 700 V900 H0Z" fill="#294f3e"/><path d="M0 790 Q300 610 650 780 T1300 740 T1600 780 V900 H0Z" fill="#173c32"/></g>
- <g id="person"><circle cx="0" cy="-110" r="38" fill="#9b6847"/><path d="M-48 -72 Q0 -100 48 -72 L66 115 Q0 155 -66 115Z" fill="url(#robe)"/><path d="M-38 -30 L-110 55 L-86 75 L-15 20 M38 -30 L108 45 L88 70 L18 22" fill="none" stroke="#9b6847" stroke-width="24" stroke-linecap="round"/></g>
-</defs>
-
-<symbol id="scene-creation" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#dawn)"/><circle cx="800" cy="360" r="310" fill="url(#glow)"/>
- <circle cx="800" cy="385" r="205" fill="#4e9d91"/><path d="M600 390 Q730 270 850 370 T1000 390 Q930 520 760 560 Q650 510 600 390" fill="#2f765f"/>
- <path d="M0 720 Q270 570 520 700 T1060 680 T1600 700 V900 H0Z" fill="#315d42"/>
- <path d="M150 690 Q230 520 320 690 M1280 710 Q1350 540 1430 710" stroke="#e0bd72" stroke-width="26" fill="none"/>
- <g fill="#f0d89b"><circle cx="220" cy="630" r="22"/><circle cx="1370" cy="620" r="18"/><circle cx="1120" cy="690" r="16"/></g>
- <g fill="#fff2cf"><path d="M760 180 l18 45 48 4 -36 30 11 46 -41 -25 -41 25 11 -46 -36 -30 48 -4Z"/></g>
- <g transform="translate(650 590) scale(.62)"><use xlink:href="#person"/></g><g transform="translate(900 600) scale(.62)"><use xlink:href="#person"/></g>
- <g fill="#f4ead0"><path d="M340 690 q30 -90 65 0Z"/><path d="M1180 700 q30 -95 65 0Z"/></g>
-</symbol>
-
-<symbol id="scene-flood" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="#243e50"/><path d="M0 360 Q200 290 400 360 T800 360 T1200 360 T1600 360 V900 H0Z" fill="#345c70"/>
- <path d="M0 600 Q200 500 400 600 T800 600 T1200 600 T1600 600 V900 H0Z" fill="url(#sea)"/>
- <g stroke="#d6e7e4" stroke-width="18" opacity=".8"><path d="M100 60 l-40 140 M260 20 l-40 150 M470 50 l-40 145 M1190 10 l-40 160 M1400 40 l-40 140"/></g>
- <path d="M430 510 Q800 300 1170 510 L1080 650 H520Z" fill="#6b4932" stroke="#e0c18b" stroke-width="18"/>
- <path d="M560 510 L800 280 L1040 510Z" fill="#9a6a43" stroke="#e0c18b" stroke-width="18"/>
- <rect x="730" y="390" width="140" height="115" rx="18" fill="#3a2b25"/>
- <g fill="#e7d2a5"><path d="M580 500 q-35 -85 -70 0Z"/><path d="M1030 500 q35 -85 70 0Z"/></g>
- <path d="M0 720 Q260 620 520 730 T1040 720 T1600 730" fill="none" stroke="#9bd1d0" stroke-width="34"/>
- <g transform="translate(1270 540) scale(.65)"><use xlink:href="#person"/></g>
-</symbol>
-
-<symbol id="scene-patriarchs" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#dawn)"/><circle cx="1260" cy="160" r="170" fill="url(#glow)"/>
- <path d="M0 620 L300 360 600 620 900 390 1250 650 1600 400 V900 H0Z" fill="#765d46"/>
- <path d="M0 710 Q300 600 650 720 T1300 700 T1600 720 V900 H0Z" fill="#3d503b"/>
- <path d="M180 640 L360 430 540 640Z" fill="#8b573b"/><path d="M240 640 L360 510 480 640Z" fill="#d2aa6b"/>
- <path d="M650 640 L820 430 990 640Z" fill="#8b573b"/><path d="M710 640 L820 510 930 640Z" fill="#d2aa6b"/>
- <g fill="#f8e4b5"><circle cx="210" cy="170" r="5"/><circle cx="410" cy="110" r="6"/><circle cx="650" cy="190" r="5"/><circle cx="900" cy="120" r="5"/><circle cx="1100" cy="230" r="5"/></g>
- <g transform="translate(1080 620) scale(.72)"><use xlink:href="#person"/></g><g transform="translate(1250 640) scale(.6)"><use xlink:href="#person"/></g>
- <path d="M1040 720 Q1200 650 1360 720" fill="none" stroke="#d5b16d" stroke-width="16"/>
-</symbol>
-
-<symbol id="scene-exodus" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#sky)"/><path d="M0 250 Q180 420 300 220 T600 260 T900 230 T1200 270 T1600 220 V900 H0Z" fill="#2a7180"/>
- <path d="M0 260 Q170 430 320 300 T650 310 T950 300 T1300 320 T1600 270" fill="none" stroke="#9bd6d1" stroke-width="30"/>
- <path d="M0 760 Q250 700 500 760 T1000 760 T1600 760 V900 H0Z" fill="#d3ae72"/>
- <path d="M620 0 Q500 230 630 470 Q720 600 820 470 Q920 230 800 0Z" fill="#1c5665" opacity=".8"/>
- <g transform="translate(800 520) scale(.85)"><use xlink:href="#person"/></g>
- <g fill="#ead5ad"><circle cx="300" cy="700" r="30"/><circle cx="410" cy="710" r="25"/><circle cx="520" cy="700" r="27"/><circle cx="1120" cy="700" r="25"/><circle cx="1230" cy="710" r="28"/></g>
- <path d="M80 780 Q400 710 620 790 T1200 790 T1600 770" fill="none" stroke="#f1d49b" stroke-width="18"/>
-</symbol>
-
-<symbol id="scene-judges" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#sky)"/><path d="M0 660 Q300 500 600 690 T1200 660 T1600 680 V900 H0Z" fill="#4d6945"/>
- <path d="M260 690 Q300 490 350 690 M320 530 Q170 440 200 350 Q300 390 340 500 Q380 360 480 350 Q490 470 370 540" fill="#31553d" stroke="#8d7046" stroke-width="30"/>
- <g transform="translate(760 610) scale(.82)"><use xlink:href="#person"/></g>
- <g transform="translate(1050 640) scale(.62)"><use xlink:href="#person"/></g><g transform="translate(1220 650) scale(.58)"><use xlink:href="#person"/></g>
- <path d="M650 700 L900 470" stroke="#d6b16e" stroke-width="20" stroke-linecap="round"/>
- <path d="M900 470 l-80 25 45 50Z" fill="#f0d18f"/>
-</symbol>
-
-<symbol id="scene-kings" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#dawn)"/><path d="M0 640 L220 500 420 610 680 420 930 620 1180 440 1450 620 1600 560 V900 H0Z" fill="#7b624b"/>
- <g fill="#c69d62" stroke="#5b4938" stroke-width="14"><rect x="470" y="410" width="620" height="310"/><path d="M420 420 L780 210 1140 420Z"/><rect x="570" y="500" width="120" height="220"/><rect x="850" y="500" width="120" height="220"/></g>
- <g transform="translate(280 620) scale(.75)"><use xlink:href="#person"/></g>
- <path d="M230 450 Q300 360 380 450 M230 450 Q300 520 380 450" fill="none" stroke="#e5c27b" stroke-width="20"/>
- <g fill="#f5e5b6"><circle cx="1250" cy="170" r="7"/><circle cx="1370" cy="220" r="6"/><circle cx="1140" cy="260" r="5"/></g>
-</symbol>
-
-<symbol id="scene-exile" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#dawn)"/><path d="M0 630 L260 380 470 620 720 330 960 620 1230 400 1600 650 V900 H0Z" fill="#5b5145"/>
- <g fill="#9a7955" stroke="#433e38" stroke-width="18"><path d="M280 630 V390 H430 V630Z"/><path d="M360 390 L360 270 440 390Z"/><path d="M1120 650 V350 H1290 V650Z"/><path d="M1100 350 L1200 230 1310 350Z"/></g>
- <g transform="translate(650 610) scale(.65)"><use xlink:href="#person"/></g><g transform="translate(820 640) scale(.58)"><use xlink:href="#person"/></g><g transform="translate(990 650) scale(.55)"><use xlink:href="#person"/></g>
- <path d="M0 760 Q300 700 600 770 T1200 760 T1600 770" fill="none" stroke="#c59b62" stroke-width="28"/>
-</symbol>
-
-<symbol id="scene-return" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#sky)"/><path d="M0 650 Q350 520 700 670 T1400 650 T1600 670 V900 H0Z" fill="#50684b"/>
- <g fill="#c5a16c" stroke="#6d553c" stroke-width="16"><rect x="480" y="390" width="700" height="340"/><path d="M430 390 L830 180 1230 390Z"/><rect x="570" y="470" width="130" height="260"/><rect x="960" y="470" width="130" height="260"/></g>
- <path d="M100 720 L380 500 M130 750 L410 530 M1280 720 L1480 500" stroke="#d7b77d" stroke-width="22"/>
- <g transform="translate(270 610) scale(.7)"><use xlink:href="#person"/></g><g transform="translate(1370 640) scale(.62)"><use xlink:href="#person"/></g>
-</symbol>
-
-<symbol id="scene-jesus" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#dawn)"/><circle cx="800" cy="300" r="250" fill="url(#glow)"/>
- <path d="M0 620 Q280 430 580 640 T1150 620 T1600 640 V900 H0Z" fill="#52735a"/><path d="M0 760 Q300 640 620 770 T1300 750 T1600 770 V900 H0Z" fill="#254c3c"/>
- <path d="M0 650 Q350 590 680 680 T1320 650 T1600 670" fill="none" stroke="#75a7a0" stroke-width="40"/>
- <g transform="translate(800 570) scale(.92)"><use xlink:href="#person"/></g>
- <g transform="translate(520 680) scale(.48)"><use xlink:href="#person"/></g><g transform="translate(1080 680) scale(.48)"><use xlink:href="#person"/></g><g transform="translate(1240 700) scale(.42)"><use xlink:href="#person"/></g>
-</symbol>
-
-<symbol id="scene-church" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="#1c3445"/><circle cx="800" cy="280" r="280" fill="url(#glow)"/>
- <path d="M0 700 Q350 610 700 710 T1400 700 T1600 700 V900 H0Z" fill="#273f3c"/>
- <g transform="translate(420 670) scale(.62)"><use xlink:href="#person"/></g><g transform="translate(650 680) scale(.66)"><use xlink:href="#person"/></g><g transform="translate(900 680) scale(.66)"><use xlink:href="#person"/></g><g transform="translate(1150 670) scale(.62)"><use xlink:href="#person"/></g>
- <g fill="#ffc86f"><path d="M390 440 Q340 330 430 250 Q480 350 440 440Z"/><path d="M620 420 Q570 300 670 220 Q720 330 680 420Z"/><path d="M880 420 Q830 300 930 220 Q980 330 940 420Z"/><path d="M1110 440 Q1060 330 1150 250 Q1200 350 1160 440Z"/></g>
-</symbol>
-
-<symbol id="scene-paul" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#dawn)"/><circle cx="920" cy="330" r="310" fill="url(#glow)"/>
- <path d="M0 690 Q280 530 600 700 T1200 680 T1600 700 V900 H0Z" fill="#5c654d"/>
- <path d="M0 780 Q400 700 800 790 T1600 780" fill="none" stroke="#c69d65" stroke-width="26"/>
- <g transform="translate(730 670) rotate(65) scale(.72)"><use xlink:href="#person"/></g>
- <g transform="translate(1080 650) scale(.62)"><use xlink:href="#person"/></g>
- <path d="M900 40 L850 250 960 230 900 450 1120 170 1000 190 1050 40Z" fill="#fff2c2" opacity=".8"/>
-</symbol>
-
-<symbol id="scene-missionary" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#sky)"/><path d="M0 560 Q300 480 600 560 T1200 560 T1600 560 V900 H0Z" fill="url(#sea)"/>
- <path d="M330 590 L1270 590 1110 790 520 790Z" fill="#704b35" stroke="#d0a76d" stroke-width="18"/>
- <path d="M800 580 V180 L1160 560Z" fill="#f0e3bf" stroke="#8a6845" stroke-width="18"/><path d="M780 210 L490 570 H780Z" fill="#cdb17d" stroke="#8a6845" stroke-width="16"/>
- <path d="M0 780 Q300 700 600 780 T1200 780 T1600 780" fill="none" stroke="#9bd1d0" stroke-width="28"/>
- <g transform="translate(650 650) scale(.5)"><use xlink:href="#person"/></g><g transform="translate(900 650) scale(.5)"><use xlink:href="#person"/></g>
-</symbol>
-
-<symbol id="scene-letters" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="url(#dawn)"/><path d="M0 680 Q300 600 650 690 T1300 680 T1600 680 V900 H0Z" fill="#344e3d"/>
- <rect x="450" y="230" width="700" height="500" rx="28" fill="#b98a50" stroke="#f0d9a9" stroke-width="22"/>
- <path d="M530 320 H1060 M530 410 H1000 M530 500 H1050 M530 590 H950" stroke="#f7e8c8" stroke-width="18" stroke-linecap="round"/>
- <path d="M1140 260 L1330 100 1380 160 1190 330Z" fill="#e4d3ad" stroke="#74563a" stroke-width="14"/>
- <path d="M1320 110 L1380 160" stroke="#8b573b" stroke-width="18"/>
- <g transform="translate(300 640) scale(.62)"><use xlink:href="#person"/></g>
-</symbol>
-
-<symbol id="scene-revelation" viewBox="0 0 1600 900">
- <rect width="1600" height="900" fill="#152e43"/><circle cx="1050" cy="300" r="370" fill="url(#glow)"/>
- <path d="M0 700 Q300 600 600 710 T1200 690 T1600 700 V900 H0Z" fill="#294d47"/>
- <g fill="#f1d99e" stroke="#fff0c4" stroke-width="12"><path d="M900 470 L900 240 1020 330 1140 210 1260 330 1380 240 1380 500Z"/><path d="M970 500 V390 H1060 V500 M1170 500 V390 H1260 V500"/></g>
- <path d="M1020 200 L1140 80 1260 200" fill="none" stroke="#fff0c4" stroke-width="22"/>
- <g transform="translate(470 680) scale(.72)"><use xlink:href="#person"/></g>
- <path d="M0 100 L30 70 M150 170 L180 140 M300 90 L330 60 M1420 100 L1450 70" stroke="#f6e6b9" stroke-width="12" stroke-linecap="round"/>
-</symbol>
+  <symbol id="scene-creation" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="0 0 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-flood" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="400 0 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-patriarchs" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="600 0 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-exodus" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="0 113 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-judges" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="200 113 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-kings" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="400 113 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-exile" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="0 226 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-return" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="600 113 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-jesus" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="200 226 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-church" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="200 339 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-paul" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="600 339 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-missionary" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="400 339 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-letters" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="400 226 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
+  <symbol id="scene-revelation" viewBox="0 0 1600 900">
+    <svg x="0" y="0" width="1600" height="900" viewBox="0 339 200 113" preserveAspectRatio="xMidYMid slice">
+      <image href="./timeline-scenes-16.webp.webp" x="0" y="0" width="800" height="452" preserveAspectRatio="none"/>
+    </svg>
+  </symbol>
 </defs>
 </svg>

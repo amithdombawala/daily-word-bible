@@ -807,6 +807,22 @@ document.addEventListener('keydown', event => {
   }
 });
 
+// Creation lesson quiz
+const checkCreationQuizButton = document.getElementById('checkCreationQuizBtn');
+checkCreationQuizButton?.addEventListener('click', () => {
+  const answers = { creationQ1: 'b', creationQ2: 'c', creationQ3: 'a', creationQ4: 'b', creationQ5: 'c' };
+  let score = 0;
+  let answered = 0;
+  Object.entries(answers).forEach(([name, correct]) => {
+    const selected = document.querySelector('input[name="' + name + '"]:checked');
+    if (selected) { answered += 1; if (selected.value === correct) score += 1; }
+  });
+  const result = document.getElementById('creationQuizResult');
+  if (!result) return;
+  if (answered < 5) { result.textContent = 'ප්‍රශ්න 5ටම පිළිතුරු තෝරන්න. දැනට පිළිතුරු දී ඇත්තේ ' + answered + '/5යි.'; return; }
+  result.textContent = 'ඔබගේ ලකුණු: ' + score + '/5 · ' + (score === 5 ? 'ඉතා හොඳයි! Excellent!' : score >= 3 ? 'හොඳ උත්සාහයක්! නැවතත් කියවා බලන්න.' : 'නැවත පාඩම කියවා උත්සාහ කරන්න.');
+});
+
 // Other menu and public Daily Discussion
 const otherModal = document.getElementById('otherModal');
 const otherToggleButton = document.getElementById('otherToggleBtn');

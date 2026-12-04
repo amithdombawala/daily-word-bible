@@ -770,6 +770,42 @@ document.getElementById('shareVerseImageBtn')?.addEventListener('click', async (
   }, 'image/png');
 });
 
+
+
+// Bilingual Bible Timeline modal
+const bibleTimelineModal = document.getElementById('bibleTimelineModal');
+const bibleTimelineToggleButton = document.getElementById('bibleTimelineToggleBtn');
+const closeBibleTimelineButton = document.getElementById('closeBibleTimelineBtn');
+
+function openBibleTimeline() {
+  if (!bibleTimelineModal) return;
+  bibleTimelineModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  bibleTimelineToggleButton?.setAttribute('aria-expanded', 'true');
+  closeBibleTimelineButton?.focus();
+}
+
+function closeBibleTimeline() {
+  if (!bibleTimelineModal) return;
+  bibleTimelineModal.hidden = true;
+  bibleTimelineToggleButton?.setAttribute('aria-expanded', 'false');
+  if (otherModal?.hidden !== false && verseImageModal?.hidden !== false) {
+    document.body.style.overflow = '';
+  }
+  bibleTimelineToggleButton?.focus();
+}
+
+bibleTimelineToggleButton?.addEventListener('click', openBibleTimeline);
+closeBibleTimelineButton?.addEventListener('click', closeBibleTimeline);
+bibleTimelineModal?.addEventListener('click', event => {
+  if (event.target === bibleTimelineModal) closeBibleTimeline();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && bibleTimelineModal?.hidden === false) {
+    closeBibleTimeline();
+  }
+});
+
 // Other menu and public Daily Discussion
 const otherModal = document.getElementById('otherModal');
 const otherToggleButton = document.getElementById('otherToggleBtn');

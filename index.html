@@ -527,7 +527,10 @@
       border-color:#526b5a !important;
     }
 
-  </style>
+  
+    /* Keep the Timeline dialog closed on page load; inline display:flex must not override hidden. */
+    #bibleTimelineModal[hidden] { display: none !important; }
+</style>
 
   <script>
     (function () {

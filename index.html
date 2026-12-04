@@ -151,6 +151,13 @@
     }
     @media(prefers-reduced-motion:reduce) { .bible-event { transition:none; } }
 
+    .bible-timeline-bottom-actions { position:sticky;bottom:10px;z-index:20;display:flex;justify-content:center;pointer-events:none;margin:22px auto 2px; }
+    #timelineBackToTopBtn { pointer-events:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid #d8c18f;border-radius:999px;padding:11px 20px;background:linear-gradient(135deg,#1b3d2b,#315c42);color:#fff8e8;font:inherit;font-size:.88rem;font-weight:800;box-shadow:0 7px 20px rgba(16,42,27,.28);cursor:pointer; }
+    #timelineBackToTopBtn:active { transform:translateY(1px); }
+    #timelineBackToTopBtn:focus-visible { outline:3px solid #c39a54;outline-offset:3px; }
+    @media(prefers-reduced-motion:reduce) { #timelineBackToTopBtn { scroll-behavior:auto; } }
+
+
 
     /* Bible History style: immersive horizontal chronology and explorer */
     #bibleTimelineModal { align-items:stretch !important;justify-content:stretch !important;padding:0 !important;background:rgba(5,15,10,.94) !important; }
@@ -423,6 +430,7 @@
           <p>3. යේසුස්වහන්සේ නැවත නැඟිටීමෙන් පසු ගෝලයන්ට පොරොන්දු වූයේ කුමක්ද? <strong>ශුද්ධාත්මයාණන්වහන්සේ · The Holy Spirit</strong></p>
         </section>
         <p style="margin:12px 0 0;padding:10px;border-radius:12px;background:#e9eee9;color:#52695c;font-size:.8rem;">සටහන: පැරණි සිදුවීම්වල දින බොහෝවිට ඇස්තමේන්තු වේ. විශේෂයෙන් මැවීම, ජලගැල්ම සහ නික්මයාම පිළිබඳ කාල නිර්ණයන් සම්බන්ධයෙන් විවිධ මත පවතී. / Ancient dates are often estimates and some chronologies differ.</p>
+        <div class="bible-timeline-bottom-actions"><button type="button" id="timelineBackToTopBtn" aria-label="කාලරේඛාවේ ඉහළට යන්න">↑ ඉහළට යන්න · Back to Top</button></div>
       </section>
     </div>
 

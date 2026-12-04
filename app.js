@@ -845,25 +845,12 @@ timelineSearch?.addEventListener('input', applyBibleTimelineFilters);
 
 // Refresh the Timeline view without reloading or closing the whole app.
 document.getElementById('refreshBibleTimelineBtn')?.addEventListener('click', () => {
-  if (timelineSearch) timelineSearch.value = '';
-  timelineEraTabs.forEach(tab => tab.setAttribute('aria-pressed', tab.dataset.eraFilter === 'all' ? 'true' : 'false'));
-  timelineEventCards.forEach((card, index) => {
-    card.hidden = false;
-    card.open = index === 0;
-    card.querySelectorAll('details').forEach(detail => { detail.open = false; });
-  });
-  chronologyTrack?.querySelectorAll('.bible-chronology-node').forEach(node => node.removeAttribute('aria-current'));
-  applyBibleTimelineFilters();
-  timelinePanel?.scrollTo({ top: 0, behavior: 'smooth' });
-  const refreshButton = document.getElementById('refreshBibleTimelineBtn');
-  if (refreshButton) {
-    refreshButton.textContent = '✓';
-    refreshButton.setAttribute('aria-label', 'Timeline refreshed');
-    window.setTimeout(() => {
-      refreshButton.textContent = '↻';
-      refreshButton.setAttribute('aria-label', 'Refresh Bible Timeline');
-    }, 1200);
+  try {
+    sessionStorage.setItem('dailyWordReopenBibleTimeline', '1');
+  } catch (error) {
+    console.warn('Could not preserve Timeline state for refresh:', error);
   }
+  window.location.reload();
 });
 
 // Return to the top of the Bible Timeline window.
@@ -882,6 +869,16 @@ document.addEventListener('keydown', event => {
     closeBibleTimeline();
   }
 });
+
+// Reopen the Timeline after its refresh button reloads the app.
+try {
+  if (sessionStorage.getItem('dailyWordReopenBibleTimeline') === '1') {
+    sessionStorage.removeItem('dailyWordReopenBibleTimeline');
+    openBibleTimeline();
+  }
+} catch (error) {
+  console.warn('Could not restore Bible Timeline after refresh:', error);
+}
 
 // Creation lesson quiz
 const checkCreationQuizButton = document.getElementById('checkCreationQuizBtn');

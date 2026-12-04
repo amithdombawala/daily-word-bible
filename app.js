@@ -786,12 +786,13 @@ function openBibleTimeline() {
 }
 
 function closeBibleTimeline() {
-  if (!bibleTimelineModal) return;
-  bibleTimelineModal.hidden = true;
+  const modal = document.getElementById('bibleTimelineModal');
+  if (!modal) return;
+  modal.hidden = true;
   bibleTimelineToggleButton?.setAttribute('aria-expanded', 'false');
-  if (otherModal?.hidden !== false && verseImageModal?.hidden !== false) {
-    document.body.style.overflow = '';
-  }
+  const otherIsOpen = document.getElementById('otherModal')?.hidden === false;
+  const imageIsOpen = document.getElementById('verseImageModal')?.hidden === false;
+  if (!otherIsOpen && !imageIsOpen) document.body.style.overflow = '';
   bibleTimelineToggleButton?.focus();
 }
 

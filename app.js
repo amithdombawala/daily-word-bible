@@ -843,6 +843,12 @@ timelineEraTabs.forEach(tab => tab.addEventListener('click', () => {
 }));
 timelineSearch?.addEventListener('input', applyBibleTimelineFilters);
 
+// Return to the top of the Bible Timeline window.
+const timelinePanel = document.querySelector('#bibleTimelineModal .bible-timeline-panel');
+document.getElementById('timelineBackToTopBtn')?.addEventListener('click', () => {
+  timelinePanel?.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
 bibleTimelineToggleButton?.addEventListener('click', openBibleTimeline);
 closeBibleTimelineButton?.addEventListener('click', closeBibleTimeline);
 bibleTimelineModal?.addEventListener('click', event => {

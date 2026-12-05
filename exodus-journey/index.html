@@ -4,8 +4,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
 <style>
-:root{--g:#20382e;--ink:#24352c;--gold:#c39a54;--bg:#f4f3ed;--card:#fffefa;--line:#e8e6de}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Sinhala","DM Sans",system-ui,sans-serif;line-height:1.8}header{background:linear-gradient(135deg,#172b22,#315541);color:white;padding:24px 18px 30px}.wrap{max-width:980px;margin:auto;padding:0 16px}.back{display:inline-block;color:#f5e4bd;text-decoration:none;border:1px solid #78907f;border-radius:999px;padding:6px 13px;font-size:.9rem}h1{font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.4;margin:18px 0 8px}header p{color:#e2e9e3;margin:0;max-width:820px}.hero{width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-top:18px;border:1px solid #9aab9c}main{padding:22px 0 48px}.intro,.stage,.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #24352c0a}h2{font-size:1.23rem;color:var(--g);margin:0 0 8px}.stage-image{display:block;width:100%;height:clamp(190px,32vw,310px);object-fit:cover;object-position:center;border-radius:13px;margin:12px 0 15px;border:1px solid #d9dfd4;box-shadow:0 5px 14px #24352c12}.stage-image-caption{margin:-8px 2px 12px;color:#718075;font-size:.76rem}.eyebrow{color:#98743a;font-size:.78rem;font-weight:800}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}.meta div{background:#f6f6f0;padding:10px 12px;border-radius:10px}.meta b{display:block;color:#345340}.verse{border-left:3px solid var(--gold);padding:8px 12px;background:#faf7ef;border-radius:0 9px 9px 0;margin-top:12px}#satelliteMap{height:480px;width:100%;border-radius:12px;z-index:1}.satellite-intro{padding:10px 13px;color:#647167;font-size:.82rem}.mapbox{margin:16px 0;border:1px solid #d9dfd4;border-radius:15px;overflow:hidden;background:#edf1e9}.maptitle{padding:11px 14px;background:#e6ecdf;color:#294a35;font-weight:800}.mapcanvas{padding:8px;background:#e8eee5}.mapcanvas svg{display:block;width:100%;height:auto;min-height:230px}.maphelp{padding:8px 13px;color:#647167;font-size:.78rem}.stoplist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:12px}.stop{padding:10px 12px;border-radius:11px;background:#f4f5ef;border:1px solid #e4e8df}.stop b{color:#315640}.stop small{display:block;color:#6a786d}.callout{padding:12px;border-radius:12px;background:#f8f0dd;border:1px solid #ead9b5;color:#5d4827;margin-top:12px}ul{padding-left:22px;margin:8px 0}li{margin:5px 0}footer{text-align:center;color:#6b776f;padding:18px;font-size:.85rem}@media(max-width:540px){.intro,.stage,.note{padding:14px}.mapcanvas{padding:3px}.mapcanvas svg{min-height:180px}}
-</style></head><body>
+:root{--g:#20382e;--ink:#24352c;--gold:#c39a54;--bg:#f4f3ed;--card:#fffefa;--line:#e8e6de}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Sinhala","DM Sans",system-ui,sans-serif;line-height:1.8}header{background:linear-gradient(135deg,#172b22,#315541);color:white;padding:24px 18px 30px}.wrap{max-width:980px;margin:auto;padding:0 16px}.back{display:inline-block;color:#f5e4bd;text-decoration:none;border:1px solid #78907f;border-radius:999px;padding:6px 13px;font-size:.9rem}h1{font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.4;margin:18px 0 8px}header p{color:#e2e9e3;margin:0;max-width:820px}.hero{width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-top:18px;border:1px solid #9aab9c}main{padding:22px 0 48px}.intro,.stage,.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #24352c0a}h2{font-size:1.23rem;color:var(--g);margin:0 0 8px}.stage-image{display:block;width:100%;height:clamp(190px,32vw,310px);object-fit:cover;object-position:center;border-radius:13px;margin:12px 0 15px;border:1px solid #d9dfd4;box-shadow:0 5px 14px #24352c12}.stage-image-caption{margin:-8px 2px 12px;color:#718075;font-size:.76rem}.eyebrow{color:#98743a;font-size:.78rem;font-weight:800}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}.meta div{background:#f6f6f0;padding:10px 12px;border-radius:10px}.meta b{display:block;color:#345340}.verse{border-left:3px solid var(--gold);padding:8px 12px;background:#faf7ef;border-radius:0 9px 9px 0;margin-top:12px}#satelliteMap{height:520px;min-height:520px;width:100%;border-radius:12px;z-index:1;background:#dce5d8}.satellite-intro{padding:10px 13px;color:#647167;font-size:.82rem}.mapbox{margin:16px 0;border:1px solid #d9dfd4;border-radius:15px;overflow:hidden;background:#edf1e9}.maptitle{padding:11px 14px;background:#e6ecdf;color:#294a35;font-weight:800}.mapcanvas{padding:8px;background:#e8eee5}.mapcanvas svg{display:block;width:100%;height:auto;min-height:230px}.maphelp{padding:8px 13px;color:#647167;font-size:.78rem}.stoplist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:12px}.stop{padding:10px 12px;border-radius:11px;background:#f4f5ef;border:1px solid #e4e8df}.stop b{color:#315640}.stop small{display:block;color:#6a786d}.callout{padding:12px;border-radius:12px;background:#f8f0dd;border:1px solid #ead9b5;color:#5d4827;margin-top:12px}ul{padding-left:22px;margin:8px 0}li{margin:5px 0}footer{text-align:center;color:#6b776f;padding:18px;font-size:.85rem} .top-link{display:inline-flex;align-items:center;justify-content:center;margin:12px auto 4px;padding:10px 18px;border-radius:999px;background:#20382e;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 4px 12px #20382e24}.top-link:hover{background:#315541}@media(max-width:540px){.intro,.stage,.note{padding:14px}.mapcanvas{padding:3px}.mapcanvas svg{min-height:180px}}
+</style></head><body id="top">
 <header><div class="wrap"><a class="back" href="../">← Daily Word · Other වෙත</a><div class="eyebrow" style="color:#e6c98e;margin-top:18px">BIBLE HISTORY · THE EXODUS</div>
 <h1>ඊශ්‍රායෙල් ජනතාවගේ නික්මයාම සහ කානාන් දේශය අත්පත් කරගැනීම</h1>
 <p>මිසරයේ වහල්කමින් නිදහස ලැබීමේ සිට රතු මුහුද තරණය, සීනයි කන්ද, පාළුකරයේ අවුරුදු හතළිහ සහ යෝෂුවාගේ නායකත්වයෙන් පොරොන්දු දේශයට ඇතුළුවීම දක්වා බයිබලයේ විස්තරාත්මක ගමන.</p>
@@ -28,29 +28,39 @@
 <g fill="#354a38" font-size="15" font-weight="700"><text x="275" y="178">රම්සෙස්</text><text x="340" y="180">සුක්කොත්</text><text x="420" y="225">රතු මුහුද</text><text x="470" y="300">මාරා / ඒලිම්</text><text x="550" y="345">සීනයි</text><text x="575" y="455">කාදෙෂ්-බර්නේය</text><text x="620" y="465">මෝවබ්</text><text x="735" y="315">යෙරිකෝව</text></g><path d="M710 330Q745 300 780 245" stroke="#a77b37" stroke-width="4" stroke-dasharray="7 6" fill="none"/><text x="745" y="225" fill="#354a38" font-size="15" font-weight="bold">කානාන්</text><text x="450" y="575" fill="#66745f" font-size="13" text-anchor="middle">සිතියම නිරූපණාත්මකයි · දුර හා ස්ථාන අනුපාතයට නොවේ</text></svg></div><div class="maphelp">අංක 1–8 ගමනේ ප්‍රධාන අදියර පෙන්වයි. ඉදිරි ගමනේදී කාදෙෂ්-බර්නේය සිට මෝවබ් තැනිතලාවටත්, යෝර්දාන් ගඟ හරහා යෙරිකෝවටත් ගියහ.</div></div>
 <div class="stoplist"><div class="stop"><b>1 · රම්සෙස්</b><small>නික්මයාම 12:37</small>පිටත්වීමේ ආරම්භක ස්ථානය ලෙස සඳහන් වේ.</div><div class="stop"><b>2 · සුක්කොත් සහ ඒතාම්</b><small>නික්මයාම 13:20</small>පාළුකරය දෙසට ගමන.</div><div class="stop"><b>3 · පි-හහිරොත් / මුහුද</b><small>නික්මයාම 14</small>මුහුද තරණය කිරීම.</div><div class="stop"><b>4 · මාරා සහ ඒලිම්</b><small>නික්මයාම 15:22–27</small>ජලය සහ විවේකය ලැබීම.</div><div class="stop"><b>5 · සීනයි කන්ද</b><small>නික්මයාම 19–20</small>ගිවිසුම සහ දස පනත.</div><div class="stop"><b>6 · කාදෙෂ්-බර්නේය</b><small>ගණන් කථාව 13–14</small>ඔත්තුකරුවන් සහ විශ්වාසය පිළිබඳ පරීක්ෂාව.</div><div class="stop"><b>7 · මෝවබ් තැනිතලාව</b><small>ගණන් කථාව 22–36</small>මෝසෙස්ගේ අවසන් උපදෙස් සහ නායකත්ව මාරුව.</div><div class="stop"><b>8 · යෝර්දාන් / යෙරිකෝව</b><small>යෝෂුවා 3–6</small>පොරොන්දු දේශයට ඇතුළුවීම.</div></div></section>
 <section class="note"><h2>අවසාන පාඩම</h2><p>නික්මයාමේ කතාව නිදහස ගැන පමණක් නොව, දෙවියන්වහන්සේගේ පොරොන්දුව විශ්වාස කිරීම, උන්වහන්සේගේ මඟපෙන්වීම අනුගමනය කිරීම සහ අභියෝග මැද විශ්වාසවන්තව සිටීම ගැනද අපට උගන්වයි. යෝෂුවා සහ කාලෙබ්ගේ ආදර්ශය විශේෂයෙන්ම විශ්වාසය සහ ධෛර්යය පෙන්වයි.</p><div class="verse">යෝෂුවා 21:45 — යෙහෝවා ඉශ්‍රායෙල් වංශයට දුන් යහපත් පොරොන්දු සියල්ල ඉටු වූ බව සඳහන් කරයි.</div></section>
-</main><footer>Daily Word · දිනපතා දේව වචනය</footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</main><footer>Daily Word · දිනපතා දේව වචනය<br><a class="top-link" href="#top" aria-label="පිටුවේ ඉහළට යන්න">↑ ඉහළට යන්න</a></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s)"></script>
 <script>
 (function(){
-  const el=document.getElementById('satelliteMap');
-  if(!el || !window.L) return;
-  const map=L.map(el,{scrollWheelZoom:false}).setView([29.8,34.4],6);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
-    maxZoom:18,attribution:'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
-  }).addTo(map);
-  const places=[
-    {name:'රම්සෙස් / මිසරය',coords:[30.8,31.8],detail:'නික්මයාම 12:37 — පිටත්වීමේ ස්ථානය ලෙස සඳහන් වේ.'},
-    {name:'සුක්කොත් ප්‍රදේශය',coords:[30.6,32.2],detail:'නික්මයාම 12:37; 13:20'},
-    {name:'රතු මුහුද / සූවස් බොක්ක අවට',coords:[29.9,32.55],detail:'නික්මයාම 14 — නිශ්චිත තරණ ස්ථානය පිළිබඳ මතභේද ඇත.'},
-    {name:'සීනයි කන්ද අවට',coords:[28.55,33.95],detail:'නික්මයාම 19–20 — සීනයි කන්දේ නිශ්චිත පිහිටීමද විවාදයට ලක්වේ.'},
-    {name:'කාදෙෂ්-බර්නේය අවට',coords:[30.65,34.45],detail:'ගණන් කථාව 13–14'},
-    {name:'මෝවබ් තැනිතලාව',coords:[31.65,35.75],detail:'ගණන් කථාව 22–36; ද්විතීය කථාව 34'},
-    {name:'යෝර්දාන් ගඟ / යෙරිකෝව',coords:[31.87,35.44],detail:'යෝෂුවා 3–6 — කානාන් දේශයට ඇතුළුවීම.'}
-  ];
-  const route=places.map(p=>p.coords);
-  L.polyline(route,{color:'#ffd166',weight:4,opacity:.95,dashArray:'9 7'}).addTo(map);
-  places.forEach((p,i)=>L.marker(p.coords).addTo(map).bindPopup('<b>'+(i+1)+' · '+p.name+'</b><br>'+p.detail));
-  L.control.scale({metric:true,imperial:false}).addTo(map);
-  setTimeout(()=>map.invalidateSize(),250);
+  function startMap(){
+    const el=document.getElementById('satelliteMap');
+    if(!el) return;
+    if(!window.L){setTimeout(startMap,350);return;}
+    if(el.dataset.ready) return;
+    el.dataset.ready='1';
+    const map=L.map(el,{scrollWheelZoom:false}).setView([29.8,34.4],6);
+    const satellite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+      maxZoom:18,attribution:'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+    });
+    const labels=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'Labels © CARTO'});
+    satellite.addTo(map);labels.addTo(map);
+    const places=[
+      {name:'රම්සෙස් / මිසරය',coords:[30.8,31.8],detail:'නික්මයාම 12:37 — පිටත්වීමේ ස්ථානය ලෙස සඳහන් වේ.'},
+      {name:'සුක්කොත් ප්‍රදේශය',coords:[30.6,32.2],detail:'නික්මයාම 12:37; 13:20'},
+      {name:'රතු මුහුද / සූවස් බොක්ක අවට',coords:[29.9,32.55],detail:'නික්මයාම 14 — නිශ්චිත තරණ ස්ථානය පිළිබඳ මතභේද ඇත.'},
+      {name:'සීනයි කන්ද අවට',coords:[28.55,33.95],detail:'නික්මයාම 19–20 — සීනයි කන්දේ නිශ්චිත පිහිටීමද විවාදයට ලක්වේ.'},
+      {name:'කාදෙෂ්-බර්නේය අවට',coords:[30.65,34.45],detail:'ගණන් කථාව 13–14'},
+      {name:'මෝවබ් තැනිතලාව',coords:[31.65,35.75],detail:'ගණන් කථාව 22–36; ද්විතීය කථාව 34'},
+      {name:'යෝර්දාන් ගඟ / යෙරිකෝව',coords:[31.87,35.44],detail:'යෝෂුවා 3–6 — කානාන් දේශයට ඇතුළුවීම.'}
+    ];
+    L.polyline(places.map(p=>p.coords),{color:'#ffd166',weight:4,opacity:.98,dashArray:'9 7'}).addTo(map);
+    places.forEach((p,i)=>L.marker(p.coords).addTo(map).bindPopup('<b>'+(i+1)+' · '+p.name+'</b><br>'+p.detail));
+    L.control.layers({'Satellite':satellite},{'ස්ථාන නාම':labels},{collapsed:true}).addTo(map);
+    L.control.scale({metric:true,imperial:false}).addTo(map);
+    setTimeout(()=>map.invalidateSize(),500);
+    window.addEventListener('resize',()=>map.invalidateSize());
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',startMap); else startMap();
+  setTimeout(startMap,1200);
 })();
 </script></body></html>

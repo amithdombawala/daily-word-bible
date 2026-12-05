@@ -20,7 +20,17 @@ h2{font-size:1.25rem;color:var(--green);margin:0 0 8px}.eyebrow{color:#98743a;fo
 ul{padding-left:22px;margin:8px 0}li{margin:4px 0}.verse{border-left:3px solid var(--gold);padding:8px 12px;background:#faf7ef;border-radius:0 9px 9px 0;margin-top:10px}
 footer{text-align:center;color:#6b776f;padding:16px;font-size:.85rem}
 @media(max-width:520px){.journey,.intro,.note{padding:14px}.route{gap:5px}.stop{font-size:.82rem;padding:4px 7px}}
+
+.map-panel{margin:14px 0 18px;border:1px solid #e5dfd0;border-radius:14px;overflow:hidden;background:#f7f6ef}
+.map-title{padding:10px 13px;background:#f0ecdf;color:#344b3b;font-weight:800;font-size:.92rem}
+.route-map{height:340px;width:100%;background:#e8ece5}
+.map-help{padding:8px 12px;color:#647167;font-size:.78rem}
+.leaflet-popup-content{font-family:system-ui,sans-serif;line-height:1.5}
+.route-number{background:#20382e;color:#fff;border:2px solid #fff;border-radius:50%;width:27px;height:27px;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 1px 5px #0006}
+@media(max-width:520px){.route-map{height:290px}}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
 </head>
 <body>
 <header><div class="wrap">
@@ -38,6 +48,10 @@ footer{text-align:center;color:#6b776f;padding:16px;font-size:.85rem}
 <section class="journey"><div class="eyebrow">ගමන 01</div><h2>පළමු මිෂනාරි ගමන · බර්ණබස් සමඟ</h2>
 <p>ශුද්ධාත්මයාණන්වහන්සේගේ මඟපෙන්වීමෙන් අන්තියෝකියේ සභාව පාවුල් සහ බර්ණබස්ව සේවයට යැවීය. ඔවුහු සයිප්‍රසයේත් කුඩා ආසියාවේ නගර කිහිපයකත් ශුභාරංචිය ප්‍රකාශ කළහ.</p>
 <div class="route"><span class="stop">සිරියාවේ අන්තියෝකිය</span><span class="arrow">→</span><span class="stop">සලමිසය</span><span class="arrow">→</span><span class="stop">පාෆොස්</span><span class="arrow">→</span><span class="stop">පර්ගා</span><span class="arrow">→</span><span class="stop">පිසිදියාහි අන්තියෝකිය</span><span class="arrow">→</span><span class="stop">ඉකෝනිය</span><span class="arrow">→</span><span class="stop">ලුස්ත්‍රා</span><span class="arrow">→</span><span class="stop">දර්බේ</span><span class="arrow">→</span><span class="stop">ආපසු අන්තියෝකිය</span></div>
+<div class="map-panel"><div class="map-title">🗺️ පළමු ගමනේ සිතියම · සයිප්‍රසය සහ කුඩා ආසියාව</div><div id="paulMap1" class="route-map" role="img" aria-label="පළමු මිෂනාරි ගමනේ සිතියම"></div><div class="map-help">අංක සහිත සලකුණු තට්ටු කර නගරයේ නම සහ විස්තර බලන්න. සිතියම විශාල කර හෝ ඇදගෙන ගොස් බලන්න.</div></div>
+<div class="map-panel"><div class="map-title">🗺️ දෙවන ගමනේ සිතියම · කුඩා ආසියාව සිට ග්‍රීසිය දක්වා</div><div id="paulMap2" class="route-map" role="img" aria-label="දෙවන මිෂනාරි ගමනේ සිතියම"></div><div class="map-help">අංක සහිත සලකුණු තට්ටු කර නගරයේ නම සහ විස්තර බලන්න.</div></div>
+<div class="map-panel"><div class="map-title">🗺️ තුන්වන ගමනේ සිතියම · එපීසය සහ මැසිඩෝනියාව</div><div id="paulMap3" class="route-map" role="img" aria-label="තුන්වන මිෂනාරි ගමනේ සිතියම"></div><div class="map-help">ගමන් මාර්ගය බයිබලයේ සඳහන් ප්‍රධාන නගර හා ප්‍රදේශ පදනම් කරගෙන සරලව දැක්වේ.</div></div>
+<div class="map-panel"><div class="map-title">🗺️ රෝමයට ගිය ගමනේ සිතියම · මුහුදු මාර්ගය</div><div id="paulMap4" class="route-map" role="img" aria-label="රෝමයට ගිය ගමනේ සිතියම"></div><div class="map-help">නැව් ගමනේ දක්වා ඇති රේඛාව මාර්ගය තේරුම් ගැනීමට දක්වන සරල සම්බන්ධකයකි; එය නිශ්චිත නැව් ගමන් පථයක් නොවේ.</div></div>
 <ul><li>පාෆොස්හි සර්ජියස් පාවුල් නම් නිලධාරියා ශුභාරංචිය ඇසීය.</li><li>පිසිදියාහි අන්තියෝකියේදී පාවුල් ශුභාරංචිය දේශනා කළේය.</li><li>ලුස්ත්‍රාවේදී විරුද්ධත්වයට මුහුණ දුන් නමුත් ගෝලයන් දිරිමත් කළහ.</li></ul>
 <div class="meta"><div><b>📖 කියවන්න</b>ක්‍රියා 13:1–14:28</div><div><b>👥 සහකරු</b>බර්ණබස්; පසුව යොහන් මාර්ක් මුල් කොටසේදී</div></div>
 <div class="verse">“අපි බොහෝ දුක් විඳ දෙවියන්වහන්සේගේ රාජ්‍යයට ඇතුල් විය යුතුය.” — ක්‍රියා 14:22 (අර්ථානුකූල සිංහල උපුටා දැක්වීම)</div></section>
@@ -61,4 +75,67 @@ footer{text-align:center;color:#6b776f;padding:16px;font-size:.85rem}
 <div class="verse">ක්‍රියා 28:30–31 — පාවුල් රෝමයේදී දෙවියන්වහන්සේගේ රාජ්‍යය දේශනා කළේය.</div></section>
 <section class="note"><h2>සටහන · ගමන් මාර්ගය කියවන්නේ කෙසේද?</h2><p>මෙහි නගර අනුපිළිවෙළ ක්‍රියා පොතේ විස්තර ඇසුරින් සරල කර ඇත. සියලු කුඩා නැවතුම් හෝ නවීන දේශසීමා සිතියමක පරිමාණයට මෙහි නොදක්වයි. පාවුල්ගේ ලිපි (රෝම, කොරින්ති, ගලාති, එපීසි, පිලිප්පි ආදිය) එම සභාවන්ට ලියූ පණිවිඩ තවදුරටත් අධ්‍යයනය කිරීමට උපකාරී වේ.</p></section>
 </main><footer>Daily Word · දිනපතා දේව වචනය</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+ if(!window.L)return;
+ const journeys=[
+ {id:'paulMap1',zoom:5,points:[
+ ['සිරියාවේ අන්තියෝකිය',36.20,36.16,'ක්‍රියා 13:1–3'],
+ ['සලමිසය',35.18,33.90,'ක්‍රියා 13:5'],
+ ['පාෆොස්',34.77,32.42,'ක්‍රියා 13:6–12'],
+ ['පර්ගා',36.96,30.85,'ක්‍රියා 13:13'],
+ ['පිසිදියාහි අන්තියෝකිය',38.30,31.18,'ක්‍රියා 13:14–52'],
+ ['ඉකෝනිය',37.87,32.48,'ක්‍රියා 14:1–6'],
+ ['ලුස්ත්‍රා',37.58,32.30,'ක්‍රියා 14:8–20'],
+ ['දර්බේ',37.36,33.27,'ක්‍රියා 14:20–21'],
+ ['අන්තියෝකියට ආපසු',36.20,36.16,'ක්‍රියා 14:26–28']]},
+ {id:'paulMap2',zoom:5,points:[
+ ['අන්තියෝකිය',36.20,36.16,'ක්‍රියා 15:36–41'],
+ ['දර්බේ / ලුස්ත්‍රා',37.45,32.80,'ක්‍රියා 16:1–5'],
+ ['ත්‍රෝවස',39.75,26.16,'ක්‍රියා 16:8–10'],
+ ['පිලිප්පිය',41.01,24.29,'ක්‍රියා 16:11–40'],
+ ['තෙසලෝනිකය',40.64,22.94,'ක්‍රියා 17:1–9'],
+ ['බෙරියා',40.52,22.20,'ක්‍රියා 17:10–15'],
+ ['ඇතන්ස්',37.98,23.72,'ක්‍රියා 17:16–34'],
+ ['කොරින්තිය',37.94,22.93,'ක්‍රියා 18:1–17'],
+ ['එපීසය',37.94,27.34,'ක්‍රියා 18:19–21'],
+ ['යෙරුසලම',31.78,35.23,'ක්‍රියා 18:22']]},
+ {id:'paulMap3',zoom:5,points:[
+ ['අන්තියෝකිය',36.20,36.16,'ක්‍රියා 18:22–23'],
+ ['ගලාතිය / ෆ්‍රිජියාව',39.00,32.50,'ක්‍රියා 18:23'],
+ ['එපීසය',37.94,27.34,'ක්‍රියා 19:1–41'],
+ ['මැසිඩෝනියාව',40.65,22.50,'ක්‍රියා 20:1–2'],
+ ['ග්‍රීසිය',37.94,22.93,'ක්‍රියා 20:2–3'],
+ ['ත්‍රෝවස',39.75,26.16,'ක්‍රියා 20:5–12'],
+ ['මිලේතුස්',37.53,27.28,'ක්‍රියා 20:15–38'],
+ ['යෙරුසලම',31.78,35.23,'ක්‍රියා 21:1–17']]},
+ {id:'paulMap4',zoom:4,points:[
+ ['යෙරුසලම',31.78,35.23,'ක්‍රියා 21:17–23:30'],
+ ['කයිසරිය',32.50,34.90,'ක්‍රියා 23:31–26:32'],
+ ['ක්‍රීතය අසල',35.00,24.80,'ක්‍රියා 27:7–13'],
+ ['මෝල්ටාව',35.90,14.40,'ක්‍රියා 28:1–10'],
+ ['සිරකූසය',37.07,15.29,'ක්‍රියා 28:12'],
+ ['රෙගියුම්',38.11,15.65,'ක්‍රියා 28:13'],
+ ['පුටියෝලි',40.82,14.12,'ක්‍රියා 28:13–14'],
+ ['රෝමය',41.90,12.50,'ක්‍රියා 28:15–31']]}
+ ];
+ journeys.forEach(j=>{
+ const el=document.getElementById(j.id); if(!el)return;
+ const map=L.map(el,{scrollWheelZoom:false}).setView([j.points[0][1],j.points[0][2]],j.zoom);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+ const latlngs=[];
+ j.points.forEach((p,i)=>{
+ const ll=[p[1],p[2]];latlngs.push(ll);
+ const icon=L.divIcon({className:'',html:'<span class="route-number">'+(i+1)+'</span>',iconSize:[27,27],iconAnchor:[13,13]});
+ L.marker(ll,{icon}).addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[3]);
+ });
+ L.polyline(latlngs,{color:'#b28743',weight:4,opacity:.85,dashArray:j.id==='paulMap4'?'7 7':null}).addTo(map);
+ map.fitBounds(L.latLngBounds(latlngs).pad(.16));
+ setTimeout(()=>map.invalidateSize(),250);
+ });
+})();
+</script>
+
 </body></html>

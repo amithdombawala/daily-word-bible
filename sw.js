@@ -15,7 +15,7 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v22';
+const STATIC_CACHE = 'dailyword-offline-v23';
 const APP_SHELL = [
   './',
   './index.html',
@@ -77,16 +77,20 @@ self.addEventListener('fetch', event => {
   // Keep page navigation working offline, including the GitHub Pages sub-path.
   if (request.mode === 'navigate' && url.origin === self.location.origin) {
     event.respondWith((async () => {
+      const appRootPath = new URL('./', self.location.href).pathname;
+      const isAppRoot = url.pathname === appRootPath;
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
+        // Only cache the Daily Word home page as the offline app shell.
+        // Never replace it with a separate page such as /bible-history/.
+        if (isAppRoot && response && response.ok) {
           const cache = await caches.open(STATIC_CACHE);
           await cache.put('./index.html', response.clone());
         }
         return response;
       } catch (error) {
-        const cachedPage = await caches.match(request, { ignoreSearch: true })
-          || await caches.match('./index.html');
+        if (!isAppRoot) throw error;
+        const cachedPage = await caches.match('./index.html');
         if (cachedPage) return cachedPage;
         throw error;
       }

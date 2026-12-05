@@ -907,13 +907,17 @@ if (otherModal) {
   otherModal.hidden = true;
   otherToggleButton?.setAttribute('aria-expanded', 'false');
 }
-document.addEventListener('pageshow', () => {
+const resetOtherModalState = () => {
   if (otherModal) {
     otherModal.hidden = true;
     otherToggleButton?.setAttribute('aria-expanded', 'false');
   }
   if (verseImageModal?.hidden !== false) document.body.style.overflow = '';
-});
+};
+
+// Close the dialog before the browser snapshots the page for refresh/back-forward restoration.
+window.addEventListener('pagehide', resetOtherModalState);
+window.addEventListener('pageshow', resetOtherModalState);
 
 
 function openOtherModal() {

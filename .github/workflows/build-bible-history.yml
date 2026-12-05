@@ -3,8 +3,6 @@ name: Build Bible History for Daily Word
 on:
   push:
     branches: [main]
-    paths:
-      - "bible-history-source.zip"
 
 permissions:
   contents: write
@@ -26,9 +24,9 @@ jobs:
 
       - name: Extract Bible History source
         run: |
-          test -f bible-history-source.zip
+          test -f bible-history-source-under-25mb.zip
           mkdir -p /tmp/bible-history-source
-          unzip -q bible-history-source.zip -d /tmp/bible-history-source
+          unzip -q bible-history-source-under-25mb.zip -d /tmp/bible-history-source
           test -f /tmp/bible-history-source/package.json
           test -f /tmp/bible-history-source/src/main.tsx
 

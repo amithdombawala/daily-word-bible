@@ -902,6 +902,20 @@ const otherToggleButton = document.getElementById('otherToggleBtn');
 const verseImageModal = document.getElementById('verseImageModal');
 const dailyDiscussionForm = document.getElementById('dailyDiscussionForm');
 
+// Always start with the Other dialog closed, including restored PWA sessions.
+if (otherModal) {
+  otherModal.hidden = true;
+  otherToggleButton?.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('pageshow', () => {
+  if (otherModal) {
+    otherModal.hidden = true;
+    otherToggleButton?.setAttribute('aria-expanded', 'false');
+  }
+  if (verseImageModal?.hidden !== false) document.body.style.overflow = '';
+});
+
+
 function openOtherModal() {
   if (!otherModal) return;
   otherModal.hidden = false;

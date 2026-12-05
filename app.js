@@ -905,6 +905,7 @@ const dailyDiscussionForm = document.getElementById('dailyDiscussionForm');
 // Always start with the Other dialog closed, including restored PWA sessions.
 if (otherModal) {
   otherModal.hidden = true;
+  otherModal.style.display = 'none';
   otherToggleButton?.setAttribute('aria-expanded', 'false');
 }
 const resetOtherModalState = () => {
@@ -923,6 +924,7 @@ window.addEventListener('pageshow', resetOtherModalState);
 function openOtherModal() {
   if (!otherModal) return;
   otherModal.hidden = false;
+  otherModal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
   otherToggleButton?.setAttribute('aria-expanded', 'true');
   document.getElementById('otherMenu').hidden = false;

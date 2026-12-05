@@ -914,7 +914,11 @@ const resetOtherModalState = () => {
     otherModal.style.display = 'none';
     otherToggleButton?.setAttribute('aria-expanded', 'false');
   }
-  if (verseImageModal?.hidden !== false) document.body.style.overflow = '';
+  if (verseImageModal) {
+    verseImageModal.hidden = true;
+    verseImageModal.style.display = 'none';
+  }
+  document.body.style.overflow = '';
 };
 
 // Close the dialog before the browser snapshots the page for refresh/back-forward restoration.
@@ -953,6 +957,7 @@ document.getElementById('openVerseImageFromOtherBtn')?.addEventListener('click',
   closeOtherModal();
   if (verseImageModal) {
     verseImageModal.hidden = false;
+    verseImageModal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
     drawVerseImage(activeVerse || today);
     document.getElementById('closeVerseImageModalBtn')?.focus();
@@ -960,7 +965,10 @@ document.getElementById('openVerseImageFromOtherBtn')?.addEventListener('click',
 });
 
 document.getElementById('closeVerseImageModalBtn')?.addEventListener('click', () => {
-  if (verseImageModal) verseImageModal.hidden = true;
+  if (verseImageModal) {
+    verseImageModal.hidden = true;
+    verseImageModal.style.display = 'none';
+  }
   document.body.style.overflow = '';
   otherToggleButton?.focus();
 });
@@ -968,6 +976,7 @@ document.getElementById('closeVerseImageModalBtn')?.addEventListener('click', ()
 verseImageModal?.addEventListener('click', event => {
   if (event.target === verseImageModal) {
     verseImageModal.hidden = true;
+    verseImageModal.style.display = 'none';
     document.body.style.overflow = '';
     otherToggleButton?.focus();
   }
@@ -978,6 +987,7 @@ document.addEventListener('keydown', event => {
   if (otherModal && !otherModal.hidden) closeOtherModal();
   else if (verseImageModal && !verseImageModal.hidden) {
     verseImageModal.hidden = true;
+    verseImageModal.style.display = 'none';
     document.body.style.overflow = '';
     otherToggleButton?.focus();
   }

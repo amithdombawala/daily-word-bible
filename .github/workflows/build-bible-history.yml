@@ -1,0 +1,59 @@
+name: Build Bible History for Daily Word
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bible-history-source.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Daily Word
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ""
+
+      - name: Extract Bible History source
+        run: |
+          test -f bible-history-source.zip
+          mkdir -p /tmp/bible-history-source
+          unzip -q bible-history-source.zip -d /tmp/bible-history-source
+          test -f /tmp/bible-history-source/package.json
+          test -f /tmp/bible-history-source/src/main.tsx
+
+      - name: Install dependencies and build
+        working-directory: /tmp/bible-history-source
+        run: |
+          npm install --no-audit --no-fund
+          npm run build -- --base=/daily-word-bible/bible-history/
+
+      - name: Publish built page into the existing GitHub Pages site
+        run: |
+          rm -rf bible-history
+          mkdir -p bible-history
+          cp -R /tmp/bible-history-source/dist/. bible-history/
+          test -f bible-history/index.html
+          test -d bible-history/src/assets/images
+
+      - name: Commit the built Bible History page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bible-history/
+          if git diff --cached --quiet; then
+            echo "No generated page changes to commit."
+          else
+            git commit -m "Build Bible History timeline for Daily Word"
+            git push
+          fi

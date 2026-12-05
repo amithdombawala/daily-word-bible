@@ -911,6 +911,7 @@ if (otherModal) {
 const resetOtherModalState = () => {
   if (otherModal) {
     otherModal.hidden = true;
+    otherModal.style.display = 'none';
     otherToggleButton?.setAttribute('aria-expanded', 'false');
   }
   if (verseImageModal?.hidden !== false) document.body.style.overflow = '';

@@ -15,7 +15,7 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v28';
+const STATIC_CACHE = 'dailyword-offline-v29';
 const APP_SHELL = [
   './',
   './index.html',
@@ -29,7 +29,14 @@ const APP_SHELL = [
   './timeline-scenes-14.svg',
   './timeline-scenes-16.webp.webp',
   './timeline-scenes.webp.png',
-  './creation-scenes.webp'
+  './creation-scenes.webp',
+  './bible-history/src/assets/images/event_prophets_scrolls_3d_1796381732149.jpg',
+  './bible-history/src/assets/images/event_babylon_exile_3d_1796380556262.jpg',
+  './bible-history/src/assets/images/event_babylon_return_3d_1796380556394.jpg',
+  './bible-history/src/assets/images/event_david_jerusalem_3d_1796380558128.jpg',
+  './bible-history/src/assets/images/event_solomon_temple_3d_1796379501644.jpg',
+  './bible-history/src/assets/images/event_elijah_carmel_3d_1796379962982.jpg',
+  './bible-history/src/assets/images/event_bethlehem_nativity_3d_1796379963373.jpg'
 ];
 
 const TRUSTED_STATIC_HOSTS = [

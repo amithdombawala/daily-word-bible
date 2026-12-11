@@ -1789,19 +1789,65 @@ function renderReadingStreak() {
     : 'අද පදය කියවා අවසන් වූ පසු බොත්තම ඔබන්න.';
 }
 
-document.getElementById('markVerseReadBtn')?.addEventListener('click', () => {
+// Keep local history for instant/offline display; Firestore restores and syncs it across devices.
+function writeReadingDatesLocally(dates) {
+  try {
+    localStorage.setItem(READING_STREAK_KEY, JSON.stringify(dates));
+  } catch (error) {
+    console.warn('Could not save reading streak locally:', error);
+  }
+}
+
+async function saveReadingDatesToCloud(dates) {
+  const user = await connectFirebase();
+  const streakRef = doc(db, 'users', user.uid, 'readingStreak', 'main');
+  await setDoc(streakRef, { dates, schemaVersion: 1, updatedAt: serverTimestamp() }, { merge: true });
+}
+
+async function syncReadingStreakFromCloud() {
+  const status = document.getElementById('readingStreakStatus');
+  try {
+    const user = await connectFirebase();
+    const streakRef = doc(db, 'users', user.uid, 'readingStreak', 'main');
+    const snapshot = await getDoc(streakRef);
+    const localDates = getReadingDates();
+    const cloudDates = snapshot.exists() && Array.isArray(snapshot.data().dates)
+      ? snapshot.data().dates.filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
+      : [];
+    // Merge so the first cloud sync migrates existing local history without overwriting cloud history.
+    const mergedDates = [...new Set([...cloudDates, ...localDates])].sort();
+    writeReadingDatesLocally(mergedDates);
+    if (!snapshot.exists() || mergedDates.length !== cloudDates.length) {
+      await saveReadingDatesToCloud(mergedDates);
+    }
+    renderReadingStreak();
+    if (status) status.textContent = 'Reading History Cloud එකට Sync කර ඇත.';
+  } catch (error) {
+    console.error('Reading streak cloud sync failed:', error);
+    renderReadingStreak();
+    if (status) status.textContent = 'Cloud Sync තාවකාලිකව අසාර්ථකයි. Internet සහ Firebase Rules පරීක්ෂා කරන්න.';
+  }
+}
+
+document.getElementById('markVerseReadBtn')?.addEventListener('click', async () => {
+  const button = document.getElementById('markVerseReadBtn');
+  const status = document.getElementById('readingStreakStatus');
   const dates = getReadingDates();
   const todayKey = getLocalDateKey(new Date());
   if (!dates.includes(todayKey)) {
     dates.push(todayKey);
     dates.sort();
-    try {
-      localStorage.setItem(READING_STREAK_KEY, JSON.stringify(dates));
-    } catch (error) {
-      console.error('Could not save reading streak:', error);
-    }
+    writeReadingDatesLocally(dates);
   }
   renderReadingStreak();
+  if (button) button.disabled = true;
+  try {
+    await saveReadingDatesToCloud(dates);
+    if (status) status.textContent = 'අද කියවීම Firebase Cloud එකට සුරක්ෂිතව Save කළා.';
+  } catch (error) {
+    console.error('Could not save reading streak to Firebase:', error);
+    if (status) status.textContent = 'Device එකේ Save කළා. Cloud Sync සඳහා Internet / Firebase Rules පරීක්ෂා කරන්න.';
+  }
 });
 
 renderReadingStreak();
@@ -1905,16 +1951,32 @@ const reflectionBox = document.getElementById('reflection');
 const saveReflectionButton = document.getElementById('saveReflection');
 
 let currentUser = null;
+let firebaseConnectPromise = null;
 
 async function connectFirebase() {
   if (auth.currentUser) return auth.currentUser;
   if (currentUser) return currentUser;
+  if (firebaseConnectPromise) return firebaseConnectPromise;
 
-  const result = await signInAnonymously(auth);
-  currentUser = result.user;
-
-  return currentUser;
+  firebaseConnectPromise = signInAnonymously(auth)
+    .then(result => {
+      currentUser = result.user;
+      return currentUser;
+    })
+    .finally(() => {
+      firebaseConnectPromise = null;
+    });
+  return firebaseConnectPromise;
 }
+
+// Restore existing cloud history and migrate this browser's previous local history.
+connectFirebase()
+  .then(() => syncReadingStreakFromCloud())
+  .catch(error => {
+    console.error('Could not initialize Reading Streak cloud sync:', error);
+    const status = document.getElementById('readingStreakStatus');
+    if (status) status.textContent = 'Cloud Sync ආරම්භ කළ නොහැක. Firebase Anonymous Authentication පරීක්ෂා කරන්න.';
+  });
 
 
 let messagingInstancePromise = isSupported()

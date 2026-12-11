@@ -15,7 +15,7 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v33';
+const STATIC_CACHE = 'dailyword-offline-v34';
 const APP_SHELL = [
   './',
   './index.html',
@@ -23,6 +23,7 @@ const APP_SHELL = [
   './prophets/',
   './prophets/index.html',
   './prophets/prophets-hero.svg',
+  './prophets-hero.webp',
   './app.js',
   './manifest.json',
   './icon.svg',

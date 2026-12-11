@@ -1,0 +1,22 @@
+DAILY WORD - READING STREAK FIRESTORE RULES
+
+The app stores each signed-in user's streak at:
+users/{uid}/readingStreak/main
+
+Add this match block INSIDE your existing:
+match /databases/{database}/documents {
+
+    // A user can read and write only their own Reading Streak document.
+    match /users/{userId}/readingStreak/{streakDoc} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+    }
+
+IMPORTANT:
+- Do not replace the entire existing Firestore rules with this snippet.
+- Keep all existing rules for reflections, prayer requests, testimonies,
+  discussions and other Daily Word features.
+- In Firebase Console > Firestore Database > Rules, merge this match block
+  into the existing rules and Publish.
+- In Firebase Console > Authentication > Sign-in method, ensure Anonymous
+  sign-in is enabled. The app uses signInAnonymously().

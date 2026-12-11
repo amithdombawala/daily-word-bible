@@ -37,6 +37,13 @@ jobs:
           npm install --no-audit --no-fund
           npm run build -- --base=/daily-word-bible/bible-history/
 
+      - name: Preserve the Lamentations illustration in every rebuild
+        run: |
+          mkdir -p /tmp/bible-history-source/dist/src/assets/images
+          cp bible-history/src/assets/images/event_lamentations_jerusalem.jpg /tmp/bible-history-source/dist/src/assets/images/event_lamentations_jerusalem.jpg
+          find /tmp/bible-history-source/dist/assets -maxdepth 1 -type f -name '*.js' -exec sed -i 's|event_babylon_exile_3d_1796380556262.jpg|event_lamentations_jerusalem.jpg|g' {} +
+          grep -R -q 'event_lamentations_jerusalem.jpg' /tmp/bible-history-source/dist/assets
+
       - name: Publish built page into the existing GitHub Pages site
         run: |
           rm -rf bible-history

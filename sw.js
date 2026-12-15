@@ -15,7 +15,7 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v39';
+const STATIC_CACHE = 'dailyword-offline-v40';
 const APP_SHELL = [
   './',
   './index.html',
@@ -53,7 +53,15 @@ const TRUSTED_STATIC_HOSTS = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(STATIC_CACHE);
-    await cache.addAll(APP_SHELL);
+    // Cache each shell resource independently. A missing optional image must
+    // never prevent the updated app shell and JavaScript from installing.
+    await Promise.all(APP_SHELL.map(async resource => {
+      try {
+        await cache.add(resource);
+      } catch (error) {
+        console.warn('[Daily Word] Optional offline resource skipped:', resource, error);
+      }
+    }));
     await self.skipWaiting();
   })());
 });

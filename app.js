@@ -1566,36 +1566,16 @@ function displayVerse(verse) {
   const relatedEl = document.getElementById('related');
 
   if (refEl) refEl.textContent = verse.ref;
-  const plannedPassage = Boolean(verse.readingPlanUrl);
-  let planLink = document.getElementById('readingPlanMainPassage');
-  if (plannedPassage) {
-    // Do not embed YouVersion: its cross-origin cookie notice cannot be hidden by this app.
-    // Show a clean in-app link instead, opening the exact passage in a new tab.
-    if (!planLink) {
-      planLink = document.createElement('a');
-      planLink.id = 'readingPlanMainPassage';
-      planLink.target = '_blank';
-      planLink.rel = 'noopener noreferrer';
-      planLink.textContent = 'බයිබල් පාඨය කියවන්න';
-      planLink.style.cssText = 'display:block;width:fit-content;max-width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border:1px solid #c39a54;border-radius:12px;padding:12px 18px;background:#20382e;color:#fff;font-weight:600;margin:0 0 14px;';
-      if (siEl) siEl.insertAdjacentElement('afterend', planLink);
-    }
-    planLink.href = verse.readingPlanUrl;
-    if (siEl) siEl.style.display = 'none';
-    if (enEl) enEl.style.display = 'none';
-    const audioControls = document.getElementById('verseAudioControls');
-    const audioStatus = document.getElementById('verseAudioStatus');
-    if (audioControls) audioControls.style.display = 'none';
-    if (audioStatus) audioStatus.style.display = 'none';
-  } else {
-    if (planLink) planLink.remove();
-    if (siEl) { siEl.style.display = ''; siEl.textContent = `“${verse.si}”`; }
-    if (enEl) { enEl.style.display = ''; enEl.textContent = `“${verse.en || ''}”`; }
-    const audioControls = document.getElementById('verseAudioControls');
-    const audioStatus = document.getElementById('verseAudioStatus');
-    if (audioControls) audioControls.style.display = '';
-    if (audioStatus) audioStatus.style.display = '';
-  }
+  // 2027 reading-plan passages now stay inside Daily Word.
+  // Restore the normal in-app verse area and audio controls for every verse.
+  const planLink = document.getElementById('readingPlanMainPassage');
+  if (planLink) planLink.remove();
+  if (siEl) { siEl.style.display = ''; siEl.textContent = verse.si ? `“${verse.si}”` : ''; }
+  if (enEl) { enEl.style.display = ''; enEl.textContent = `“${verse.en || ''}”`; }
+  const audioControls = document.getElementById('verseAudioControls');
+  const audioStatus = document.getElementById('verseAudioStatus');
+  if (audioControls) audioControls.style.display = verse.si ? '' : 'none';
+  if (audioStatus) audioStatus.style.display = verse.si ? '' : 'none';
   drawVerseImage(verse);
   if (meaningSiEl) meaningSiEl.textContent = verse.meaningSi || '';
   if (meaningEnEl) meaningEnEl.textContent = verse.meaningEn || '';
@@ -1643,12 +1623,11 @@ function getReadingPlan2027VerseForDate(date = localDate) {
   if (!item) return null;
   return {
     ref: item.ref,
-    si: '',
+    si: 'අද දවසට නියමිත බයිබල් පාඨය පහත “සම්බන්ධිත පද” කොටස විවෘත කර කියවන්න.',
     en: '',
     meaningSi: item.title + ' · ' + month.theme,
     meaningEn: '2027 දිනපතා බයිබල් කියවීමේ සැලැස්ම',
-    related: [],
-    readingPlanUrl: getReadingPlan2027BibleUrl(item.ref)
+    related: [[item.ref, 'මෙම යොමුවේ සම්පූර්ණ සිංහල පාඨය දැනට App එකේ සුරැකි නැත. පාඨය ඇතුළත් කළ පසු මෙතැනින්ම සම්පූර්ණයෙන් කියවිය හැකිය.']]
   };
 }
 

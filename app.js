@@ -816,7 +816,28 @@ function displayVerse(verse) {
 
   if (referenceEl) referenceEl.textContent = verse.ref || '';
   if (sinhalaEl) sinhalaEl.textContent = verse.si || '';
-  if (englishEl) englishEl.textContent = verse.en || '';
+  if (englishEl) {
+    englishEl.textContent = verse.en || 'English WEB verse is loading...';
+    const requestedRef = String(verse.ref || '').trim();
+    fetch('https://bible-api.com/' + encodeURIComponent(requestedRef) + '?translation=web')
+      .then(response => {
+        if (!response.ok) throw new Error('WEB verse request failed: ' + response.status);
+        return response.json();
+      })
+      .then(data => {
+        // Do not let a slower response overwrite a newer Today's Scripture.
+        if (activeVerse?.ref !== verse.ref || !englishEl.isConnected) return;
+        const webText = String(data.text || '').trim();
+        if (webText) englishEl.textContent = webText;
+        else throw new Error('No WEB text returned for ' + requestedRef);
+      })
+      .catch(error => {
+        console.warn('Could not load Today's Scripture in English WEB:', requestedRef, error);
+        if (activeVerse?.ref === verse.ref && englishEl.isConnected) {
+          englishEl.textContent = verse.en || 'English WEB verse is temporarily unavailable. Please check your internet connection.';
+        }
+      });
+  }
   if (meaningSiEl) meaningSiEl.textContent = verse.meaningSi || 'මෙම පදයේ තේරුම මෙනෙහි කරන්න.';
   if (meaningEnEl) meaningEnEl.textContent = verse.meaningEn || '';
 

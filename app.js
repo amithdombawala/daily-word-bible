@@ -804,6 +804,32 @@ if (readingPlan2027Button && readingPlan2027Modal) {
   readingPlan2027Modal.addEventListener('click', event => { if (event.target === readingPlan2027Modal) readingPlan2027Modal.hidden = true; });
 }
 
+const SINHALA_BIBLE_BOOK_NAMES = {
+  'Genesis':'උත්පත්ති','Exodus':'නික්මයාම','Leviticus':'ලෙවී කථාව','Numbers':'ගණන් කථාව','Deuteronomy':'ද්විතීය කථාව',
+  'Joshua':'යෝෂුවා','Judges':'විනිශ්චයකාරයන්','Ruth':'රූත්','1 Samuel':'1 සාමුවෙල්','2 Samuel':'2 සාමුවෙල්',
+  '1 Kings':'1 රාජාවලිය','2 Kings':'2 රාජාවලිය','1 Chronicles':'1 ලේකම්','2 Chronicles':'2 ලේකම්',
+  'Ezra':'එස්රා','Nehemiah':'නෙහෙමියා','Esther':'එස්තර්','Job':'යෝබ්','Psalms':'ගීතාවලිය','Psalm':'ගීතාවලිය',
+  'Proverbs':'හිතෝපදේශ','Ecclesiastes':'දේශනාකාරයා','Song of Solomon':'සලමොන්ගේ ගීතිකාව','Song of Songs':'සලමොන්ගේ ගීතිකාව',
+  'Isaiah':'යෙසායා','Jeremiah':'යෙරෙමියා','Lamentations':'විලාප ගී','Ezekiel':'එසකියෙල්','Daniel':'දානියෙල්',
+  'Hosea':'හොෂෙයා','Joel':'යෝවෙල්','Amos':'ආමොස්','Obadiah':'ඔබදියා','Jonah':'යෝනා','Micah':'මීකා',
+  'Nahum':'නාහුම්','Habakkuk':'හබක්කුක්','Zephaniah':'ශෙපනියා','Haggai':'හග්ගයි','Zechariah':'සෙකරියා','Malachi':'මලාකි',
+  'Matthew':'මතෙව්','Mark':'මාර්ක්','Luke':'ලූක්','John':'යොහන්','Acts':'ක්‍රියා',
+  'Romans':'රෝම','1 Corinthians':'1 කොරින්ති','2 Corinthians':'2 කොරින්ති','Galatians':'ගලාති',
+  'Ephesians':'එපීස','Philippians':'පිලිප්පි','Colossians':'කොලොස්සි','1 Thessalonians':'1 තෙසලෝනික','2 Thessalonians':'2 තෙසලෝනික',
+  '1 Timothy':'1 තිමෝති','2 Timothy':'2 තිමෝති','Titus':'තීතස්','Philemon':'පිලෙමොන්','Hebrews':'හෙබ්‍රෙව්',
+  'James':'යාකොබ්','1 Peter':'1 පේතෘස්','2 Peter':'2 පේතෘස්','1 John':'1 යොහන්','2 John':'2 යොහන්','3 John':'3 යොහන්',
+  'Jude':'යූද්','Revelation':'එළිදරව්'
+};
+
+function formatSinhalaBibleReference(reference) {
+  const ref = String(reference || '').trim();
+  const book = Object.keys(SINHALA_BIBLE_BOOK_NAMES)
+    .sort((a, b) => b.length - a.length)
+    .find(name => ref.toLowerCase().startsWith(name.toLowerCase() + ' '));
+  if (!book) return ref;
+  return SINHALA_BIBLE_BOOK_NAMES[book] + ' ' + ref.slice(book.length).trim() + ' | ' + ref;
+}
+
 function displayVerse(verse) {
   if (!verse) return;
 
@@ -814,7 +840,7 @@ function displayVerse(verse) {
   const meaningEnEl = document.getElementById('meaningEn');
   const relatedEl = document.getElementById('related');
 
-  if (referenceEl) referenceEl.textContent = verse.ref || '';
+  if (referenceEl) referenceEl.textContent = formatSinhalaBibleReference(verse.ref);
   if (sinhalaEl) sinhalaEl.textContent = verse.si || '';
   if (englishEl) {
     englishEl.textContent = verse.en || 'English WEB verse is loading...';
@@ -858,7 +884,7 @@ function displayVerse(verse) {
       toggle.setAttribute('aria-expanded', 'false');
       toggle.style.cssText = 'display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:0;background:transparent;color:#20382e;text-align:left;font:inherit;font-weight:700;cursor:pointer;';
       const label = document.createElement('span');
-      label.textContent = reference;
+      label.textContent = formatSinhalaBibleReference(reference);
       const indicator = document.createElement('span');
       indicator.textContent = '+';
       indicator.setAttribute('aria-hidden', 'true');

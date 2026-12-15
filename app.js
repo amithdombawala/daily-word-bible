@@ -1698,7 +1698,7 @@ const readingPlan2027BookCodes = {
 };
 
 function getReadingPlan2027BibleUrl(reference) {
-  const match = reference.match(/^(.*?)\\s+(\\d+):/);
+  const match = reference.match(/^(.*?)\s+(\d+):/);
   if (!match) return 'https://www.bible.com/versions/1794';
   const book = readingPlan2027BookCodes[match[1].trim()];
   if (!book) return 'https://www.bible.com/versions/1794';

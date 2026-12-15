@@ -1500,18 +1500,30 @@ let currentUser = null;
 let firebaseConnectPromise = null;
 
 async function connectFirebase() {
-  if (auth.currentUser) return auth.currentUser;
-  if (currentUser) return currentUser;
   if (firebaseConnectPromise) return firebaseConnectPromise;
 
-  firebaseConnectPromise = signInAnonymously(auth)
-    .then(result => {
-      currentUser = result.user;
+  firebaseConnectPromise = (async () => {
+    // Wait until Firebase restores the previously signed-in anonymous user.
+    // Without this, a mobile PWA reload can create a second anonymous UID
+    // before the persisted session has finished loading.
+    if (typeof auth.authStateReady === 'function') {
+      await auth.authStateReady();
+    }
+
+    if (auth.currentUser) {
+      currentUser = auth.currentUser;
       return currentUser;
-    })
-    .finally(() => {
-      firebaseConnectPromise = null;
-    });
+    }
+
+    if (currentUser) return currentUser;
+
+    const result = await signInAnonymously(auth);
+    currentUser = result.user;
+    return currentUser;
+  })().finally(() => {
+    firebaseConnectPromise = null;
+  });
+
   return firebaseConnectPromise;
 }
 

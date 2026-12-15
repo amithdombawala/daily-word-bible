@@ -1956,7 +1956,7 @@ async function syncReadingStreakFromCloud() {
     const snapshot = await getDoc(streakRef);
     const localDates = getReadingDates();
     const cloudDates = snapshot.exists() && Array.isArray(snapshot.data().dates)
-      ? snapshot.data().dates.filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
+      ? snapshot.data().dates.filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value))
       : [];
     // Merge so the first cloud sync migrates existing local history without overwriting cloud history.
     const mergedDates = [...new Set([...cloudDates, ...localDates])].sort();

@@ -1698,17 +1698,23 @@ const readingPlan2027BookCodes = {
 };
 
 function getReadingPlan2027BibleUrl(reference) {
-  const match = reference.match(/^(.*?)\s+(\d+):/);
-  if (!match) {
-    const singleChapter = reference.match(/^(යූද්|3 යොහන්)\s+\d+/);
-    if (!singleChapter) return 'https://www.bible.com/versions/1794';
-    const singleBook = readingPlan2027BookCodes[singleChapter[1]];
-    return singleBook ? 'https://www.bible.com/bible/1794/' + singleBook + '.1.SROV' : 'https://www.bible.com/versions/1794';
+  // Build a YouVersion passage URL for the exact verse or verse range,
+  // not the whole chapter.
+  const normal = reference.match(/^(.*?)\s+(\d+):(\d+)(?:[–-](\d+))?$/);
+  let bookName, passageId;
+  if (normal) {
+    bookName = normal[1].trim();
+    passageId = normal[2] + '.' + normal[3] + (normal[4] ? '-' + normal[4] : '');
+  } else {
+    // Single-chapter books in this reading plan (Jude and 3 John).
+    const single = reference.match(/^(යූද්|3 යොහන්)\s+(\d+)(?:[–-](\d+))?$/);
+    if (!single) return 'https://www.bible.com/versions/1794';
+    bookName = single[1];
+    passageId = '1.' + single[2] + (single[3] ? '-' + single[3] : '');
   }
-  const book = readingPlan2027BookCodes[match[1].trim()];
+  const book = readingPlan2027BookCodes[bookName];
   if (!book) return 'https://www.bible.com/versions/1794';
-  const chapter = match[2];
-  return 'https://www.bible.com/bible/1794/' + book + '.' + chapter + '.SROV';
+  return 'https://www.bible.com/bible/1794/' + book + '.' + passageId + '.SROV';
 }
 
 function render2027ReadingPlan(monthIndex = 0) {
@@ -1740,8 +1746,8 @@ function render2027ReadingPlan(monthIndex = 0) {
         <div class="reading-plan-2027-verse-panel" hidden style="padding:0 10px 10px;">
           <iframe title="${item.ref} – Sinhala Revised Old Version" src="about:blank" data-src="${bibleUrl}"
             loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-            style="display:block;width:100%;height:520px;border:1px solid #d9e2dc;border-radius:10px;background:#fff;"></iframe>
-          <p style="margin:7px 3px 0;color:#64746a;font-size:.75rem;">මෙම පාඨය YouVersion නිල වෙබ් අඩවියෙන් පෙන්වයි. <a href="${bibleUrl}" target="_blank" rel="noopener noreferrer" style="color:#8a6735;">කවුළුව නොපෙන්වන්නේ නම් මෙතැනින් කියවන්න</a>.</p>
+            style="display:block;width:100%;height:360px;border:1px solid #d9e2dc;border-radius:10px;background:#fff;"></iframe>
+          <p style="margin:7px 3px 0;color:#64746a;font-size:.75rem;">YouVersion SROV 1995 · අදාළ පදය පමණි</p>
         </div>
       </article>`;
   }).join('');

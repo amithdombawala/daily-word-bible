@@ -793,6 +793,52 @@ if (readingPlan2027Button && readingPlan2027Modal) {
   readingPlan2027Modal.addEventListener('click', event => { if (event.target === readingPlan2027Modal) readingPlan2027Modal.hidden = true; });
 }
 
+function displayVerse(verse) {
+  if (!verse) return;
+
+  const referenceEl = document.getElementById('reference');
+  const sinhalaEl = document.getElementById('sinhala');
+  const englishEl = document.getElementById('english');
+  const meaningSiEl = document.getElementById('meaningSi');
+  const meaningEnEl = document.getElementById('meaningEn');
+  const relatedEl = document.getElementById('related');
+
+  if (referenceEl) referenceEl.textContent = verse.ref || '';
+  if (sinhalaEl) sinhalaEl.textContent = verse.si || '';
+  if (englishEl) englishEl.textContent = verse.en || '';
+  if (meaningSiEl) meaningSiEl.textContent = verse.meaningSi || 'මෙම පදයේ තේරුම මෙනෙහි කරන්න.';
+  if (meaningEnEl) meaningEnEl.textContent = verse.meaningEn || '';
+
+  if (relatedEl) {
+    relatedEl.replaceChildren();
+    (Array.isArray(verse.related) ? verse.related : []).forEach(item => {
+      if (!Array.isArray(item)) return;
+      const entry = document.createElement('p');
+      entry.style.cssText = 'margin:8px 0;padding:10px 12px;border-radius:10px;background:#f0f5f1;color:#263d30;line-height:1.65;';
+      const ref = document.createElement('strong');
+      ref.textContent = item[0] || '';
+      const text = document.createElement('span');
+      text.textContent = item[1] ? ' — ' + item[1] : '';
+      entry.append(ref, text);
+      relatedEl.appendChild(entry);
+    });
+  }
+
+  const scriptureCard = document.querySelector('.snow-scripture-card');
+  if (scriptureCard) {
+    scriptureCard.hidden = false;
+    scriptureCard.style.display = 'block';
+    scriptureCard.style.visibility = 'visible';
+  }
+
+  const meaningSection = meaningSiEl?.closest('section');
+  if (meaningSection) {
+    meaningSection.hidden = false;
+    meaningSection.style.display = 'block';
+    meaningSection.style.visibility = 'visible';
+  }
+}
+
 const today = resolveDefaultVerse();
 activeVerse = today;
 displayVerse(activeVerse);

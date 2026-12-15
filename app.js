@@ -1066,6 +1066,161 @@ displayVerse(activeVerse);
    if (otherToggleButton) otherToggleButton.setAttribute('aria-expanded', String(open));
  }
 
+ 
+ // Community features: Daily Discussion, Prayer Notes and Daily Testimony.
+ const otherMenuContent = document.getElementById('otherMenu');
+ const communityPanels = ['dailyDiscussionPanel', 'prayerRequestsPanel', 'dailyTestimoniesPanel']
+   .map(id => document.getElementById(id)).filter(Boolean);
+
+ function openCommunityPanel(panelId) {
+   if (otherMenuContent) otherMenuContent.style.display = 'none';
+   communityPanels.forEach(panel => { panel.hidden = panel.id !== panelId; });
+   const panel = document.getElementById(panelId);
+   if (panel) panel.hidden = false;
+ }
+
+ function returnToOtherMenu() {
+   communityPanels.forEach(panel => { panel.hidden = true; });
+   if (otherMenuContent) otherMenuContent.style.display = 'grid';
+ }
+
+ function communityStatus(id, message, isError = false) {
+   const el = document.getElementById(id);
+   if (el) {
+     el.textContent = message;
+     el.style.color = isError ? '#a12d25' : '#52695c';
+   }
+ }
+
+ function formatCommunityDate(value) {
+   const date = value?.toDate ? value.toDate() : (value ? new Date(value) : null);
+   return date && !Number.isNaN(date.getTime())
+     ? date.toLocaleString('si-LK', { dateStyle: 'medium', timeStyle: 'short' })
+     : 'අලුතින් පළ කරන ලදී';
+ }
+
+ async function loadCommunityEntries(collectionName, listId, statusId, emptyMessage) {
+   const list = document.getElementById(listId);
+   if (!list) return;
+   list.replaceChildren();
+   const loading = document.createElement('p');
+   loading.textContent = 'ලබාගනිමින්...';
+   list.appendChild(loading);
+   try {
+     await connectFirebase();
+     const entriesQuery = query(collection(db, collectionName), orderBy('createdAt', 'desc'), limit(50));
+     const snapshot = await getDocs(entriesQuery);
+     list.replaceChildren();
+     if (snapshot.empty) {
+       const empty = document.createElement('p');
+       empty.textContent = emptyMessage;
+       empty.style.cssText = 'margin:0;color:#52695c;font-size:0.88rem;';
+       list.appendChild(empty);
+     } else {
+       snapshot.forEach(docSnap => {
+         const data = docSnap.data() || {};
+         const card = document.createElement('article');
+         card.style.cssText = 'background:#f0f5f1;border:1px solid #d9e2dc;border-radius:12px;padding:12px;color:#20382e;';
+         const heading = document.createElement('strong');
+         heading.textContent = String(data.displayName || 'නම සඳහන් කර නැත').slice(0, 40);
+         const date = document.createElement('small');
+         date.textContent = formatCommunityDate(data.createdAt);
+         date.style.cssText = 'display:block;color:#687c70;font-size:.75rem;margin:3px 0 8px;';
+         const body = document.createElement('p');
+         body.textContent = String(data.text || '');
+         body.style.cssText = 'margin:0;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere;';
+         card.append(heading, date, body);
+         list.appendChild(card);
+       });
+     }
+     communityStatus(statusId, '');
+   } catch (error) {
+     console.error('Could not load ' + collectionName + ':', error);
+     list.replaceChildren();
+     const message = document.createElement('p');
+     message.textContent = 'දත්ත ලබාගත නොහැක. Internet connection සහ Firebase Firestore Rules පරීක්ෂා කරන්න.';
+     message.style.cssText = 'margin:0;color:#a12d25;font-size:.88rem;';
+     list.appendChild(message);
+     communityStatus(statusId, 'දත්ත ලබාගැනීම අසාර්ථකයි. නැවත උත්සාහ කරන්න.', true);
+   }
+ }
+
+ async function submitCommunityEntry(event, config) {
+   event.preventDefault();
+   const form = document.getElementById(config.formId);
+   const nameInput = document.getElementById(config.nameId);
+   const textInput = document.getElementById(config.textId);
+   const submitButton = document.getElementById(config.submitId);
+   const text = String(textInput?.value || '').trim();
+   const displayName = String(nameInput?.value || '').trim() || 'නම සඳහන් කර නැත';
+   if (!text) {
+     communityStatus(config.statusId, 'කරුණාකර සටහන ඇතුළත් කරන්න.', true);
+     textInput?.focus();
+     return;
+   }
+   if (submitButton) submitButton.disabled = true;
+   communityStatus(config.statusId, 'පළ කරමින්...');
+   try {
+     const user = await connectFirebase();
+     await addDoc(collection(db, config.collection), {
+       uid: user.uid,
+       displayName: displayName.slice(0, 40),
+       text: text.slice(0, config.maxLength),
+       createdAt: serverTimestamp()
+     });
+     if (textInput) textInput.value = '';
+     communityStatus(config.statusId, 'සාර්ථකව පළ කළා. ස්තුතියි!');
+     await loadCommunityEntries(config.collection, config.listId, config.statusId, config.emptyMessage);
+   } catch (error) {
+     console.error('Could not submit ' + config.collection + ':', error);
+     communityStatus(config.statusId, 'පළ කිරීමට නොහැක. Firebase Rules සහ Internet connection පරීක්ෂා කරන්න.', true);
+   } finally {
+     if (submitButton) submitButton.disabled = false;
+   }
+ }
+
+ document.getElementById('openDailyDiscussionBtn')?.addEventListener('click', async () => {
+   openCommunityPanel('dailyDiscussionPanel');
+   const verseLabel = document.getElementById('discussionVerseReference');
+   if (verseLabel) verseLabel.textContent = toSinhalaBibleReference((activeVerse || today)?.ref || '') + ' | ' + ((activeVerse || today)?.ref || '');
+   await loadCommunityEntries('dailyDiscussions', 'dailyDiscussionList', 'dailyDiscussionStatus', 'තවම අදහස් පළ කර නැත.');
+ });
+ document.getElementById('openPrayerRequestsBtn')?.addEventListener('click', async () => {
+   openCommunityPanel('prayerRequestsPanel');
+   await loadCommunityEntries('prayerRequests', 'prayerRequestList', 'prayerRequestStatus', 'තවම යාච්ඤා ඉල්ලීම් පළ කර නැත.');
+ });
+ document.getElementById('openDailyTestimoniesBtn')?.addEventListener('click', async () => {
+   openCommunityPanel('dailyTestimoniesPanel');
+   await loadCommunityEntries('dailyTestimonies', 'dailyTestimonyList', 'dailyTestimonyStatus', 'තවම සාක්ෂි පළ කර නැත.');
+ });
+
+ document.getElementById('backToOtherMenuBtn')?.addEventListener('click', returnToOtherMenu);
+ document.getElementById('backFromPrayerRequestsBtn')?.addEventListener('click', returnToOtherMenu);
+ document.getElementById('backFromDailyTestimoniesBtn')?.addEventListener('click', returnToOtherMenu);
+
+ document.getElementById('dailyDiscussionForm')?.addEventListener('submit', event => submitCommunityEntry(event, {
+   collection:'dailyDiscussions', formId:'dailyDiscussionForm', nameId:'discussionDisplayName',
+   textId:'discussionText', submitId:'submitDailyDiscussionBtn', statusId:'dailyDiscussionStatus',
+   listId:'dailyDiscussionList', maxLength:600, emptyMessage:'තවම අදහස් පළ කර නැත.'
+ }));
+ document.getElementById('prayerRequestForm')?.addEventListener('submit', event => submitCommunityEntry(event, {
+   collection:'prayerRequests', formId:'prayerRequestForm', nameId:'prayerRequestName',
+   textId:'prayerRequestText', submitId:'submitPrayerRequestBtn', statusId:'prayerRequestStatus',
+   listId:'prayerRequestList', maxLength:600, emptyMessage:'තවම යාච්ඤා ඉල්ලීම් පළ කර නැත.'
+ }));
+ document.getElementById('dailyTestimonyForm')?.addEventListener('submit', event => submitCommunityEntry(event, {
+   collection:'dailyTestimonies', formId:'dailyTestimonyForm', nameId:'dailyTestimonyName',
+   textId:'dailyTestimonyText', submitId:'submitDailyTestimonyBtn', statusId:'dailyTestimonyStatus',
+   listId:'dailyTestimonyList', maxLength:800, emptyMessage:'තවම සාක්ෂි පළ කර නැත.'
+ }));
+
+ document.getElementById('refreshDailyDiscussionsBtn')?.addEventListener('click', () =>
+   loadCommunityEntries('dailyDiscussions', 'dailyDiscussionList', 'dailyDiscussionStatus', 'තවම අදහස් පළ කර නැත.'));
+ document.getElementById('refreshPrayerRequestsBtn')?.addEventListener('click', () =>
+   loadCommunityEntries('prayerRequests', 'prayerRequestList', 'prayerRequestStatus', 'තවම යාච්ඤා ඉල්ලීම් පළ කර නැත.'));
+ document.getElementById('refreshDailyTestimoniesBtn')?.addEventListener('click', () =>
+   loadCommunityEntries('dailyTestimonies', 'dailyTestimonyList', 'dailyTestimonyStatus', 'තවම සාක්ෂි පළ කර නැත.'));
+
  otherToggleButton?.addEventListener('click', () => {
    const isOpen = otherModalElement && !otherModalElement.hidden && otherModalElement.style.display === 'flex';
    setOtherMenuOpen(!isOpen);

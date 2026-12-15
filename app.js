@@ -1566,8 +1566,34 @@ function displayVerse(verse) {
   const relatedEl = document.getElementById('related');
 
   if (refEl) refEl.textContent = verse.ref;
-  if (siEl) siEl.textContent = `“${verse.si}”`;
-  if (enEl) enEl.textContent = `“${verse.en || ''}”`;
+  const plannedPassage = Boolean(verse.readingPlanUrl);
+  let planFrame = document.getElementById('readingPlanMainPassage');
+  if (plannedPassage) {
+    if (!planFrame) {
+      planFrame = document.createElement('iframe');
+      planFrame.id = 'readingPlanMainPassage';
+      planFrame.title = 'Sinhala Revised Old Version Bible passage';
+      planFrame.loading = 'lazy';
+      planFrame.referrerPolicy = 'strict-origin-when-cross-origin';
+      planFrame.style.cssText = 'display:block;width:100%;height:360px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:#fff;margin:0 0 14px;';
+      if (siEl) siEl.insertAdjacentElement('afterend', planFrame);
+    }
+    if (planFrame.src !== verse.readingPlanUrl) planFrame.src = verse.readingPlanUrl;
+    if (siEl) siEl.style.display = 'none';
+    if (enEl) enEl.style.display = 'none';
+    const audioControls = document.getElementById('verseAudioControls');
+    const audioStatus = document.getElementById('verseAudioStatus');
+    if (audioControls) audioControls.style.display = 'none';
+    if (audioStatus) audioStatus.style.display = 'none';
+  } else {
+    if (planFrame) planFrame.remove();
+    if (siEl) { siEl.style.display = ''; siEl.textContent = `“${verse.si}”`; }
+    if (enEl) { enEl.style.display = ''; enEl.textContent = `“${verse.en || ''}”`; }
+    const audioControls = document.getElementById('verseAudioControls');
+    const audioStatus = document.getElementById('verseAudioStatus');
+    if (audioControls) audioControls.style.display = '';
+    if (audioStatus) audioStatus.style.display = '';
+  }
   drawVerseImage(verse);
   if (meaningSiEl) meaningSiEl.textContent = verse.meaningSi || '';
   if (meaningEnEl) meaningEnEl.textContent = verse.meaningEn || '';
@@ -1608,7 +1634,26 @@ function displayVerse(verse) {
   }
 }
 
+function getReadingPlan2027VerseForDate(date = localDate) {
+  if (date.getFullYear() !== 2027 || date.getMonth() < 0 || date.getMonth() > 5) return null;
+  const month = readingPlan2027[date.getMonth()];
+  const item = month?.items.find(entry => Number(entry.day) === date.getDate());
+  if (!item) return null;
+  return {
+    ref: item.ref,
+    si: '',
+    en: '',
+    meaningSi: item.title + ' · ' + month.theme,
+    meaningEn: '2027 දිනපතා බයිබල් කියවීමේ සැලැස්ම',
+    related: [],
+    readingPlanUrl: getReadingPlan2027BibleUrl(item.ref)
+  };
+}
+
 function resolveDefaultVerse() {
+  const plannedVerse = getReadingPlan2027VerseForDate();
+  if (plannedVerse) return plannedVerse;
+
   const decVerses = getDecemberVerses();
   const isDecember = localDate.getMonth() === 11;
 

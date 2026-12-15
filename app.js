@@ -876,7 +876,7 @@ function toSinhalaBibleReference(reference) {
     'Revelation': 'එළිදරව්'
   };
   const book = Object.keys(bookNames).sort((a, b) => b.length - a.length)
-    .find(name => new RegExp('^' + name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '\\s', 'i').test(String(reference || '')));
+    .find(name => String(reference || '').toLowerCase().startsWith(name.toLowerCase() + ' '));
   if (!book) return String(reference || '');
   const ref = String(reference);
   return bookNames[book] + ref.slice(book.length);

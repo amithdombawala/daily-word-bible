@@ -998,6 +998,57 @@ function displayVerse(verse) {
   }
 }
 
+
+ // Daily verse audio controls (Sinhala text-to-speech).
+ const listenVerseBtn = document.getElementById('listenVerseBtn');
+ const pauseVerseBtn = document.getElementById('pauseVerseBtn');
+ const stopVerseBtn = document.getElementById('stopVerseBtn');
+ const verseAudioStatus = document.getElementById('verseAudioStatus');
+
+ function setVerseAudioStatus(message) {
+   if (verseAudioStatus) verseAudioStatus.textContent = message;
+ }
+
+ listenVerseBtn?.addEventListener('click', () => {
+   const text = String((activeVerse || today)?.si || document.getElementById('sinhala')?.textContent || '').trim();
+   if (!text) {
+     setVerseAudioStatus('කියවීමට සිංහල පදයක් නැත.');
+     return;
+   }
+   if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+     setVerseAudioStatus('මෙම browser එකේ හඬින් කියවීම සහාය නොදක්වයි.');
+     return;
+   }
+   window.speechSynthesis.cancel();
+   const utterance = new SpeechSynthesisUtterance(text);
+   utterance.lang = 'si-LK';
+   utterance.rate = 0.88;
+   utterance.pitch = 1;
+   utterance.onstart = () => setVerseAudioStatus('පදය කියවමින් පවතී…');
+   utterance.onend = () => setVerseAudioStatus('කියවීම අවසන්.');
+   utterance.onerror = event => {
+     console.warn('Verse audio playback failed:', event);
+     setVerseAudioStatus('හඬ වාදනය කළ නොහැක. ඔබගේ device එකේ Sinhala Text-to-Speech voice එකක් තිබේදැයි පරීක්ෂා කරන්න.');
+   };
+   window.speechSynthesis.speak(utterance);
+ });
+
+ pauseVerseBtn?.addEventListener('click', () => {
+   if (!('speechSynthesis' in window)) return;
+   if (window.speechSynthesis.paused) {
+     window.speechSynthesis.resume();
+     setVerseAudioStatus('කියවීම නැවත ආරම්භ කළා.');
+   } else if (window.speechSynthesis.speaking) {
+     window.speechSynthesis.pause();
+     setVerseAudioStatus('කියවීම තාවකාලිකව නතර කළා.');
+   }
+ });
+
+ stopVerseBtn?.addEventListener('click', () => {
+   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+   setVerseAudioStatus('කියවීම නතර කළා.');
+ });
+
 const today = resolveDefaultVerse();
 activeVerse = today;
 displayVerse(activeVerse);

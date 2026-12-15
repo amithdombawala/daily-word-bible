@@ -1686,6 +1686,26 @@ function renderDecemberList() {
 }
 
 
+const readingPlan2027BookCodes = {
+  'කොලොස්සි':'COL','යොහන්':'JHN','ගීතාවලිය':'PSA','මතෙව්':'MAT',
+  '2 කොරින්ති':'2CO','ගලාති':'GAL','1 යොහන්':'1JN','එපීස':'EPH',
+  'රෝම':'ROM','1 පේතෘස්':'1PE','පිලිප්පි':'PHP','යෙරෙමියා':'JER',
+  'යෙසායා':'ISA','හෙබ්‍රෙව්':'HEB','1 කොරින්ති':'1CO','යූද්':'JUD',
+  '1 තෙසලෝනික':'1TH','යාකොබ්':'JAS','මාර්ක්':'MRK','ලූක්':'LUK',
+  'දානියෙල්':'DAN','ද්විතීය කථාව':'DEU','යෝෂුවා':'JOS','ක්‍රියා':'ACT',
+  'හිතෝපදේශ':'PRO','මීකා':'MIC','තීතස්':'TIT','2 තිමෝති':'2TI',
+  '1 තිමෝති':'1TI','එළිදරව්':'REV'
+};
+
+function getReadingPlan2027BibleUrl(reference) {
+  const match = reference.match(/^(.*?)\\s+(\\d+):/);
+  if (!match) return 'https://www.bible.com/versions/1794';
+  const book = readingPlan2027BookCodes[match[1].trim()];
+  if (!book) return 'https://www.bible.com/versions/1794';
+  const chapter = match[2];
+  return 'https://www.bible.com/bible/1794/' + book + '.' + chapter + '.SROV';
+}
+
 function render2027ReadingPlan(monthIndex = 0) {
   const month = readingPlan2027[monthIndex];
   const title = document.getElementById('readingPlan2027MonthTitle');
@@ -1699,13 +1719,16 @@ function render2027ReadingPlan(monthIndex = 0) {
     <button type="button" data-month-index="${index}" aria-pressed="${index === monthIndex}"
       style="border:1px solid #cbd8ce;border-radius:999px;padding:8px 12px;background:${index === monthIndex ? '#1d3b2b' : '#fff'};color:${index === monthIndex ? '#fff' : '#1d3b2b'};font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;"> ${item.name} </button>`).join('');
   list.innerHTML = month.items.map(item => `
-    <div style="display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid #e0e7e1;border-radius:12px;background:#fffefa;margin-bottom:8px;">
+    <a href="${getReadingPlan2027BibleUrl(item.ref)}" target="_blank" rel="noopener noreferrer"
+      aria-label="${item.ref} බයිබලයෙන් කියවන්න"
+      style="display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid #e0e7e1;border-radius:12px;background:#fffefa;margin-bottom:8px;text-decoration:none;color:inherit;cursor:pointer;">
       <span style="flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eaf0e9;color:#1d3b2b;font-weight:800;">${item.day}</span>
-      <div style="min-width:0;">
+      <div style="min-width:0;flex:1;">
         <strong style="display:block;color:#1d3b2b;">${item.ref}</strong>
         <span style="display:block;color:#52695c;font-size:.86rem;">${item.title}</span>
+        <span style="display:inline-block;margin-top:5px;color:#8a6735;font-size:.78rem;font-weight:700;">පදය කියවන්න · SROV ↗</span>
       </div>
-    </div>`).join('');
+    </a>`).join('');
   tabs.querySelectorAll('[data-month-index]').forEach(button => button.addEventListener('click', () => render2027ReadingPlan(Number(button.dataset.monthIndex))));
 }
 const readingPlan2027Button = document.getElementById('openReadingPlan2027Btn');

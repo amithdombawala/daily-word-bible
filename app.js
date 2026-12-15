@@ -824,13 +824,35 @@ function displayVerse(verse) {
     relatedEl.replaceChildren();
     (Array.isArray(verse.related) ? verse.related : []).forEach(item => {
       if (!Array.isArray(item)) return;
-      const entry = document.createElement('p');
-      entry.style.cssText = 'margin:8px 0;padding:10px 12px;border-radius:10px;background:#f0f5f1;color:#263d30;line-height:1.65;';
-      const ref = document.createElement('strong');
-      ref.textContent = item[0] || '';
-      const text = document.createElement('span');
-      text.textContent = item[1] ? ' — ' + item[1] : '';
-      entry.append(ref, text);
+      const reference = String(item[0] || '').trim();
+      const normalizeRef = value => String(value || '').toLowerCase()
+        .replace(/[–—]/g, '-').replace(/\\s+/g, '').replace(/[^a-z0-9:.-]/g, '');
+      const fullVerse = getAllVerses().find(candidate =>
+        normalizeRef(candidate.ref) === normalizeRef(reference)
+      );
+      const entry = document.createElement('div');
+      entry.style.cssText = 'margin:8px 0;border-radius:10px;overflow:hidden;border:1px solid #dce8df;background:#f0f5f1;';
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.style.cssText = 'display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:0;background:transparent;color:#20382e;text-align:left;font:inherit;font-weight:700;cursor:pointer;';
+      const label = document.createElement('span');
+      label.textContent = reference;
+      const indicator = document.createElement('span');
+      indicator.textContent = '+';
+      indicator.setAttribute('aria-hidden', 'true');
+      toggle.append(label, indicator);
+      const detail = document.createElement('div');
+      detail.hidden = true;
+      detail.style.cssText = 'padding:0 12px 13px;color:#263d30;line-height:1.8;white-space:pre-wrap;';
+      detail.textContent = fullVerse?.si || item[1] || 'මෙම පදයේ සම්පූර්ණ පාඨය තවම එකතු කර නැත.';
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        detail.hidden = expanded;
+        indicator.textContent = expanded ? '+' : '−';
+      });
+      entry.append(toggle, detail);
       relatedEl.appendChild(entry);
     });
   }

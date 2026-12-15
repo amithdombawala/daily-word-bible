@@ -1723,17 +1723,41 @@ function render2027ReadingPlan(monthIndex = 0) {
   tabs.innerHTML = readingPlan2027.map((item, index) => `
     <button type="button" data-month-index="${index}" aria-pressed="${index === monthIndex}"
       style="border:1px solid #cbd8ce;border-radius:999px;padding:8px 12px;background:${index === monthIndex ? '#1d3b2b' : '#fff'};color:${index === monthIndex ? '#fff' : '#1d3b2b'};font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;"> ${item.name} </button>`).join('');
-  list.innerHTML = month.items.map(item => `
-    <a href="${getReadingPlan2027BibleUrl(item.ref)}" target="_blank" rel="noopener noreferrer"
-      aria-label="${item.ref} බයිබලයෙන් කියවන්න"
-      style="display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid #e0e7e1;border-radius:12px;background:#fffefa;margin-bottom:8px;text-decoration:none;color:inherit;cursor:pointer;">
-      <span style="flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eaf0e9;color:#1d3b2b;font-weight:800;">${item.day}</span>
-      <div style="min-width:0;flex:1;">
-        <strong style="display:block;color:#1d3b2b;">${item.ref}</strong>
-        <span style="display:block;color:#52695c;font-size:.86rem;">${item.title}</span>
-        <span style="display:inline-block;margin-top:5px;color:#8a6735;font-size:.78rem;font-weight:700;">පදය කියවන්න · SROV ↗</span>
-      </div>
-    </a>`).join('');
+  list.innerHTML = month.items.map((item, index) => {
+    const bibleUrl = getReadingPlan2027BibleUrl(item.ref);
+    return `
+      <article style="border:1px solid #e0e7e1;border-radius:12px;background:#fffefa;margin-bottom:8px;overflow:hidden;">
+        <button type="button" class="reading-plan-2027-verse-toggle" data-verse-index="${index}"
+          aria-expanded="false"
+          style="display:flex;width:100%;gap:12px;align-items:flex-start;padding:11px 12px;border:0;background:transparent;text-align:left;color:inherit;font:inherit;cursor:pointer;">
+          <span style="flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eaf0e9;color:#1d3b2b;font-weight:800;">${item.day}</span>
+          <span style="min-width:0;flex:1;">
+            <strong style="display:block;color:#1d3b2b;">${item.ref}</strong>
+            <span style="display:block;color:#52695c;font-size:.86rem;">${item.title}</span>
+            <span class="reading-plan-2027-toggle-label" style="display:inline-block;margin-top:5px;color:#8a6735;font-size:.78rem;font-weight:700;">පදය මෙතැනින් කියවන්න ↓</span>
+          </span>
+        </button>
+        <div class="reading-plan-2027-verse-panel" hidden style="padding:0 10px 10px;">
+          <iframe title="${item.ref} – Sinhala Revised Old Version" src="about:blank" data-src="${bibleUrl}"
+            loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            style="display:block;width:100%;height:520px;border:1px solid #d9e2dc;border-radius:10px;background:#fff;"></iframe>
+          <p style="margin:7px 3px 0;color:#64746a;font-size:.75rem;">මෙම පාඨය YouVersion නිල වෙබ් අඩවියෙන් පෙන්වයි. <a href="${bibleUrl}" target="_blank" rel="noopener noreferrer" style="color:#8a6735;">කවුළුව නොපෙන්වන්නේ නම් මෙතැනින් කියවන්න</a>.</p>
+        </div>
+      </article>`;
+  }).join('');
+  list.querySelectorAll('.reading-plan-2027-verse-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+      const article = button.closest('article');
+      const panel = article.querySelector('.reading-plan-2027-verse-panel');
+      const iframe = panel.querySelector('iframe');
+      const isOpen = !panel.hidden;
+      panel.hidden = isOpen;
+      button.setAttribute('aria-expanded', String(!isOpen));
+      const label = button.querySelector('.reading-plan-2027-toggle-label');
+      if (label) label.textContent = isOpen ? 'පදය මෙතැනින් කියවන්න ↓' : 'පදය වසන්න ↑';
+      if (!isOpen && iframe.src === 'about:blank') iframe.src = iframe.dataset.src;
+    });
+  });
   tabs.querySelectorAll('[data-month-index]').forEach(button => button.addEventListener('click', () => render2027ReadingPlan(Number(button.dataset.monthIndex))));
 }
 const readingPlan2027Button = document.getElementById('openReadingPlan2027Btn');

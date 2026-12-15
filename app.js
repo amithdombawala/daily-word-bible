@@ -1567,18 +1567,20 @@ function displayVerse(verse) {
 
   if (refEl) refEl.textContent = verse.ref;
   const plannedPassage = Boolean(verse.readingPlanUrl);
-  let planFrame = document.getElementById('readingPlanMainPassage');
+  let planLink = document.getElementById('readingPlanMainPassage');
   if (plannedPassage) {
-    if (!planFrame) {
-      planFrame = document.createElement('iframe');
-      planFrame.id = 'readingPlanMainPassage';
-      planFrame.title = 'Sinhala Revised Old Version Bible passage';
-      planFrame.loading = 'lazy';
-      planFrame.referrerPolicy = 'strict-origin-when-cross-origin';
-      planFrame.style.cssText = 'display:block;width:100%;height:360px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:#fff;margin:0 0 14px;';
-      if (siEl) siEl.insertAdjacentElement('afterend', planFrame);
+    // Do not embed YouVersion: its cross-origin cookie notice cannot be hidden by this app.
+    // Show a clean in-app link instead, opening the exact passage in a new tab.
+    if (!planLink) {
+      planLink = document.createElement('a');
+      planLink.id = 'readingPlanMainPassage';
+      planLink.target = '_blank';
+      planLink.rel = 'noopener noreferrer';
+      planLink.textContent = 'බයිබල් පාඨය කියවන්න';
+      planLink.style.cssText = 'display:block;width:fit-content;max-width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border:1px solid #c39a54;border-radius:12px;padding:12px 18px;background:#20382e;color:#fff;font-weight:600;margin:0 0 14px;';
+      if (siEl) siEl.insertAdjacentElement('afterend', planLink);
     }
-    if (planFrame.src !== verse.readingPlanUrl) planFrame.src = verse.readingPlanUrl;
+    planLink.href = verse.readingPlanUrl;
     if (siEl) siEl.style.display = 'none';
     if (enEl) enEl.style.display = 'none';
     const audioControls = document.getElementById('verseAudioControls');
@@ -1586,7 +1588,7 @@ function displayVerse(verse) {
     if (audioControls) audioControls.style.display = 'none';
     if (audioStatus) audioStatus.style.display = 'none';
   } else {
-    if (planFrame) planFrame.remove();
+    if (planLink) planLink.remove();
     if (siEl) { siEl.style.display = ''; siEl.textContent = `“${verse.si}”`; }
     if (enEl) { enEl.style.display = ''; enEl.textContent = `“${verse.en || ''}”`; }
     const audioControls = document.getElementById('verseAudioControls');

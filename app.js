@@ -2396,7 +2396,7 @@ function setupVerseImageGenerator() {
     ctx.fillText(toSinhalaBibleReference(verse?.ref || ''), w / 2, h - 225);
     ctx.fillStyle = muted;
     ctx.font = '500 23px "DM Sans", sans-serif';
-    ctx.fillText('දේව වචනය ඔබට මඟ පෙන්වාවා', w / 2, h - 155);
+    ctx.fillText('දේව වචනයෙන් ජීවිතයට ආලෝකය', w / 2, h - 155);
   }
 
   function setStatus(message, error = false) {

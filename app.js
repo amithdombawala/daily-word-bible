@@ -2199,7 +2199,7 @@ function setupAdminPanel() {
       }
 
       toast('Admin logged in');
-      await loadDailyDiscussions();
+      await loadCommunityEntries('dailyDiscussions', 'dailyDiscussionList', 'dailyDiscussionStatus', 'තවම අදහස් පළ කර නැත.');
     } catch (err) {
       console.error('Admin login failed:', err);
       toast('Invalid admin credentials');

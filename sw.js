@@ -1,21 +1,29 @@
-importScripts(
-  'https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js',
-  'https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js'
-);
+// Firebase Messaging is optional for the offline app shell. If its CDN
+// scripts cannot load or Messaging is unsupported, the Service Worker must
+// still evaluate so the app and offline cache continue to work.
+let messaging = null;
+try {
+  importScripts(
+    'https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js',
+    'https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js'
+  );
 
-firebase.initializeApp({
-  apiKey: "AIzaSyCsC5eU1ZjxObi6ARA49BoFLmV8U8vDm9I",
-  authDomain: "daily-word-7a44a.firebaseapp.com",
-  projectId: "daily-word-7a44a",
-  storageBucket: "daily-word-7a44a.firebasestorage.app",
-  messagingSenderId: "747206481642",
-  appId: "1:747206481642:web:3d4cce30c1b58e0c8e6993"
-});
+  firebase.initializeApp({
+    apiKey: "AIzaSyCsC5eU1ZjxObi6ARA49BoFLmV8U8vDm9I",
+    authDomain: "daily-word-7a44a.firebaseapp.com",
+    projectId: "daily-word-7a44a",
+    storageBucket: "daily-word-7a44a.firebasestorage.app",
+    messagingSenderId: "747206481642",
+    appId: "1:747206481642:web:3d4cce30c1b58e0c8e6993"
+  });
 
-const messaging = firebase.messaging();
+  messaging = firebase.messaging();
+} catch (error) {
+  console.error('[Daily Word] Firebase Messaging could not initialize in Service Worker:', error);
+}
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v53';
+const STATIC_CACHE = 'dailyword-offline-v54';
 const APP_SHELL = [
   './',
   './index.html',
@@ -147,23 +155,25 @@ self.addEventListener('fetch', event => {
   })());
 });
 
-messaging.onBackgroundMessage(payload => {
-  const title = payload.notification?.title || 'Daily Word';
-  const options = {
-    body: payload.notification?.body || 'අද දවසේ දේව වචනය කියවන්න.',
-    icon: './icon-192.png',
-    badge: './icon-192.png',
-    data: { url: payload.data?.url || './' }
-  };
+if (messaging) {
+  messaging.onBackgroundMessage(payload => {
+    const title = payload.notification?.title || 'Daily Word';
+    const options = {
+      body: payload.notification?.body || 'අද දවසේ දේව වචනය කියවන්න.',
+      icon: './icon-192.png',
+      badge: './icon-192.png',
+      data: { url: payload.data?.url || './' }
+    };
 
-  console.log('[Daily Word] Background message received:', payload);
-  return self.registration.showNotification(title, options).then(() => {
-    console.log('[Daily Word] Notification displayed successfully.');
-  }).catch(error => {
-    console.error('[Daily Word] Notification display failed:', error);
-    throw error;
+    console.log('[Daily Word] Background message received:', payload);
+    return self.registration.showNotification(title, options).then(() => {
+      console.log('[Daily Word] Notification displayed successfully.');
+    }).catch(error => {
+      console.error('[Daily Word] Notification display failed:', error);
+      throw error;
+    });
   });
-});
+}
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();

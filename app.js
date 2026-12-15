@@ -804,6 +804,39 @@ if (readingPlan2027Button && readingPlan2027Modal) {
   readingPlan2027Modal.addEventListener('click', event => { if (event.target === readingPlan2027Modal) readingPlan2027Modal.hidden = true; });
 }
 
+function toSinhalaBibleReference(reference) {
+  const bookNames = {
+    'Luke': 'ලූක්',
+    'John': 'යොහන්',
+    'Matthew': 'මතෙව්',
+    'Mark': 'මාර්ක්',
+    'Acts': 'ක්‍රියා',
+    'Romans': 'රෝම',
+    '1 Corinthians': '1 කොරින්ති',
+    '2 Corinthians': '2 කොරින්ති',
+    'Galatians': 'ගලාති',
+    'Ephesians': 'එපීස',
+    'Philippians': 'පිලිප්පි',
+    'Colossians': 'කොලොස්සි',
+    '1 Thessalonians': '1 තෙසලෝනික',
+    '2 Thessalonians': '2 තෙසලෝනික',
+    '1 Timothy': '1 තිමෝති',
+    '2 Timothy': '2 තිමෝති',
+    'Hebrews': 'හෙබ්‍රෙව්',
+    'James': 'යාකොබ්',
+    '1 Peter': '1 පේතෘස්',
+    '2 Peter': '2 පේතෘස්',
+    '1 John': '1 යොහන්',
+    '2 John': '2 යොහන්',
+    '3 John': '3 යොහන්',
+    'Jude': 'යූද්',
+    'Revelation': 'එළිදරව්'
+  };
+  const book = Object.keys(bookNames).sort((a, b) => b.length - a.length)
+    .find(name => String(reference || '').startsWith(name + ' '));
+  return book ? String(reference).replace(book, bookNames[book]) : String(reference || '');
+}
+
 function displayVerse(verse) {
   if (!verse) return;
 
@@ -814,7 +847,7 @@ function displayVerse(verse) {
   const meaningEnEl = document.getElementById('meaningEn');
   const relatedEl = document.getElementById('related');
 
-  if (referenceEl) referenceEl.textContent = verse.ref || '';
+  if (referenceEl) referenceEl.textContent = toSinhalaBibleReference(verse.ref || '');
   if (sinhalaEl) sinhalaEl.textContent = verse.si || '';
   if (englishEl) {
     englishEl.textContent = verse.en || 'English WEB verse is loading...';
@@ -858,7 +891,7 @@ function displayVerse(verse) {
       toggle.setAttribute('aria-expanded', 'false');
       toggle.style.cssText = 'display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:0;background:transparent;color:#20382e;text-align:left;font:inherit;font-weight:700;cursor:pointer;';
       const label = document.createElement('span');
-      label.textContent = reference;
+      label.textContent = toSinhalaBibleReference(reference);
       const indicator = document.createElement('span');
       indicator.textContent = '+';
       indicator.setAttribute('aria-hidden', 'true');

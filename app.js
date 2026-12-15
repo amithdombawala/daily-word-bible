@@ -844,13 +844,40 @@ function displayVerse(verse) {
       toggle.append(label, indicator);
       const detail = document.createElement('div');
       detail.hidden = true;
-      detail.style.cssText = 'padding:0 12px 13px;color:#263d30;line-height:1.8;white-space:pre-wrap;';
-      detail.textContent = fullVerse?.si || item[1] || 'මෙම පදයේ සම්පූර්ණ පාඨය තවම එකතු කර නැත.';
-      toggle.addEventListener('click', () => {
+      detail.style.cssText = 'padding:0 12px 13px;color:#263d30;line-height:1.8;';
+      const sinhalaHeading = document.createElement('strong');
+      sinhalaHeading.textContent = 'සිංහල · Sinhala';
+      sinhalaHeading.style.cssText = 'display:block;margin:4px 0 3px;';
+      const sinhalaText = document.createElement('p');
+      sinhalaText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;';
+      sinhalaText.textContent = fullVerse?.si || item[1] || 'මෙම පදයේ සම්පූර්ණ සිංහල පාඨය තවම එකතු කර නැත.';
+      const englishHeading = document.createElement('strong');
+      englishHeading.textContent = 'English · World English Bible (WEB)';
+      englishHeading.style.cssText = 'display:block;margin:4px 0 3px;';
+      const englishText = document.createElement('p');
+      englishText.style.cssText = 'margin:0;white-space:pre-wrap;';
+      englishText.textContent = 'English WEB පාඨය ලබාගනිමින්...';
+      detail.append(sinhalaHeading, sinhalaText, englishHeading, englishText);
+      toggle.addEventListener('click', async () => {
         const expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!expanded));
         detail.hidden = expanded;
         indicator.textContent = expanded ? '+' : '−';
+        if (!expanded && detail.dataset.webLoaded !== 'true') {
+          try {
+            const apiUrl = 'https://bible-api.com/' + encodeURIComponent(reference) + '?translation=web';
+            const response = await fetch(apiUrl);
+            if (!response.ok) throw new Error('WEB verse request failed: ' + response.status);
+            const data = await response.json();
+            const webText = String(data.text || '').trim();
+            if (!webText) throw new Error('No WEB verse text returned');
+            englishText.textContent = webText;
+            detail.dataset.webLoaded = 'true';
+          } catch (error) {
+            console.warn('Could not load the English WEB related verse:', reference, error);
+            englishText.textContent = 'English WEB පාඨය මේ මොහොතේ ලබාගත නොහැක. Internet connection එක පරීක්ෂා කර නැවත උත්සාහ කරන්න.';
+          }
+        }
       });
       entry.append(toggle, detail);
       relatedEl.appendChild(entry);

@@ -1691,7 +1691,7 @@ const readingPlan2027BookCodes = {
   '2 කොරින්ති':'2CO','ගලාති':'GAL','1 යොහන්':'1JN','එපීස':'EPH',
   'රෝම':'ROM','1 පේතෘස්':'1PE','පිලිප්පි':'PHP','යෙරෙමියා':'JER',
   'යෙසායා':'ISA','හෙබ්‍රෙව්':'HEB','1 කොරින්ති':'1CO','යූද්':'JUD',
-  '1 තෙසලෝනික':'1TH','යාකොබ්':'JAS','මාර්ක්':'MRK','ලූක්':'LUK',
+  '1 තෙසලෝනික':'1TH','2 පේතෘස්':'2PE','3 යොහන්':'3JN','යාකොබ්':'JAS','මාර්ක්':'MRK','ලූක්':'LUK',
   'දානියෙල්':'DAN','ද්විතීය කථාව':'DEU','යෝෂුවා':'JOS','ක්‍රියා':'ACT',
   'හිතෝපදේශ':'PRO','මීකා':'MIC','තීතස්':'TIT','2 තිමෝති':'2TI',
   '1 තිමෝති':'1TI','එළිදරව්':'REV'
@@ -1699,7 +1699,12 @@ const readingPlan2027BookCodes = {
 
 function getReadingPlan2027BibleUrl(reference) {
   const match = reference.match(/^(.*?)\s+(\d+):/);
-  if (!match) return 'https://www.bible.com/versions/1794';
+  if (!match) {
+    const singleChapter = reference.match(/^(යූද්|3 යොහන්)\s+\d+/);
+    if (!singleChapter) return 'https://www.bible.com/versions/1794';
+    const singleBook = readingPlan2027BookCodes[singleChapter[1]];
+    return singleBook ? 'https://www.bible.com/bible/1794/' + singleBook + '.1.SROV' : 'https://www.bible.com/versions/1794';
+  }
   const book = readingPlan2027BookCodes[match[1].trim()];
   if (!book) return 'https://www.bible.com/versions/1794';
   const chapter = match[2];

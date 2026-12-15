@@ -2302,6 +2302,194 @@ function setupAdminPanel() {
   });
 }
 
+
+// Verse Image Generator — Sinhala Scripture poster.
+function setupVerseImageGenerator() {
+  const modal = document.getElementById('verseImageModal');
+  const canvas = document.getElementById('verseImageCanvas');
+  const openBtn = document.getElementById('openVerseImageFromOtherBtn');
+  const closeBtn = document.getElementById('closeVerseImageModalBtn');
+  const downloadBtn = document.getElementById('downloadVerseImageBtn');
+  const shareBtn = document.getElementById('shareVerseImageBtn');
+  const status = document.getElementById('verseImageStatus');
+  if (!modal || !canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let selectedStyle = 'dark-green';
+  const palettes = {
+    'dark-green': ['#10291e', '#244b35', '#c39a54'],
+    nature: ['#173b32', '#527b55', '#e5d4a5'],
+    sunrise: ['#422d2a', '#b66c43', '#ffe0a1'],
+    minimal: ['#f4f0e5', '#e6ddc8', '#20382e']
+  };
+
+  function wrapText(text, maxWidth, font) {
+    ctx.font = font;
+    const words = String(text || '').split(/\s+/);
+    const lines = [];
+    let line = '';
+    words.forEach(word => {
+      const test = line ? line + ' ' + word : word;
+      if (line && ctx.measureText(test).width > maxWidth) {
+        lines.push(line);
+        line = word;
+      } else line = test;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawPoster() {
+    const verse = activeVerse || today || resolveDefaultVerse();
+    const colors = palettes[selectedStyle] || palettes['dark-green'];
+    const w = canvas.width, h = canvas.height;
+    const gradient = ctx.createLinearGradient(0, 0, w, h);
+    gradient.addColorStop(0, colors[0]);
+    gradient.addColorStop(1, colors[1]);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle decorative frame and light accents.
+    ctx.strokeStyle = colors[2];
+    ctx.globalAlpha = 0.72;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(54, 54, w - 108, h - 108);
+    ctx.globalAlpha = 0.18;
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 7; i++) {
+      ctx.beginPath();
+      ctx.arc(w - 105, 125 + i * 2, 65 + i * 23, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    const ink = selectedStyle === 'minimal' ? '#20382e' : '#fffaf0';
+    const muted = selectedStyle === 'minimal' ? '#64766a' : '#eadfc8';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = colors[2];
+    ctx.font = '700 27px "DM Sans", sans-serif';
+    ctx.fillText('DAILY WORD  ·  දිනපතා දේව වචනය', w / 2, 155);
+
+    const verseText = String(verse?.si || 'අද දවසේ බයිබල් පදය').replace(/^\s+|\s+$/g, '');
+    const font = '600 43px "Noto Sans Sinhala", sans-serif';
+    const lines = wrapText(verseText, w - 190, font);
+    const lineHeight = 78;
+    const maxLines = 11;
+    const visibleLines = lines.slice(0, maxLines);
+    const totalHeight = visibleLines.length * lineHeight;
+    let y = Math.max(390, Math.min(720, (h - totalHeight) / 2 + 35));
+    ctx.font = font;
+    ctx.fillStyle = ink;
+    visibleLines.forEach(line => {
+      ctx.fillText(line, w / 2, y, w - 150);
+      y += lineHeight;
+    });
+    if (lines.length > maxLines) {
+      ctx.font = '36px "Noto Sans Sinhala", sans-serif';
+      ctx.fillText('…', w / 2, y + 8);
+    }
+
+    ctx.fillStyle = colors[2];
+    ctx.fillRect(w * 0.36, h - 300, w * 0.28, 3);
+    ctx.fillStyle = ink;
+    ctx.font = '600 34px "Noto Sans Sinhala", sans-serif';
+    ctx.fillText(toSinhalaBibleReference(verse?.ref || ''), w / 2, h - 225);
+    ctx.fillStyle = muted;
+    ctx.font = '500 23px "DM Sans", sans-serif';
+    ctx.fillText('දේව වචනය ඔබට මඟ පෙන්වාවා', w / 2, h - 155);
+  }
+
+  function setStatus(message, error = false) {
+    if (status) {
+      status.textContent = message;
+      status.style.color = error ? '#a12d25' : '#52695c';
+    }
+  }
+
+  function openModal() {
+    const other = document.getElementById('otherModal');
+    if (other) {
+      other.hidden = true;
+      other.style.display = 'none';
+      other.style.visibility = 'hidden';
+    }
+    modal.hidden = false;
+    modal.style.display = 'flex';
+    modal.style.visibility = 'visible';
+    drawPoster();
+    setStatus('');
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    modal.style.display = 'none';
+    modal.style.visibility = 'hidden';
+  }
+
+  openBtn?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  modal.addEventListener('click', event => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  document.querySelectorAll('.verse-image-style').forEach(button => {
+    button.addEventListener('click', () => {
+      selectedStyle = button.dataset.style || 'dark-green';
+      document.querySelectorAll('.verse-image-style').forEach(item => {
+        const active = item === button;
+        item.setAttribute('aria-pressed', String(active));
+        item.style.background = active ? '#1d3b2b' : '#fff';
+        item.style.color = active ? '#fff' : '#172d22';
+        item.style.borderColor = active ? '#1d3b2b' : '#cfd9d2';
+      });
+      drawPoster();
+    });
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    try {
+      drawPoster();
+      const link = document.createElement('a');
+      link.download = 'daily-word-verse.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      setStatus('පින්තූරය Download කිරීම ආරම්භ විය.');
+    } catch (error) {
+      console.error('Verse image download failed:', error);
+      setStatus('පින්තූරය Download කිරීමට නොහැකි විය.', true);
+    }
+  });
+
+  shareBtn?.addEventListener('click', async () => {
+    try {
+      drawPoster();
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('Could not create image');
+      const file = new File([blob], 'daily-word-verse.png', { type: 'image/png' });
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        await navigator.share({ title: 'Daily Word · දිනපතා දේව වචනය', files: [file] });
+        setStatus('පින්තූරය Share කිරීම සඳහා සූදානම්.');
+      } else {
+        const link = document.createElement('a');
+        link.download = file.name;
+        link.href = URL.createObjectURL(blob);
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+        setStatus('මෙම browser එකේ Share පහසුකම නැහැ. පින්තූරය Download කළා.');
+      }
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+      console.error('Verse image share failed:', error);
+      setStatus('Share කිරීමට නොහැකි විය. Download කර Share කරන්න.', true);
+    }
+  });
+}
+
+setupVerseImageGenerator();
+
 renderFavorites();
 renderDecemberList();
 startLiveCustomVersesSync();

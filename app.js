@@ -843,6 +843,29 @@ const today = resolveDefaultVerse();
 activeVerse = today;
 displayVerse(activeVerse);
 
+ // Other menu controls: explicitly reveal the modal (it starts hidden and display:none).
+ const otherToggleButton = document.getElementById('otherToggleBtn');
+ const otherModalElement = document.getElementById('otherModal');
+ const closeOtherModalButton = document.getElementById('closeOtherModalBtn');
+
+ function setOtherMenuOpen(open) {
+   if (!otherModalElement) return;
+   otherModalElement.hidden = !open;
+   otherModalElement.style.display = open ? 'flex' : 'none';
+   otherModalElement.style.visibility = open ? 'visible' : 'hidden';
+   if (otherToggleButton) otherToggleButton.setAttribute('aria-expanded', String(open));
+ }
+
+ otherToggleButton?.addEventListener('click', () => {
+   const isOpen = otherModalElement && !otherModalElement.hidden && otherModalElement.style.display === 'flex';
+   setOtherMenuOpen(!isOpen);
+ });
+ closeOtherModalButton?.addEventListener('click', () => setOtherMenuOpen(false));
+ otherModalElement?.addEventListener('click', event => {
+   if (event.target === otherModalElement) setOtherMenuOpen(false);
+ });
+
+
 // Reading streak: one manual completion per local calendar day.
 const READING_STREAK_KEY = 'dailyWordReadingDates';
 

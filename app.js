@@ -1532,12 +1532,21 @@ let messagingInstancePromise = isSupported()
     return null;
   });
 
+function withNotificationTimeout(promise, label, milliseconds = 25000) {
+  let timeoutId;
+  const timeout = new Promise((_, reject) => {
+    timeoutId = setTimeout(() => reject(new Error(label + ' කාලය ඉක්මවා ගියා. Internet connection සහ browser permissions පරීක්ෂා කරන්න.')), milliseconds);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timeoutId));
+}
+
 async function enableDailyNotifications() {
   const button = document.getElementById('enableNotificationsBtn');
   const status = document.getElementById('notificationStatus');
+  const setStatus = message => { if (status) status.textContent = message; };
 
   if (!('Notification' in window) || !('serviceWorker' in navigator)) {
-    if (status) status.textContent = 'මෙම browser එකේ notifications සහාය නොදක්වයි.';
+    setStatus('මෙම browser එකේ notifications සහාය නොදක්වයි.');
     return;
   }
 
@@ -1547,32 +1556,46 @@ async function enableDailyNotifications() {
   }
 
   try {
-    const permission = await Notification.requestPermission();
-
+    setStatus('1/5 · Notification අවසරය පරීක්ෂා කරමින්...');
+    let permission = Notification.permission;
     if (permission !== 'granted') {
-      if (status) status.textContent = 'Notifications අවසරය ලබා දී නැත. Browser settings වලින් අවසර දෙන්න.';
-      return;
+      permission = await withNotificationTimeout(Notification.requestPermission(), 'Notification අවසරය ලබාගැනීම', 20000);
+    }
+    if (permission !== 'granted') {
+      throw new Error('Notifications අවසරය ලබා දී නැත. Chrome → Site settings → Notifications තුළ Allow කරන්න.');
     }
 
-    const messaging = await messagingInstancePromise;
+    setStatus('2/5 · Service Worker සූදානම් කරමින්...');
+    const registration = await withNotificationTimeout(
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }),
+      'Service Worker ලියාපදිංචි කිරීම'
+    );
+    const readyRegistration = await withNotificationTimeout(
+      navigator.serviceWorker.ready,
+      'Service Worker සක්‍රිය වීම'
+    );
+    const activeRegistration = readyRegistration || registration;
+    if (!activeRegistration.active) {
+      throw new Error('Service Worker එක තවම සක්‍රිය වී නැත. App එක නැවත විවෘත කර උත්සාහ කරන්න.');
+    }
+
+    setStatus('3/5 · Firebase notification token ලබාගනිමින්...');
+    const messaging = await withNotificationTimeout(messagingInstancePromise, 'Firebase Messaging ආරම්භ කිරීම');
     if (!messaging) {
-      if (status) status.textContent = 'මෙම browser එකේ Firebase notifications සහාය නොදක්වයි.';
-      return;
+      throw new Error('මෙම browser එකේ Firebase notifications සහාය නොදක්වයි.');
     }
-
-    const registration = await navigator.serviceWorker.ready;
-    const token = await getToken(messaging, {
+    const token = await withNotificationTimeout(getToken(messaging, {
       vapidKey: VAPID_PUBLIC_KEY,
-      serviceWorkerRegistration: registration
-    });
+      serviceWorkerRegistration: activeRegistration
+    }), 'Firebase notification token ලබාගැනීම', 35000);
 
     if (!token) {
-      if (status) status.textContent = 'Notification token එක ලබාගත නොහැකි විය.';
-      return;
+      throw new Error('Notification token එක ලබාගත නොහැකි විය. Chrome site settings පරීක්ෂා කරන්න.');
     }
 
-    const user = await connectFirebase();
-    await setDoc(doc(db, 'notificationTokens', user.uid), {
+    setStatus('4/5 · Firebase වෙත device එක ලියාපදිංචි කරමින්...');
+    const user = await withNotificationTimeout(connectFirebase(), 'Firebase login');
+    await withNotificationTimeout(setDoc(doc(db, 'notificationTokens', user.uid), {
       uid: user.uid,
       token,
       platform: 'web',
@@ -1581,29 +1604,24 @@ async function enableDailyNotifications() {
         platform: navigator.platform || 'unknown',
         standalone: window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
       },
-      serviceWorkerScope: registration.scope,
+      serviceWorkerScope: activeRegistration.scope,
       updatedAt: serverTimestamp()
-    }, { merge: true });
+    }, { merge: true }), 'Firebase token save කිරීම');
 
-    if (status) status.textContent = 'දිනපතා දැනුම්දීම් සක්‍රියයි · Daily notifications enabled.';
+    setStatus('5/5 · සාර්ථකයි! දිනපතා දැනුම්දීම් මෙම device එකට සක්‍රියයි.');
     if (button) button.textContent = 'Notifications Enabled';
 
     onMessage(messaging, payload => {
       const title = payload.notification?.title || 'Daily Word';
-      const body = payload.notification?.body || 'අද දවසේ දේව වචනය කියවන්න.';
+      const body = payload.notification?.body || 'අද දවසේ බයිබල් පදය කියවන්න.';
       toast(title + ' — ' + body);
     });
   } catch (error) {
     console.error('Unable to enable notifications:', error);
-    if (status) status.textContent = 'සක්‍රිය කළ නොහැක. නැවත උත්සාහ කරන්න.';
+    setStatus('සක්‍රිය කළ නොහැක: ' + (error?.message || 'නොදන්නා දෝෂයක්. නැවත උත්සාහ කරන්න.'));
     if (button) button.textContent = 'Enable Daily Notifications';
   } finally {
-    if (button && button.textContent === 'Enabling...') {
-      button.disabled = false;
-      button.textContent = 'Enable Daily Notifications';
-    } else if (button && button.textContent !== 'Notifications Enabled') {
-      button.disabled = false;
-    }
+    if (button) button.disabled = false;
   }
 }
 

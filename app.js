@@ -1611,11 +1611,7 @@ async function enableDailyNotifications() {
     setStatus('5/5 · සාර්ථකයි! දිනපතා දැනුම්දීම් මෙම device එකට සක්‍රියයි.');
     if (button) button.textContent = 'Notifications Enabled';
 
-    onMessage(messaging, payload => {
-      const title = payload.notification?.title || 'Daily Word';
-      const body = payload.notification?.body || 'අද දවසේ බයිබල් පදය කියවන්න.';
-      toast(title + ' — ' + body);
-    });
+    attachForegroundNotificationListener(messaging);
   } catch (error) {
     console.error('Unable to enable notifications:', error);
     setStatus('සක්‍රිය කළ නොහැක: ' + (error?.message || 'නොදන්නා දෝෂයක්. නැවත උත්සාහ කරන්න.'));
@@ -1626,6 +1622,79 @@ async function enableDailyNotifications() {
 }
 
 document.getElementById('enableNotificationsBtn')?.addEventListener('click', enableDailyNotifications);
+
+let foregroundNotificationListenerAttached = false;
+
+function attachForegroundNotificationListener(messaging) {
+  if (foregroundNotificationListenerAttached || !messaging) return;
+  foregroundNotificationListenerAttached = true;
+  onMessage(messaging, payload => {
+    const title = payload.notification?.title || 'Daily Word';
+    const body = payload.notification?.body || 'අද දවසේ බයිබල් පදය කියවන්න.';
+    toast(title + ' — ' + body);
+  });
+}
+
+async function restoreDailyNotificationStatus() {
+  const button = document.getElementById('enableNotificationsBtn');
+  const status = document.getElementById('notificationStatus');
+  const setStatus = message => { if (status) status.textContent = message; };
+
+  if (!('Notification' in window) || !('serviceWorker' in navigator)) return;
+
+  if (Notification.permission !== 'granted') {
+    if (button) button.textContent = 'Enable Daily Notifications';
+    setStatus('දැනුම්දීම් ලබාගැනීමට ඉහත බොත්තම ඔබන්න.');
+    return;
+  }
+
+  try {
+    setStatus('දැනුම්දීම් තත්ත්වය පරීක්ෂා කරමින්...');
+    const registration = await withNotificationTimeout(
+      navigator.serviceWorker.ready,
+      'Service Worker සූදානම් වීම'
+    );
+    if (!registration.active) throw new Error('Service Worker එක තවම සක්‍රිය නැත.');
+
+    const messaging = await withNotificationTimeout(
+      messagingInstancePromise,
+      'Firebase Messaging ආරම්භ කිරීම'
+    );
+    if (!messaging) throw new Error('මෙම browser එකේ Firebase Messaging සහාය නොදක්වයි.');
+
+    const token = await withNotificationTimeout(getToken(messaging, {
+      vapidKey: VAPID_PUBLIC_KEY,
+      serviceWorkerRegistration: registration
+    }), 'දැනට ඇති notification token පරීක්ෂා කිරීම', 35000);
+
+    if (!token) {
+      if (button) button.textContent = 'Enable Daily Notifications';
+      setStatus('Browser අවසරය තිබෙන නමුත් device token එක හමු නොවීය. නැවත Enable කරන්න.');
+      return;
+    }
+
+    const user = await withNotificationTimeout(connectFirebase(), 'Firebase login');
+    const tokenRecord = await withNotificationTimeout(
+      getDoc(doc(db, 'notificationTokens', user.uid)),
+      'Firebase notification registration පරීක්ෂා කිරීම'
+    );
+
+    if (tokenRecord.exists() && tokenRecord.data().token === token) {
+      if (button) button.textContent = 'Notifications Enabled';
+      setStatus('සක්‍රියයි ✓ මෙම device එක දිනපතා දැනුම්දීම් ලබාගැනීමට ලියාපදිංචි වී ඇත.');
+      attachForegroundNotificationListener(messaging);
+    } else {
+      if (button) button.textContent = 'Enable Daily Notifications';
+      setStatus('Browser අවසරය තිබෙනවා. නමුත් Firebase ලියාපදිංචිය තහවුරු කළ නොහැක. නැවත Enable කරන්න.');
+    }
+  } catch (error) {
+    console.warn('Could not restore notification status:', error);
+    if (button) button.textContent = 'Enable Daily Notifications';
+    setStatus('දැනුම්දීම් තත්ත්වය පරීක්ෂා කළ නොහැක: ' + (error?.message || 'නැවත උත්සාහ කරන්න.'));
+  }
+}
+
+restoreDailyNotificationStatus();
 
 function reflectionDocumentId(ref) {
   return encodeURIComponent(ref);

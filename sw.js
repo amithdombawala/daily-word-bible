@@ -84,7 +84,7 @@ function isCacheableStaticRequest(request, url) {
   const sameOrigin = url.origin === self.location.origin;
   const trustedExternal = TRUSTED_STATIC_HOSTS.includes(url.hostname);
   const staticDestination = ['script', 'style', 'image', 'font'].includes(request.destination);
-  const staticExtension = /\\.(?:js|mjs|css|png|jpe?g|webp|svg|woff2?)$/i.test(url.pathname);
+  const staticExtension = /\.(?:js|mjs|css|png|jpe?g|webp|svg|woff2?)$/i.test(url.pathname);
 
   return (sameOrigin || trustedExternal) && (staticDestination || staticExtension);
 }

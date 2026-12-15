@@ -682,7 +682,7 @@ function renderDecemberList() {
         data-day="${dayNum}"
         data-ref="${verse.ref}"
         style="display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border-radius:12px;border:1px solid #d5dfd8;background:${bg};color:${fg};font-family:inherit;font-weight:600;cursor:pointer;">
-        December ${dayNum} — ${verse.ref}
+        දෙසැම්බර් ${dayNum} · December ${dayNum} — ${toSinhalaBibleReference(verse.ref)} | ${verse.ref}
       </button>
     `;
   }).join('');

@@ -1,4 +1,4 @@
-import { readingPlan2027 } from './reading-plan-2027.js?v=20261215-full-v5';
+import { readingPlan2027 } from './reading-plan-2027.js?v=20261215-repair-v7';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {
   getAuth,
@@ -615,6 +615,17 @@ function getReadingPlan2027VerseForDate(date = localDate) {
     meaningEn: item.day + ' ' + month.name + ' 2027 (' + item.weekday + ')',
     related: []
   };
+}
+
+// Verse collection helpers. These are required before the initial page render.
+function getDecemberVerses() {
+  return [...verses, ...customCloudVerses]
+    .filter(verse => String(verse.month || '').toLowerCase() === 'december')
+    .sort((a, b) => Number(a.day || 0) - Number(b.day || 0));
+}
+
+function getAllVerses() {
+  return [...verses, ...customCloudVerses].filter(verse => verse && verse.ref);
 }
 
 function resolveDefaultVerse() {

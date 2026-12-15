@@ -847,7 +847,7 @@ function displayVerse(verse) {
   const meaningEnEl = document.getElementById('meaningEn');
   const relatedEl = document.getElementById('related');
 
-  if (referenceEl) referenceEl.textContent = toSinhalaBibleReference(verse.ref || '');
+  if (referenceEl) referenceEl.textContent = toSinhalaBibleReference(verse.ref || '') + ' | ' + (verse.ref || '');
   if (sinhalaEl) sinhalaEl.textContent = verse.si || '';
   if (englishEl) {
     englishEl.textContent = verse.en || 'English WEB verse is loading...';
@@ -891,7 +891,7 @@ function displayVerse(verse) {
       toggle.setAttribute('aria-expanded', 'false');
       toggle.style.cssText = 'display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:0;background:transparent;color:#20382e;text-align:left;font:inherit;font-weight:700;cursor:pointer;';
       const label = document.createElement('span');
-      label.textContent = toSinhalaBibleReference(reference);
+      label.textContent = toSinhalaBibleReference(reference) + ' | ' + reference;
       const indicator = document.createElement('span');
       indicator.textContent = '+';
       indicator.setAttribute('aria-hidden', 'true');

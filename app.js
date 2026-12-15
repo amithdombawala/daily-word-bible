@@ -806,10 +806,51 @@ if (readingPlan2027Button && readingPlan2027Modal) {
 
 function toSinhalaBibleReference(reference) {
   const bookNames = {
-    'Luke': 'ලූක්',
-    'John': 'යොහන්',
+    'Genesis': 'උත්පත්ති',
+    'Exodus': 'නික්මයාම',
+    'Leviticus': 'ලෙවී කථාව',
+    'Numbers': 'ගණන් කථාව',
+    'Deuteronomy': 'ද්විතීය කථාව',
+    'Joshua': 'යෝෂුවා',
+    'Judges': 'විනිශ්චයකාරයෝ',
+    'Ruth': 'රූත්',
+    '1 Samuel': '1 සාමුවෙල්',
+    '2 Samuel': '2 සාමුවෙල්',
+    '1 Kings': '1 රාජාවලිය',
+    '2 Kings': '2 රාජාවලිය',
+    '1 Chronicles': '1 ලේකම්',
+    '2 Chronicles': '2 ලේකම්',
+    'Ezra': 'එස්රා',
+    'Nehemiah': 'නෙහෙමියා',
+    'Esther': 'එස්තර්',
+    'Job': 'යෝබ්',
+    'Psalms': 'ගීතාවලිය',
+    'Psalm': 'ගීතාවලිය',
+    'Proverbs': 'හිතෝපදේශ',
+    'Ecclesiastes': 'දේශනාකාරයා',
+    'Song of Solomon': 'සලමොන්ගේ ගීතිකාව',
+    'Song of Songs': 'සලමොන්ගේ ගීතිකාව',
+    'Isaiah': 'යෙසායා',
+    'Jeremiah': 'යෙරෙමියා',
+    'Lamentations': 'විලාප ගී',
+    'Ezekiel': 'එසකියෙල්',
+    'Daniel': 'දානියෙල්',
+    'Hosea': 'හොෂෙයා',
+    'Joel': 'යෝවෙල්',
+    'Amos': 'ආමොස්',
+    'Obadiah': 'ඔබදියා',
+    'Jonah': 'යෝනා',
+    'Micah': 'මීකා',
+    'Nahum': 'නාහුම්',
+    'Habakkuk': 'හබක්කුක්',
+    'Zephaniah': 'ශෙපනියා',
+    'Haggai': 'හග්ගයි',
+    'Zechariah': 'සෙකරියා',
+    'Malachi': 'මලාකි',
     'Matthew': 'මතෙව්',
     'Mark': 'මාර්ක්',
+    'Luke': 'ලූක්',
+    'John': 'යොහන්',
     'Acts': 'ක්‍රියා',
     'Romans': 'රෝම',
     '1 Corinthians': '1 කොරින්ති',
@@ -822,6 +863,8 @@ function toSinhalaBibleReference(reference) {
     '2 Thessalonians': '2 තෙසලෝනික',
     '1 Timothy': '1 තිමෝති',
     '2 Timothy': '2 තිමෝති',
+    'Titus': 'තීතස්',
+    'Philemon': 'පිලෙමොන්',
     'Hebrews': 'හෙබ්‍රෙව්',
     'James': 'යාකොබ්',
     '1 Peter': '1 පේතෘස්',
@@ -833,8 +876,10 @@ function toSinhalaBibleReference(reference) {
     'Revelation': 'එළිදරව්'
   };
   const book = Object.keys(bookNames).sort((a, b) => b.length - a.length)
-    .find(name => String(reference || '').startsWith(name + ' '));
-  return book ? String(reference).replace(book, bookNames[book]) : String(reference || '');
+    .find(name => new RegExp('^' + name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '\\s', 'i').test(String(reference || '')));
+  if (!book) return String(reference || '');
+  const ref = String(reference);
+  return bookNames[book] + ref.slice(book.length);
 }
 
 function displayVerse(verse) {

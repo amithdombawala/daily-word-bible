@@ -1,4 +1,4 @@
-import { readingPlan2027 } from './reading-plan-2027.js?v=20261215-repair-v7';
+import { readingPlan2027 } from './reading-plan-2027.js?v=20261215-repair-v8';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {
   getAuth,
@@ -1493,9 +1493,40 @@ async function loadMonthlyJournal() {
       const heading = document.createElement('strong');
       heading.textContent = entry.dateKey + ' · ' + (entry.verseRef || 'දිනපතා සටහන');
       const note = document.createElement('p');
-      note.style.cssText = 'margin:6px 0 0;white-space:pre-wrap;color:#3d5448;';
+      note.style.cssText = 'margin:6px 0 10px;white-space:pre-wrap;color:#3d5448;';
       note.textContent = entry.reflection || 'සටහනක් ඇතුළත් කර නැත.';
-      card.append(heading, note);
+
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.textContent = 'මකන්න · Delete';
+      deleteButton.style.cssText = 'border:0;border-radius:8px;padding:8px 13px;background:#8b3028;color:#fff;font:inherit;font-weight:600;cursor:pointer;';
+      deleteButton.addEventListener('click', async () => {
+        const confirmed = window.confirm('මෙම දිනපතා මෙනෙහි කිරීම මකා දමන්නද? · Delete this reflection?');
+        if (!confirmed) return;
+        deleteButton.disabled = true;
+        deleteButton.textContent = 'මකාදමමින්...';
+        try {
+          const currentUser = await connectFirebase();
+          await deleteDoc(doc(db, 'users', currentUser.uid, 'dailyJournal', entry.id));
+          if (entry.verseRef) {
+            await deleteDoc(doc(db, 'users', currentUser.uid, 'reflections', reflectionDocumentId(entry.verseRef)));
+            localStorage.removeItem('dailyword-reflection-' + entry.verseRef);
+          }
+          if (reflectionBox && entry.verseRef === (activeVerse || today)?.ref) {
+            reflectionBox.value = '';
+          }
+          toast('මෙනෙහි කිරීම මකා දමන ලදී · Reflection deleted');
+          await loadMonthlyJournal();
+          await loadReflectionHistory();
+        } catch (error) {
+          console.error('Could not delete monthly journal entry:', error);
+          toast('මකා දැමිය නොහැක. නැවත උත්සාහ කරන්න. · Unable to delete');
+          deleteButton.disabled = false;
+          deleteButton.textContent = 'මකන්න · Delete';
+        }
+      });
+
+      card.append(heading, note, deleteButton);
       entriesEl.appendChild(card);
     });
   } catch (error) {

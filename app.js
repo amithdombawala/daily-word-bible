@@ -832,7 +832,7 @@ function displayVerse(verse) {
         else throw new Error('No WEB text returned for ' + requestedRef);
       })
       .catch(error => {
-        console.warn('Could not load Today's Scripture in English WEB:', requestedRef, error);
+        console.warn("Could not load Today's Scripture in English WEB:", requestedRef, error);
         if (activeVerse?.ref === verse.ref && englishEl.isConnected) {
           englishEl.textContent = verse.en || 'English WEB verse is temporarily unavailable. Please check your internet connection.';
         }

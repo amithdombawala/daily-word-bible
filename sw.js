@@ -23,7 +23,7 @@ try {
 }
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v54';
+const STATIC_CACHE = 'dailyword-offline-v55';
 const APP_SHELL = [
   './',
   './index.html',
@@ -157,12 +157,12 @@ self.addEventListener('fetch', event => {
 
 if (messaging) {
   messaging.onBackgroundMessage(payload => {
-    const title = payload.notification?.title || 'Daily Word';
+    const title = (payload.notification && payload.notification.title) || 'Daily Word';
     const options = {
-      body: payload.notification?.body || 'අද දවසේ දේව වචනය කියවන්න.',
+      body: (payload.notification && payload.notification.body) || 'අද දවසේ දේව වචනය කියවන්න.',
       icon: './icon-192.png',
       badge: './icon-192.png',
-      data: { url: payload.data?.url || './' }
+      data: { url: (payload.data && payload.data.url) || './' }
     };
 
     console.log('[Daily Word] Background message received:', payload);
@@ -177,7 +177,8 @@ if (messaging) {
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const targetUrl = new URL(event.notification.data?.url || './', self.location.origin).href;
+  const notificationData = event.notification.data || {};
+  const targetUrl = new URL(notificationData.url || './', self.location.origin).href;
 
   event.waitUntil((async () => {
     const windows = await clients.matchAll({ type: 'window', includeUncontrolled: true });

@@ -38,7 +38,9 @@ def todays_verse():
         item = next((v for v in verses if str(v.get("month", "")).lower() == "december" and int(v.get("day", 0)) == day), None)
         if item: return item["ref"], item.get("en", ""), item.get("si", "")
     if not verses: raise RuntimeError("No daily verses available")
-    day_start = datetime(year, month, day, tzinfo=ZoneInfo("Asia/Colombo"))\n    day_index = int(day_start.timestamp() // 86400) % len(verses)\n    item = verses[day_index]
+    day_start = datetime(year, month, day, tzinfo=ZoneInfo("Asia/Colombo"))
+    day_index = int(day_start.timestamp() // 86400) % len(verses)
+    item = verses[day_index]
     return item["ref"], item.get("en", ""), item.get("si", "")
 
 ref, summary, verse_text = todays_verse()

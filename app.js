@@ -1321,7 +1321,7 @@ function renderReadingStreak() {
   const monthName = document.createElement('strong');
   const sinhalaMonthShort = ['ජන','පෙබ','මාර්','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝ','සැප්','ඔක්','නොවැ','දෙසැ'][month];
   const monthSinhala = sinhalaMonthShort;
-  const monthEnglish = now.toLocaleDateString('en-US', { month: 'short' });
+  const monthEnglish = now.toLocaleDateString('en-US', { month: 'short' }) + '.';
   monthName.textContent = `${monthSinhala} · ${monthEnglish} ${year}`;
   monthName.setAttribute('aria-label', `${monthSinhala} · ${monthEnglish} ${year}`);
   monthName.style.cssText = 'font-size:.82rem;color:#1d3b2b;font-weight:750;';

@@ -3,7 +3,7 @@
 // The page still uses Firebase Messaging to create and refresh the FCM token.
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v65';
+const STATIC_CACHE = 'dailyword-offline-v66';
 const APP_SHELL = [
   './',
   './index.html',
@@ -82,6 +82,21 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Refresh the generated daily scene online, with an offline cached fallback.
+  if (url.origin === self.location.origin && url.pathname.endsWith('/daily-scene.png')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      try {
+        const fresh = await fetch(request, { cache: 'no-store' });
+        if (fresh && fresh.ok) { await cache.put('./daily-scene.png', fresh.clone()); return fresh; }
+      } catch (error) { console.warn('[Daily Word] Daily scene refresh unavailable; using cached image.', error); }
+      const fallback = await cache.match('./daily-scene.png');
+      if (fallback) return fallback;
+      return new Response('', { status: 404 });
+    })());
+    return;
+  }
 
   // Keep page navigation working offline, including the GitHub Pages sub-path.
   if (request.mode === 'navigate' && url.origin === self.location.origin) {

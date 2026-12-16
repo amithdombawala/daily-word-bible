@@ -13,7 +13,14 @@ const db = getFirestore(app);
 const messaging = getMessaging(app);
 
 const appUrl = "https://amithdombawala.github.io/daily-word-bible/";
-const snapshot = await db.collection("notificationTokens").get();
+const testOnly = process.env.TEST_ONLY === "true";
+const snapshot = testOnly
+  ? await db.collection("notificationTokens").where("testTarget", "==", true).get()
+  : await db.collection("notificationTokens").get();
+
+if (testOnly && snapshot.empty) {
+  throw new Error("No phone is marked for a test. Open the app using the test-preparation link first.");
+}
 
 if (snapshot.empty) {
   console.log("No registered notification tokens. Nothing to send.");
@@ -35,8 +42,8 @@ for (let start = 0; start < entries.length; start += 500) {
   const result = await messaging.sendEachForMulticast({
     tokens: batch.map((entry) => entry.token),
     notification: {
-      title: "Daily Word · අද දවසේ දේව වචනය",
-      body: "අද දවසේ බයිබල් පදය කියවීමට Daily Word විවෘත කරන්න."
+      title: testOnly ? "Daily Word · Test Notification" : "Daily Word · අද දවසේ දේව වචනය",
+      body: testOnly ? "ඔබගේ phone එකට test notification එක සාර්ථකව ලැබුණා!" : "අද දවසේ බයිබල් පදය කියවීමට Daily Word විවෘත කරන්න."
     },
     data: { url: appUrl },
     webpush: {

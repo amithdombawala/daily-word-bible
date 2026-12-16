@@ -1686,19 +1686,25 @@ async function restoreDailyNotificationStatus() {
     }
 
     const user = await withNotificationTimeout(connectFirebase(), 'Firebase login');
-    const tokenRecord = await withNotificationTimeout(
-      getDoc(doc(db, 'notificationTokens', user.uid)),
-      'Firebase notification registration පරීක්ෂා කිරීම'
-    );
+    // FCM tokens can rotate between app launches. Always synchronize the
+    // current browser token with Firestore during restore instead of treating
+    // a changed token as a disabled notification setting.
+    await withNotificationTimeout(setDoc(doc(db, 'notificationTokens', user.uid), {
+      uid: user.uid,
+      token,
+      platform: 'web',
+      deviceInfo: {
+        userAgent: navigator.userAgent,
+        platform: navigator.platform || 'unknown',
+        standalone: window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
+      },
+      serviceWorkerScope: registration.scope,
+      updatedAt: serverTimestamp()
+    }, { merge: true }), 'Firebase notification registration යාවත්කාලීන කිරීම');
 
-    if (tokenRecord.exists() && tokenRecord.data().token === token) {
-      if (button) button.textContent = 'Notifications Enabled';
-      setStatus('සක්‍රියයි ✓ මෙම device එක දිනපතා දැනුම්දීම් ලබාගැනීමට ලියාපදිංචි වී ඇත.');
-      attachForegroundNotificationListener(messaging);
-    } else {
-      if (button) button.textContent = 'Enable Daily Notifications';
-      setStatus('Browser අවසරය තිබෙනවා. නමුත් Firebase ලියාපදිංචිය තහවුරු කළ නොහැක. නැවත Enable කරන්න.');
-    }
+    if (button) button.textContent = 'Notifications Enabled';
+    setStatus('සක්‍රියයි ✓ මෙම device එක දිනපතා දැනුම්දීම් ලබාගැනීමට ලියාපදිංචි වී ඇත.');
+    attachForegroundNotificationListener(messaging);
   } catch (error) {
     console.warn('Could not restore notification status:', error);
     if (button) button.textContent = 'Enable Daily Notifications';

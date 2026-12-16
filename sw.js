@@ -1,29 +1,9 @@
-// Firebase Messaging is optional for the offline app shell. If its CDN
-// scripts cannot load or Messaging is unsupported, the Service Worker must
-// still evaluate so the app and offline cache continue to work.
-let messaging = null;
-try {
-  importScripts(
-    'https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js',
-    'https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js'
-  );
-
-  firebase.initializeApp({
-    apiKey: "AIzaSyCsC5eU1ZjxObi6ARA49BoFLmV8U8vDm9I",
-    authDomain: "daily-word-7a44a.firebaseapp.com",
-    projectId: "daily-word-7a44a",
-    storageBucket: "daily-word-7a44a.firebasestorage.app",
-    messagingSenderId: "747206481642",
-    appId: "1:747206481642:web:3d4cce30c1b58e0c8e6993"
-  });
-
-  messaging = firebase.messaging();
-} catch (error) {
-  console.error('[Daily Word] Firebase Messaging could not initialize in Service Worker:', error);
-}
+// FCM messages are handled directly from the PushEvent. This avoids relying
+// on Firebase's compat worker initialization on Android installed PWAs.
+// The page still uses Firebase Messaging to create and refresh the FCM token.
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v60';
+const STATIC_CACHE = 'dailyword-offline-v61';
 const APP_SHELL = [
   './',
   './index.html',
@@ -155,25 +135,38 @@ self.addEventListener('fetch', event => {
   })());
 });
 
-if (messaging) {
-  messaging.onBackgroundMessage(payload => {
-    const title = (payload.notification && payload.notification.title) || 'Daily Word';
-    const options = {
-      body: (payload.notification && payload.notification.body) || 'අද දවසේ දේව වචනය කියවන්න.',
-      icon: './icon-192.png',
-      badge: './icon-192.png',
-      data: { url: (payload.data && payload.data.url) || './' }
-    };
+self.addEventListener('push', event => {
+  event.waitUntil((async () => {
+    let payload = {};
+    try {
+      payload = event.data ? event.data.json() : {};
+    } catch (error) {
+      console.warn('[Daily Word] Push payload was not JSON:', error);
+      payload = { notification: { body: event.data ? event.data.text() : '' } };
+    }
 
-    console.log('[Daily Word] Background message received:', payload);
-    return self.registration.showNotification(title, options).then(() => {
-      console.log('[Daily Word] Notification displayed successfully.');
-    }).catch(error => {
-      console.error('[Daily Word] Notification display failed:', error);
-      throw error;
+    const notification = payload.notification || payload.webpush?.notification || {};
+    const data = payload.data || {};
+    const title = notification.title || data.title || 'Daily Word · දිනපතා දේව වචනය';
+    const body = notification.body || data.body || 'අද දවසේ බයිබල් පදය කියවීමට Daily Word විවෘත කරන්න.';
+    const icon = notification.icon || './icon-192.png';
+    const badge = notification.badge || './icon-192.png';
+    const targetUrl = data.url || notification.click_action || './';
+
+    console.log('[Daily Word] Push event received; displaying notification.');
+    await self.registration.showNotification(title, {
+      body,
+      icon,
+      badge,
+      tag: data.tag || 'daily-word-' + Date.now(),
+      data: { url: targetUrl },
+      renotify: false
     });
-  });
-}
+    console.log('[Daily Word] Push notification displayed.');
+  })().catch(error => {
+    console.error('[Daily Word] Push notification display failed:', error);
+  }));
+});
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();

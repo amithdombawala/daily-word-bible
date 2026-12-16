@@ -1702,8 +1702,16 @@ async function restoreDailyNotificationStatus() {
       updatedAt: serverTimestamp()
     }, { merge: true }), 'Firebase notification registration යාවත්කාලීන කිරීම');
 
+    if (new URLSearchParams(window.location.search).get('prepareNotificationTest') === '1') {
+      await withNotificationTimeout(setDoc(doc(db, 'notificationTokens', user.uid), {
+        testTarget: true,
+        testTargetMarkedAt: serverTimestamp()
+      }, { merge: true }), 'Test device එක සලකුණු කිරීම');
+      setStatus('Test සඳහා මෙම phone එක තෝරාගෙන ඇත ✓ දැන් GitHub Actions වෙතින් Test only workflow එක ධාවනය කරන්න.');
+    } else {
+      setStatus('සක්‍රියයි ✓ මෙම device එක දිනපතා දැනුම්දීම් ලබාගැනීමට ලියාපදිංචි වී ඇත.');
+    }
     if (button) button.textContent = 'Notifications Enabled';
-    setStatus('සක්‍රියයි ✓ මෙම device එක දිනපතා දැනුම්දීම් ලබාගැනීමට ලියාපදිංචි වී ඇත.');
     attachForegroundNotificationListener(messaging);
   } catch (error) {
     console.warn('Could not restore notification status:', error);

@@ -12,12 +12,12 @@ def extract_js_array(source, marker):
     # explicit top-level terminator so nested related-verse arrays cannot
     # confuse a hand-written bracket scanner.
     marker_start = source.index(marker) + len(marker)
-    end = source.find("\\n];", marker_start)
+    end = source.find(chr(10) + "];", marker_start)
     if end == -1:
         raise RuntimeError("Could not locate end of verses array in app.js")
     payload = source[marker_start:end + 2].strip()
     try:
-        return json.loads("[" + payload + "]")
+        return json.loads("[" + payload)
     except json.JSONDecodeError as exc:
         raise RuntimeError(
             f"Could not parse daily verses in app.js: {exc}"

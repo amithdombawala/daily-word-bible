@@ -1308,37 +1308,44 @@ function renderReadingStreak() {
   currentEl.textContent = String(current);
   bestEl.textContent = String(best);
 
-  // Compact full-month calendar: one small mark for every day of this month.
+  // A small, chart-like monthly tracker with progress and compact day tiles.
   weekEl.innerHTML = '';
-  weekEl.style.cssText = 'display:block;margin:10px 0 14px;';
+  weekEl.style.cssText = 'display:block;margin:10px 0 14px;padding:11px 12px 10px;background:#f3f7f3;border:1px solid #e0e9e1;border-radius:14px;';
   const now = new Date();
   const year = now.getFullYear();
   const month = now.getMonth();
   const monthDates = Array.from({ length: new Date(year, month + 1, 0).getDate() }, (_, i) => new Date(year, month, i + 1));
   const completedThisMonth = monthDates.filter(date => dateSet.has(getLocalDateKey(date))).length;
   const monthHeading = document.createElement('div');
-  monthHeading.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:#52695c;';
+  monthHeading.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;';
   const monthName = document.createElement('strong');
   monthName.textContent = now.toLocaleDateString('si-LK', { month: 'long', year: 'numeric' });
-  monthName.style.cssText = 'font-size:.84rem;color:#1d3b2b;font-weight:750;';
+  monthName.style.cssText = 'font-size:.82rem;color:#1d3b2b;font-weight:750;';
   const monthCount = document.createElement('span');
-  monthCount.textContent = `${completedThisMonth}/${monthDates.length} දින`;
-  monthCount.style.cssText = 'font-weight:700;';
+  monthCount.textContent = `${completedThisMonth} / ${monthDates.length} දින`;
+  monthCount.style.cssText = 'font-size:.72rem;font-weight:750;color:#1d3b2b;background:#e2ece4;border-radius:20px;padding:3px 8px;white-space:nowrap;';
   monthHeading.append(monthName, monthCount);
   weekEl.appendChild(monthHeading);
 
+  const progressTrack = document.createElement('div');
+  progressTrack.style.cssText = 'height:5px;background:#e1e9e2;border-radius:8px;overflow:hidden;margin-bottom:9px;';
+  const progressFill = document.createElement('div');
+  progressFill.style.cssText = `height:100%;width:${Math.round(completedThisMonth / monthDates.length * 100)}%;background:linear-gradient(90deg,#1d3b2b,#6c9b76);border-radius:8px;transition:width .25s ease;`;
+  progressTrack.appendChild(progressFill);
+  weekEl.appendChild(progressTrack);
+
   const calendar = document.createElement('div');
-  calendar.style.cssText = 'display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;';
+  calendar.style.cssText = 'display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;';
   ['ඉ','ස','අ','බ','බ්‍ර','සි','සෙ'].forEach(name => {
     const heading = document.createElement('div');
     heading.textContent = name;
-    heading.style.cssText = 'text-align:center;font-size:.62rem;color:#7a8a80;padding:2px 0;font-weight:700;';
+    heading.style.cssText = 'text-align:center;font-size:.59rem;color:#819087;padding:1px 0 3px;font-weight:700;';
     calendar.appendChild(heading);
   });
   const firstWeekday = new Date(year, month, 1).getDay();
   for (let blank = 0; blank < firstWeekday; blank++) {
     const spacer = document.createElement('div');
-    spacer.style.cssText = 'height:25px;';
+    spacer.style.cssText = 'height:24px;';
     calendar.appendChild(spacer);
   }
   monthDates.forEach(date => {
@@ -1348,7 +1355,7 @@ function renderReadingStreak() {
     const cell = document.createElement('div');
     cell.textContent = done ? '✓' : String(date.getDate());
     cell.setAttribute('aria-label', `${date.getDate()} ${done ? 'කියවා ඇත' : 'තවම කියවා නැත'}`);
-    cell.style.cssText = `height:25px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.69rem;font-weight:${done || isToday ? '750' : '500'};background:${done ? '#1d3b2b' : isToday ? '#f5ead4' : 'transparent'};color:${done ? '#ffffff' : isToday ? '#805c22' : '#748278'};border:${isToday ? '1px solid #c39a54' : '1px solid transparent'};box-sizing:border-box;`;
+    cell.style.cssText = `height:24px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:.65rem;font-weight:${done || isToday ? '750' : '500'};background:${done ? '#1d3b2b' : isToday ? '#fff1d5' : '#eaf0eb'};color:${done ? '#ffffff' : isToday ? '#805c22' : '#718078'};border:${isToday ? '1px solid #c39a54' : '1px solid transparent'};box-sizing:border-box;`;
     calendar.appendChild(cell);
   });
   weekEl.appendChild(calendar);

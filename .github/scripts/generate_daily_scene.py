@@ -28,9 +28,8 @@ def todays_verse():
     app = (ROOT / "app.js").read_text(encoding="utf-8")
     if year == 2027 and 1 <= month <= 6:
         raw = (ROOT / f"reading-plan-2027-{month:02d}.js").read_text(encoding="utf-8")
-        match = re.search(r"export default\\s*(\\{.*\\})\\s*;?\\s*$", raw, re.S)
-        if not match: raise RuntimeError("Cannot parse 2027 reading plan")
-        plan = json.loads(match.group(1))
+        payload = raw[raw.index("export default") + len("export default"):].strip().rstrip(";").strip()
+        plan = json.loads(payload)
         item = next((x for x in plan["items"] if int(x["day"]) == day), None)
         if not item: raise RuntimeError("No verse for today's reading-plan date")
         return item["ref"], item.get("title", ""), item.get("text", "")

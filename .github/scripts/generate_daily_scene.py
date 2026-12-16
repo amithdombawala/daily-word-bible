@@ -8,21 +8,20 @@ TODAY = datetime.now(ZoneInfo("Asia/Colombo"))
 year, month, day = TODAY.year, TODAY.month, TODAY.day
 
 def extract_js_array(source, marker):
-    start = source.index(marker) + len(marker)
-    depth, quote, escaped = 1, None, False
-    for i in range(start, len(source)):
-        ch = source[i]
-        if quote:
-            if escaped: escaped = False
-            elif ch == chr(92): escaped = True
-            elif ch == quote: quote = None
-            continue
-        if ch in ("'", '"') or ord(ch) == 96: quote = ch
-        elif ch == "[": depth += 1
-        elif ch == "]":
-            depth -= 1
-            if depth == 0: return json.loads(source[start:i])
-    raise RuntimeError("Could not locate end of verses array")
+    # app.js stores this array as JSON-compatible JavaScript. Use its
+    # explicit top-level terminator so nested related-verse arrays cannot
+    # confuse a hand-written bracket scanner.
+    marker_start = source.index(marker) + len(marker)
+    end = source.find("\\n];", marker_start)
+    if end == -1:
+        raise RuntimeError("Could not locate end of verses array in app.js")
+    payload = source[marker_start:end + 2].strip()
+    try:
+        return json.loads("[" + payload + "]")
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            f"Could not parse daily verses in app.js: {exc}"
+        ) from exc
 
 def todays_verse():
     app = (ROOT / "app.js").read_text(encoding="utf-8")

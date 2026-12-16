@@ -62,5 +62,5 @@ if not isinstance(image_b64, str) or not image_b64: raise RuntimeError("Cloudfla
 image_bytes = base64.b64decode(image_b64)
 if len(image_bytes) < 10000: raise RuntimeError("Generated image looks incomplete")
 (ROOT / "daily-scene.png").write_bytes(image_bytes)
-(ROOT / "daily-scene-meta.json").write_text(json.dumps({"date": TODAY.strftime("%Y-%m-%d"), "reference": ref, "style": "realistic-cinematic-bible-scene", "textOverlay": False}, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+(ROOT / "daily-scene-meta.json").write_text(json.dumps({"date": TODAY.strftime("%Y-%m-%d"), "reference": ref, "style": "realistic-cinematic-bible-scene", "textOverlay": False}, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
 print(f"Generated scene for {TODAY:%Y-%m-%d} — {ref} ({len(image_bytes)} bytes)")

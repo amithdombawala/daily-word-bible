@@ -26,7 +26,7 @@ jobs:
       - name: Generate today's cinematic Bible scene
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_API_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_API_ACCOUNT_ID }}
+          CLOUDFLARE_API_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python .github/scripts/generate_daily_scene.py
       - name: Commit updated daily scene
         run: |

@@ -14,7 +14,7 @@ def extract_js_array(source, marker):
         ch = source[i]
         if quote:
             if escaped: escaped = False
-            elif ch == "\\\\": escaped = True
+            elif ch == chr(92): escaped = True
             elif ch == quote: quote = None
             continue
         if ch in ("'", '"') or ord(ch) == 96: quote = ch

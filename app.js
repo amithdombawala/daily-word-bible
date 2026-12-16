@@ -1672,28 +1672,6 @@ async function enableDailyNotifications() {
 }
 
 document.getElementById('enableNotificationsBtn')?.addEventListener('click', enableDailyNotifications);
-document.getElementById('testLocalNotificationBtn')?.addEventListener('click', async () => {
-  const status = document.getElementById('notificationStatus');
-  const setStatus = message => { if (status) status.textContent = message; };
-  try {
-    if (!('Notification' in window) || Notification.permission !== 'granted') {
-      throw new Error('Phone notification permission එක Allow කර නැත.');
-    }
-    const registration = await navigator.serviceWorker.ready;
-    if (!registration.active) throw new Error('Service Worker එක සක්‍රිය නැත.');
-    await registration.showNotification('Daily Word · Phone Test', {
-      body: 'මෙය phone එකේ notification පෙන්වීම පරීක්ෂා කරන පණිවිඩයකි.',
-      icon: './icon-192.png',
-      badge: './icon-192.png',
-      tag: 'daily-word-local-phone-test',
-      data: { url: './' }
-    });
-    setStatus('Local test එක Service Worker වෙත යැව්වා. Phone notification tray එක පරීක්ෂා කරන්න.');
-  } catch (error) {
-    console.error('Local notification test failed:', error);
-    setStatus('Local test අසාර්ථකයි: ' + (error?.message || 'නොදන්නා දෝෂයක්'));
-  }
-});
 
 
 let foregroundNotificationListenerAttached = false;

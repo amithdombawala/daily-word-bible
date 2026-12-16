@@ -23,7 +23,7 @@ try {
 }
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v57';
+const STATIC_CACHE = 'dailyword-offline-v58';
 const APP_SHELL = [
   './',
   './index.html',

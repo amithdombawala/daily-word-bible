@@ -34,7 +34,7 @@ const entries = snapshot.docs
 console.log(`Found ${entries.length} notification token(s).`);
 entries.forEach((entry, index) => {
   const info = entry.deviceInfo || {};
-  console.log(`Token ${index + 1}: standalone=${info.standalone ?? 'unknown'}, platform=${info.platform || 'unknown'}, scope=${entry.serviceWorkerScope || 'unknown'}`);
+  console.log(`Token ${index + 1}: standalone=${info.standalone ?? 'unknown'}, platform=${info.platform || 'unknown'}, userAgent=${info.userAgent || 'unknown'}, scope=${entry.serviceWorkerScope || 'unknown'}`);
 });
 
 for (let start = 0; start < entries.length; start += 500) {
@@ -47,6 +47,7 @@ for (let start = 0; start < entries.length; start += 500) {
     },
     data: { url: appUrl },
     webpush: {
+      headers: { Urgency: "high", TTL: "86400" },
       fcmOptions: { link: appUrl },
       notification: {
         icon: `${appUrl}icon-192.png`,

@@ -1357,7 +1357,7 @@ function renderReadingStreak() {
     const done = dateSet.has(key);
     const isToday = key === todayKey;
     const cell = document.createElement('div');
-    cell.textContent = done && !isToday ? '✓' : String(date.getDate());
+    cell.textContent = String(date.getDate());
     cell.setAttribute('aria-label', `${date.getDate()} ${isToday ? 'අද' : ''} ${done ? 'කියවා ඇත' : 'තවම කියවා නැත'}`.trim());
     cell.style.cssText = `height:26px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.67rem;font-weight:${isToday ? '900' : done ? '750' : '500'};background:${isToday ? 'linear-gradient(145deg,#d7ad59,#b88732)' : done ? '#1d3b2b' : '#eaf0eb'};color:${isToday || done ? '#ffffff' : '#718078'};border:${isToday ? '2px solid #8b6428' : '1px solid transparent'};box-shadow:${isToday ? '0 0 0 2px rgba(195,154,84,.22),0 2px 5px rgba(70,52,20,.18)' : 'none'};box-sizing:border-box;`;
     calendar.appendChild(cell);

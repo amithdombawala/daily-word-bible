@@ -1308,23 +1308,50 @@ function renderReadingStreak() {
   currentEl.textContent = String(current);
   bestEl.textContent = String(best);
 
-  const dayNames = ['ඉ', 'ස', 'අ', 'බ', 'බ්‍ර', 'සි', 'සෙ'];
+  // Compact full-month calendar: one small mark for every day of this month.
   weekEl.innerHTML = '';
-  for (let offset = 6; offset >= 0; offset--) {
-    const date = shiftLocalDate(new Date(), -offset);
+  weekEl.style.cssText = 'display:block;margin:10px 0 14px;';
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const monthDates = Array.from({ length: new Date(year, month + 1, 0).getDate() }, (_, i) => new Date(year, month, i + 1));
+  const completedThisMonth = monthDates.filter(date => dateSet.has(getLocalDateKey(date))).length;
+  const monthHeading = document.createElement('div');
+  monthHeading.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:#52695c;';
+  const monthName = document.createElement('strong');
+  monthName.textContent = now.toLocaleDateString('si-LK', { month: 'long', year: 'numeric' });
+  monthName.style.cssText = 'font-size:.84rem;color:#1d3b2b;font-weight:750;';
+  const monthCount = document.createElement('span');
+  monthCount.textContent = `${completedThisMonth}/${monthDates.length} දින`;
+  monthCount.style.cssText = 'font-weight:700;';
+  monthHeading.append(monthName, monthCount);
+  weekEl.appendChild(monthHeading);
+
+  const calendar = document.createElement('div');
+  calendar.style.cssText = 'display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;';
+  ['ඉ','ස','අ','බ','බ්‍ර','සි','සෙ'].forEach(name => {
+    const heading = document.createElement('div');
+    heading.textContent = name;
+    heading.style.cssText = 'text-align:center;font-size:.62rem;color:#7a8a80;padding:2px 0;font-weight:700;';
+    calendar.appendChild(heading);
+  });
+  const firstWeekday = new Date(year, month, 1).getDay();
+  for (let blank = 0; blank < firstWeekday; blank++) {
+    const spacer = document.createElement('div');
+    spacer.style.cssText = 'height:25px;';
+    calendar.appendChild(spacer);
+  }
+  monthDates.forEach(date => {
     const key = getLocalDateKey(date);
     const done = dateSet.has(key);
-    const item = document.createElement('div');
-    item.style.cssText = 'flex:1;min-width:0;text-align:center;';
-    const circle = document.createElement('div');
-    circle.textContent = done ? '✓' : '·';
-    circle.style.cssText = `width:30px;height:30px;margin:0 auto 4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:${done ? '#1d3b2b' : '#e8eee9'};color:${done ? '#ffffff' : '#819187'};`;
-    const label = document.createElement('span');
-    label.textContent = dayNames[date.getDay()];
-    label.style.cssText = 'font-size:0.72rem;color:#52695c;';
-    item.append(circle, label);
-    weekEl.appendChild(item);
-  }
+    const isToday = key === todayKey;
+    const cell = document.createElement('div');
+    cell.textContent = done ? '✓' : String(date.getDate());
+    cell.setAttribute('aria-label', `${date.getDate()} ${done ? 'කියවා ඇත' : 'තවම කියවා නැත'}`);
+    cell.style.cssText = `height:25px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.69rem;font-weight:${done || isToday ? '750' : '500'};background:${done ? '#1d3b2b' : isToday ? '#f5ead4' : 'transparent'};color:${done ? '#ffffff' : isToday ? '#805c22' : '#748278'};border:${isToday ? '1px solid #c39a54' : '1px solid transparent'};box-sizing:border-box;`;
+    calendar.appendChild(cell);
+  });
+  weekEl.appendChild(calendar);
 
   const completedToday = dateSet.has(todayKey);
   button.disabled = completedToday;

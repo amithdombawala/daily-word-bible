@@ -44,12 +44,16 @@ def todays_verse():
 
 ref, summary, verse_text = todays_verse()
 prompt = (
- "Photorealistic cinematic biblical-era scene faithfully visualizing the central event or message of this Bible passage. "
- f"Passage: {ref}. Context: {summary or verse_text[:900]}. "
+ "Create a clean, photorealistic, cinematic biblical-era photograph that visually depicts the central event or message of this Bible passage. "
+ f"Biblical reference for visual context only: {ref}. Scene context: {summary or verse_text[:900]}. "
  "Historically plausible ancient Near Eastern setting, authentic period clothing and architecture, "
  "natural human expressions, reverent dramatic cinematic lighting, rich realistic textures, wide landscape composition. "
- "Show the actual biblical event or a clear visual metaphor grounded in the passage. "
- "Absolutely no text, letters, words, captions, typography, watermark or logos."
+ "The image must look like a real film still, with the biblical scene filling the entire frame. "
+ "Keep every surface completely free of markings. Do not render ANY writing or graphic elements: "
+ "no text, no letters, no words, no numbers or digits, no dates, no verse references, no captions, "
+ "no subtitles, no typography, no signs, no labels, no signatures, no stamps, no symbols, no logos, "
+ "no watermarks, no borders, and no UI. In particular, do not include stray numerals such as 21. "
+ "Only the photographic biblical scene, with no overlays or added elements."
 )
 account, token = os.environ["CLOUDFLARE_API_ACCOUNT_ID"], os.environ["CLOUDFLARE_API_TOKEN"]
 url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/@cf/black-forest-labs/flux-1-schnell"

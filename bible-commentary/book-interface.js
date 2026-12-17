@@ -47,9 +47,10 @@
       button.innerHTML = '<span class="book-card-name"></span><span class="book-card-en"></span><span class="book-card-meta"></span>';
       button.querySelector(".book-card-name").textContent = sinhala;
       button.querySelector(".book-card-en").textContent = english;
-      button.querySelector(".book-card-meta").textContent = available ? chapters + " පරිච්ඡේද" : chapters + " පරිච්ඡේද · ඉක්මනින්";
-      button.disabled = !available;
-      if (available) {
+      const bookReady = available || !!studies[slug + "-1"];
+      button.querySelector(".book-card-meta").textContent = bookReady ? chapters + " පරිච්ඡේද" : chapters + " පරිච්ඡේද · ඉක්මනින්";
+      button.disabled = !bookReady;
+      if (bookReady) {
         button.addEventListener("click", () => {
           bookSelect.value = slug;
           updateChapterOptions();

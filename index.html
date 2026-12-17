@@ -236,7 +236,54 @@
     #dailyWordLaunchScreen .launch-rule { width:42px;height:2px;border-radius:2px;background:#c39a54;margin-top:2px; }
     @media (prefers-reduced-motion:reduce) { #dailyWordLaunchScreen { transition:none; } }
 
-  </style>
+  
+    /* Dark theme coverage for Reading Streak, Related Verses and Monthly Journal */
+    body[data-theme="dark"] #readingStreakSection,
+    body[data-theme="dark"] #monthlyJournalSection,
+    body[data-theme="dark"] main > section:has(#related) {
+      background:#1b2921 !important;
+      color:#e5eee8 !important;
+      border-color:#34483b !important;
+    }
+    body[data-theme="dark"] #readingStreakSection h2,
+    body[data-theme="dark"] #readingStreakSection p,
+    body[data-theme="dark"] #readingStreakSection div,
+    body[data-theme="dark"] #monthlyJournalSection h2,
+    body[data-theme="dark"] #monthlyJournalSection h3,
+    body[data-theme="dark"] #monthlyJournalSection p,
+    body[data-theme="dark"] #monthlyJournalSection label,
+    body[data-theme="dark"] #monthlyJournalSection span,
+    body[data-theme="dark"] #monthlyJournalSection div,
+    body[data-theme="dark"] main > section:has(#related) h2,
+    body[data-theme="dark"] main > section:has(#related) p,
+    body[data-theme="dark"] #related,
+    body[data-theme="dark"] #related * {
+      color:#dce8e0 !important;
+    }
+    body[data-theme="dark"] #readingStreakSection [style*="background"],
+    body[data-theme="dark"] #monthlyJournalSection [style*="background"],
+    body[data-theme="dark"] main > section:has(#related) [style*="background"],
+    body[data-theme="dark"] #related .related-verse-button {
+      background:#26382d !important;
+      border-color:#526b5a !important;
+      color:#f0f6f1 !important;
+    }
+    body[data-theme="dark"] #monthlyJournalSection input,
+    body[data-theme="dark"] #monthlyJournalSection textarea,
+    body[data-theme="dark"] #journalMonth {
+      background:#111d16 !important;
+      color:#edf5ef !important;
+      border-color:#526b5a !important;
+      color-scheme:dark;
+    }
+    body[data-theme="dark"] #monthlyJournalSection article,
+    body[data-theme="dark"] #monthlyJournalEntries > div {
+      background:#202f25 !important;
+      color:#e5eee8 !important;
+      border-color:#405747 !important;
+    }
+
+</style>
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">
 

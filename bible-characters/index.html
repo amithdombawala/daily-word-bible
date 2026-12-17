@@ -25,7 +25,7 @@
 <main class="wrap"><section id="daily-character-app" class="daily-app">
   <div class="daily-heading"><span class="daily-kicker">DAILY WORD · DAILY BIBLE CHARACTER</span><h2>දිනපතා බයිබල් චරිතය</h2><p>සෑම දිනකම අලුත් චරිතයක් · සම්පූර්ණ බයිබල් අධ්‍යයනය</p><div id="daily-date" class="daily-date">අද දින අධ්‍යයනය පූරණය වෙමින්...</div></div>
   <div id="daily-study" class="daily-study"></div>
-  <section class="archive-panel"><div class="archive-title"><div><span class="daily-kicker">SAVED HISTORY</span><h2>පැරණි චරිත එකතුව</h2><p>දින අනුව සුරැකි සියලුම අධ්‍යයන නැවත කියවන්න.</p></div><span id="archive-count" class="archive-count">0</span></div><div id="character-archive" class="archive-list">එකතුව පූරණය වෙමින්...</div></section>
+  <section class="archive-panel"><div class="archive-title"><div><span class="daily-kicker">SAVED HISTORY</span><h2>පැරණි චරිත එකතුව</h2><p>දින අනුව සුරැකි සියලුම අධ්‍යයන නැවත කියවන්න.</p></div></div><div id="character-archive" class="archive-list">එකතුව පූරණය වෙමින්...</div></section>
   <p class="archive-note">මෙම දෛනික අධ්‍යයන සියලුම Daily Word සාමාජිකයන්ට එකසේ පෙන්වයි. පැරණි දිනවල අධ්‍යයනද මෙහි සුරැකේ.</p>
 </section>
 <section class="hero"><div class="tag">පළමු අධ්‍යයනය · CHARACTER STUDY 01</div><h2>දාවිත් රජු</h2><p>එඬේරෙකුගේ ජීවිතයෙන් ඊශ්‍රායෙල් රජකම දක්වා — ඇදහිල්ල, ධෛර්යය, අසාර්ථකත්වය, පසුතැවිල්ල සහ දෙවියන්වහන්සේ කෙරෙහි විශ්වාසය පිළිබඳ බයිබල් අධ්‍යයනයක්.</p><div class="meta"><span class="chip">පියා: යෙස්සේ</span><span class="chip">ගෝත්‍රය: යූදා</span><span class="chip">රාජ්‍ය කාලය: අවුරුදු 40</span><span class="chip">ප්‍රධාන යොමු: 1–2 සාමුවෙල්</span></div></section>
@@ -69,7 +69,7 @@
   const current=byId[today.characterId];if(!current)throw new Error('අද දින චරිතය හමු නොවීය');
   document.getElementById('daily-date').textContent='අද දින · '+dateLabel(today.date);document.getElementById('daily-date').dataset.date=today.date;
   renderStudy(today.characterId);
-  const sorted=[...history].reverse();document.getElementById('archive-count').textContent=sorted.length+' දින';
+  const sorted=[...history].reverse();
   document.getElementById('character-archive').innerHTML=sorted.map((entry,i)=>{const c=byId[entry.characterId];if(!c)return '';return '<button class="archive-entry" type="button" data-id="'+esc(entry.characterId)+'" data-date="'+esc(entry.date)+'"><strong>'+esc(c.name)+'</strong><small>'+esc(dateLabel(entry.date))+' · '+(entry.cycle?'චක්‍රය '+entry.cycle:'')+'</small></button>'}).join('');
   document.getElementById('character-archive').addEventListener('click',e=>{const b=e.target.closest('.archive-entry');if(!b)return;const c=byId[b.dataset.id];if(!c)return;document.getElementById('daily-date').textContent='සුරැකි අධ්‍යයනය · '+dateLabel(b.dataset.date);document.getElementById('daily-date').dataset.date=b.dataset.date;renderStudy(b.dataset.id);});
  }catch(err){document.getElementById('daily-study').innerHTML='<p class="daily-loading">දෛනික අධ්‍යයනය පූරණය කිරීමේ ගැටලුවක් ඇතිවිය. පිටුව නැවත Refresh කරන්න.</p>';console.error(err);}

@@ -981,6 +981,56 @@
     </section>
   </div>
 
+
+  <script>
+    // Keep the generated daily Bible scene in sync after the 00:05 Sri Lanka
+    // generation job, even when the app was already open at midnight.
+    (() => {
+      const image = document.getElementById('dailySceneImage');
+      if (!image) return;
+      const sriLankaDate = () => new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Colombo', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+      const sriLankaParts = () => {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).formatToParts(new Date());
+        return Object.fromEntries(parts.filter(p => p.type !== 'literal').map(p => [p.type, Number(p.value)]));
+      };
+      const refreshScene = () => {
+        const today = sriLankaDate();
+        image.style.display = 'block';
+        image.src = './daily-scene.png?refresh=' + encodeURIComponent(today + '-' + Date.now());
+        image.dataset.refreshedDate = today;
+      };
+      const refreshIfReady = () => {
+        const time = sriLankaParts();
+        const today = sriLankaDate();
+        if ((time.hour > 0 || time.minute >= 7) && image.dataset.refreshedDate !== today) refreshScene();
+      };
+      refreshScene();
+      const scheduleNextRefresh = () => {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+        }).formatToParts(now);
+        const values = Object.fromEntries(parts.filter(p => p.type !== 'literal').map(p => [p.type, Number(p.value)]));
+        const elapsed = values.hour * 3600000 + values.minute * 60000 + values.second * 1000;
+        const target = 7 * 60000;
+        const delay = elapsed < target ? target - elapsed : 86400000 - elapsed + target;
+        setTimeout(() => {
+          refreshScene();
+          scheduleNextRefresh();
+        }, delay + 1500);
+      };
+      scheduleNextRefresh();
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refreshIfReady();
+      });
+      window.addEventListener('focus', refreshIfReady);
+    })();
+  </script>
+
 </body>
 </html>
 

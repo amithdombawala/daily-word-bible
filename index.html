@@ -1006,7 +1006,7 @@
       const refreshIfReady = () => {
         const time = sriLankaParts();
         const today = sriLankaDate();
-        if ((time.hour > 0 || time.minute >= 7) && image.dataset.refreshedDate !== today) refreshScene();
+        if ((time.hour > 0 || time.minute >= 5) && image.dataset.refreshedDate !== today) refreshScene();
       };
       refreshScene();
       const scheduleNextRefresh = () => {
@@ -1016,7 +1016,7 @@
         }).formatToParts(now);
         const values = Object.fromEntries(parts.filter(p => p.type !== 'literal').map(p => [p.type, Number(p.value)]));
         const elapsed = values.hour * 3600000 + values.minute * 60000 + values.second * 1000;
-        const target = 7 * 60000;
+        const target = 5 * 60000;
         const delay = elapsed < target ? target - elapsed : 86400000 - elapsed + target;
         setTimeout(() => {
           refreshScene();

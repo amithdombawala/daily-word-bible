@@ -5,6 +5,10 @@ on:
     # 18:31 UTC = 00:01 Sri Lanka time
     - cron: "31 18 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/scripts/generate_daily_scene.py"
+      - ".github/workflows/daily-bible-scene.yml"
 
 permissions:
   contents: write

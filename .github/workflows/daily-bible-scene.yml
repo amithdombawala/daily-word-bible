@@ -2,8 +2,8 @@ name: Daily Word Bible Scene
 
 on:
   schedule:
-    # 18:35 UTC = 00:05 Sri Lanka time
-    - cron: "35 18 * * *"
+    # 18:31 UTC = 00:01 Sri Lanka time
+    - cron: "31 18 * * *"
   workflow_dispatch:
 
 permissions:

@@ -36,9 +36,12 @@ footer{text-align:center;color:#77857b;font-size:.78rem;padding:20px}
 .book-card-soon .book-card-meta{color:#8a6a35}
 .testament-note{font-size:.84rem;color:#69756b;margin:0 0 12px}
 #book{display:none}
-.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:7px;margin:10px 0 14px;padding:10px;background:#edf2e9;border:1px solid #dce5d9;border-radius:12px}
+.controls{grid-template-columns:minmax(0,1fr) minmax(118px,.72fr) auto;align-items:center;gap:6px;margin:7px 0 10px;padding:7px;background:#edf2e9;border:1px solid #dce5d9;border-radius:10px}
+.controls select{height:42px;min-width:0;padding:7px 9px;font-size:.88rem;border-radius:8px}
+.controls #chapter{font-weight:800;color:#20382e;background:#fff;border:2px solid #9caf9b;padding-right:5px}
+.controls button{height:42px;padding:7px 12px;font-size:.86rem;white-space:nowrap;border-radius:8px}
 @media(max-width:850px){.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.testament-section{padding:13px;margin:18px 0}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.book-card{padding:10px}.book-card-name{font-size:.88rem}.testament-heading h3{font-size:1.2rem}.testament-heading p{font-size:.78rem}}
+@media(max-width:600px){.testament-section{padding:13px;margin:18px 0}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.book-card{padding:10px}.book-card-name{font-size:.88rem}.testament-heading h3{font-size:1.2rem}.testament-heading p{font-size:.78rem}.controls{grid-template-columns:minmax(0,1fr) minmax(112px,.78fr) auto;gap:5px;padding:6px;margin:6px 0 9px}.controls select{height:44px;font-size:.82rem;padding:6px}.controls button{height:44px;padding:6px 8px;font-size:.78rem;white-space:normal;line-height:1.25}}
 </style>
 </head>
 <body>

@@ -303,6 +303,22 @@
     }
 
 </style>
+
+  <style>
+    /* Dark mode: make today's verse unmistakable in the daily verse list. */
+    body[data-theme="dark"] #decemberList .dec-verse-button {
+      background:#26382d !important;
+      color:#e8f1ea !important;
+      border:1px solid #526b5a !important;
+    }
+    body[data-theme="dark"] #decemberList .dec-verse-button[style*="#1d3b2b"] {
+      background:linear-gradient(145deg,#e3bd70,#b88732) !important;
+      color:#182b20 !important;
+      border:2px solid #f0d39e !important;
+      font-weight:800 !important;
+      box-shadow:0 0 0 2px rgba(195,154,84,.22),0 3px 8px rgba(0,0,0,.28) !important;
+    }
+  </style>
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">
 

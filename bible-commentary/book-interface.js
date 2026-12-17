@@ -56,9 +56,10 @@
           bookSelect.value = slug;
           updateChapterOptions();
           chapterSelect.value = "1";
-          document.getElementById("openStudy").click();
           document.querySelectorAll(".book-card").forEach(card => card.classList.remove("book-card-active"));
           button.classList.add("book-card-active");
+          const controls = document.querySelector(".controls");
+          if (controls) controls.scrollIntoView({ behavior: "smooth", block: "center" });
         });
       }
       target.appendChild(button);
@@ -66,4 +67,26 @@
   }
   addBookCards(oldGrid, oldBooks, true);
   addBookCards(newGrid, newBooks, false);
+
+  // Keep book/chapter controls reachable while browsing long book lists.
+  const navigationStyle = document.createElement("style");
+  navigationStyle.textContent = `
+    .controls{position:sticky;top:8px;z-index:30;box-shadow:0 5px 16px #20382e20}
+    #backToTop{position:fixed;right:18px;bottom:20px;z-index:1000;width:48px;height:48px;border:0;border-radius:50%;background:#20382e;color:#fff8e8;font-size:25px;font-weight:800;box-shadow:0 5px 18px #14291e55;cursor:pointer;display:none;align-items:center;justify-content:center}
+    #backToTop.visible{display:flex}
+    #backToTop:focus-visible{outline:3px solid #c39a54;outline-offset:3px}
+    @media(max-width:600px){#backToTop{right:14px;bottom:16px;width:46px;height:46px}}
+  `;
+  document.head.appendChild(navigationStyle);
+  const backToTop = document.createElement("button");
+  backToTop.id = "backToTop";
+  backToTop.type = "button";
+  backToTop.setAttribute("aria-label", "පිටුවේ ඉහළට යන්න");
+  backToTop.title = "ඉහළට යන්න";
+  backToTop.textContent = "↑";
+  document.body.appendChild(backToTop);
+  const updateBackToTop = () => backToTop.classList.toggle("visible", window.scrollY > 350);
+  window.addEventListener("scroll", updateBackToTop, { passive: true });
+  updateBackToTop();
+  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 })();

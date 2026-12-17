@@ -260,7 +260,26 @@
     body[data-theme="dark"] #related * {
       color:#dce8e0 !important;
     }
-    body[data-theme="dark"] #readingStreakSection [style*="background"],
+    /* Preserve clear visual distinction between read and unread calendar days. */
+    body[data-theme="dark"] #readingStreakWeek {
+      background:#17251d !important;
+      border-color:#405747 !important;
+    }
+    body[data-theme="dark"] #readingStreakWeek [aria-label*="කියවා ඇත"] {
+      background:#286044 !important;
+      color:#ffffff !important;
+      border:1px solid #6eaa82 !important;
+    }
+    body[data-theme="dark"] #readingStreakWeek [aria-label*="තවම කියවා නැත"] {
+      background:#303b34 !important;
+      color:#dce8e0 !important;
+      border:1px solid #46564b !important;
+    }
+    body[data-theme="dark"] #readingStreakWeek [aria-label*="අද"] {
+      background:linear-gradient(145deg,#e3bd70,#b88732) !important;
+      color:#182b20 !important;
+      border:2px solid #f0d39e !important;
+    }
     body[data-theme="dark"] #monthlyJournalSection [style*="background"],
     body[data-theme="dark"] main > section:has(#related) [style*="background"],
     body[data-theme="dark"] #related .related-verse-button {

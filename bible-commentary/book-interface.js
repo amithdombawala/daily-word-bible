@@ -1,0 +1,67 @@
+(() => {
+  const oldBooks = [
+    ["genesis","උත්පත්ති","Genesis",50],["exodus","නික්මයාම","Exodus",40],
+    ["leviticus","ලෙවී කථාව","Leviticus",27],["numbers","ගණන් කථාව","Numbers",36],
+    ["deuteronomy","ද්විතීය කථාව","Deuteronomy",34],["joshua","යෝෂුවා","Joshua",24],
+    ["judges","විනිශ්චයකාරයෝ","Judges",21],["ruth","රූත්","Ruth",4],
+    ["1samuel","1 සාමුවෙල්","1 Samuel",31],["2samuel","2 සාමුවෙල්","2 Samuel",24],
+    ["1kings","1 රාජාවලිය","1 Kings",22],["2kings","2 රාජාවලිය","2 Kings",25],
+    ["1chronicles","1 ලේකම්","1 Chronicles",29],["2chronicles","2 ලේකම්","2 Chronicles",36],
+    ["ezra","එස්රා","Ezra",10],["nehemiah","නෙහෙමියා","Nehemiah",13],
+    ["esther","එස්තර්","Esther",10],["job","යෝබ්","Job",42],
+    ["psalms","ගීතාවලිය","Psalms",150],["proverbs","හිතෝපදේශ","Proverbs",31],
+    ["ecclesiastes","දේශනාකාරයා","Ecclesiastes",12],["songofsongs","සලමොන්ගේ ගීතිකාව","Song of Songs",8],
+    ["isaiah","යෙසායා","Isaiah",66],["jeremiah","යෙරෙමියා","Jeremiah",52],
+    ["lamentations","විලාප ගී","Lamentations",5],["ezekiel","එසකියෙල්","Ezekiel",48],
+    ["daniel","දානියෙල්","Daniel",12],["hosea","හොෂෙයා","Hosea",14],
+    ["joel","යෝවෙල්","Joel",3],["amos","ආමොස්","Amos",9],
+    ["obadiah","ඔබදියා","Obadiah",1],["jonah","යෝනා","Jonah",4],
+    ["micah","මීකා","Micah",7],["nahum","නාහුම්","Nahum",3],
+    ["habakkuk","හබක්කුක්","Habakkuk",3],["zephaniah","ශෙපනියා","Zephaniah",3],
+    ["haggai","හග්ගයි","Haggai",2],["zechariah","සෙකරියා","Zechariah",14],
+    ["malachi","මලාකි","Malachi",4]
+  ];
+  const newBooks = [
+    ["matthew","මතෙව්","Matthew",28],["mark","මාර්ක්","Mark",16],
+    ["luke","ලූක්","Luke",24],["john","යොහන්","John",21],
+    ["acts","ක්‍රියා","Acts",28],["romans","රෝම","Romans",16],
+    ["1corinthians","1 කොරින්ති","1 Corinthians",16],["2corinthians","2 කොරින්ති","2 Corinthians",13],
+    ["galatians","ගලාති","Galatians",6],["ephesians","එපීස","Ephesians",6],
+    ["philippians","පිලිප්පි","Philippians",4],["colossians","කොලොස්සි","Colossians",4],
+    ["1thessalonians","1 තෙසලෝනික","1 Thessalonians",5],["2thessalonians","2 තෙසලෝනික","2 Thessalonians",3],
+    ["1timothy","1 තිමෝති","1 Timothy",6],["2timothy","2 තිමෝති","2 Timothy",4],
+    ["titus","තීතස්","Titus",3],["philemon","පිලෙමොන්","Philemon",1],
+    ["hebrews","හෙබ්‍රෙව්","Hebrews",13],["james","යාකොබ්","James",5],
+    ["1peter","1 පේතෘස්","1 Peter",5],["2peter","2 පේතෘස්","2 Peter",3],
+    ["1john","1 යොහන්","1 John",5],["2john","2 යොහන්","2 John",1],
+    ["3john","3 යොහන්","3 John",1],["jude","යූද්","Jude",1],
+    ["revelation","එළිදරව්","Revelation",22]
+  ];
+  const oldGrid = document.getElementById("oldTestamentBooks");
+  const newGrid = document.getElementById("newTestamentBooks");
+  function addBookCards(target, books, available) {
+    books.forEach(([slug, sinhala, english, chapters]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "book-card" + (available ? "" : " book-card-soon");
+      button.innerHTML = '<span class="book-card-name"></span><span class="book-card-en"></span><span class="book-card-meta"></span>';
+      button.querySelector(".book-card-name").textContent = sinhala;
+      button.querySelector(".book-card-en").textContent = english;
+      button.querySelector(".book-card-meta").textContent = available ? chapters + " පරිච්ඡේද" : chapters + " පරිච්ඡේද · ඉක්මනින්";
+      button.disabled = !available;
+      if (available) {
+        button.addEventListener("click", () => {
+          bookSelect.value = slug;
+          updateChapterOptions();
+          chapterSelect.value = "1";
+          document.getElementById("openStudy").click();
+          document.querySelectorAll(".book-card").forEach(card => card.classList.remove("book-card-active"));
+          button.classList.add("book-card-active");
+        });
+      }
+      target.appendChild(button);
+    });
+  }
+  addBookCards(oldGrid, oldBooks, true);
+  addBookCards(newGrid, newBooks, false);
+})();

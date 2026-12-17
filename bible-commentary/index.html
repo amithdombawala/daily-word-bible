@@ -17,14 +17,15 @@ footer{text-align:center;color:#77857b;font-size:.78rem;padding:20px}
 @media(max-width:600px){.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1}.grid{grid-template-columns:1fr}.intro,.study{padding:15px}}
 
 /* Testament book browser */
-.testament-section{margin:12px 0 14px;padding:13px;background:#fffefa;border:1px solid #e5e2d6;border-radius:15px;box-shadow:0 5px 18px #20382e0b}
+.testament-browser{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin:8px 0 14px}
+.testament-section{min-width:0;margin:0;padding:11px;background:#fffefa;border:1px solid #e5e2d6;border-radius:13px;box-shadow:0 5px 18px #20382e0b}
 .testament-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
 .testament-heading h3{margin:3px 0 2px;color:var(--green);font-size:1.35rem}
 .testament-heading p{margin:0;color:#68756b;font-size:.86rem}
 .testament-kicker{font-size:.68rem;letter-spacing:2px;font-weight:800;color:#a47735}
 .testament-count{flex-shrink:0;background:#edf2e9;color:#315b40;padding:7px 11px;border-radius:999px;font-size:.78rem;font-weight:800}
-.book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.book-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;min-width:0;padding:12px 13px;border:1px solid #d8e2d7;border-radius:11px;background:#ffffff;color:#20382e;font:inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;box-shadow:0 2px 7px #20382e0a}
+.book-grid{display:grid;grid-template-columns:1fr;gap:6px}
+.book-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;min-width:0;padding:8px 10px;border:1px solid #d8e2d7;border-radius:11px;background:#ffffff;color:#20382e;font:inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;box-shadow:0 2px 7px #20382e0a}
 .book-card:not(:disabled):hover{background:#f3f8f2;border-color:#78977b;transform:translateY(-1px)}
 .book-card-active{border-color:#b58b45!important;background:#fff8e9!important;box-shadow:inset 0 0 0 1px #b58b45}
 .book-card-name{font-weight:800;font-size:.94rem;color:#20382e}
@@ -40,8 +41,8 @@ footer{text-align:center;color:#77857b;font-size:.78rem;padding:20px}
 .controls select{height:42px;min-width:0;padding:7px 9px;font-size:.88rem;border-radius:8px}
 .controls #chapter{font-weight:800;color:#20382e;background:#fff;border:2px solid #9caf9b;padding-right:5px}
 .controls button{height:42px;padding:7px 12px;font-size:.86rem;white-space:nowrap;border-radius:8px}
-@media(max-width:850px){.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.testament-section{padding:13px;margin:18px 0}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.book-card{padding:10px}.book-card-name{font-size:.88rem}.testament-heading h3{font-size:1.2rem}.testament-heading p{font-size:.78rem}.controls{grid-template-columns:minmax(0,1fr) minmax(112px,.78fr) auto;gap:5px;padding:6px;margin:6px 0 9px}.controls select{height:44px;font-size:.82rem;padding:6px}.controls button{height:44px;padding:6px 8px;font-size:.78rem;white-space:normal;line-height:1.25}}
+@media(max-width:760px){.testament-browser{grid-template-columns:1fr;gap:10px}}
+@media(max-width:600px){.testament-section{padding:11px;margin:0}.book-grid{grid-template-columns:1fr;gap:6px}.book-card{padding:8px 10px}.book-card-name{font-size:.88rem}.testament-heading h3{font-size:1.2rem}.testament-heading p{font-size:.78rem}.controls{grid-template-columns:minmax(0,1fr) minmax(112px,.78fr) auto;gap:5px;padding:6px;margin:6px 0 9px}.controls select{height:44px;font-size:.82rem;padding:6px}.controls button{height:44px;padding:6px 8px;font-size:.78rem;white-space:normal;line-height:1.25}}
 </style>
 </head>
 <body>
@@ -96,6 +97,7 @@ footer{text-align:center;color:#77857b;font-size:.78rem;padding:20px}
 <option value="revelation">එළිදරව් · Revelation</option>
 </optgroup>
 </select><select id="chapter" aria-label="පරිච්ඡේදය"><option value="1">පරිච්ඡේදය 1</option><option value="2">පරිච්ඡේදය 2</option><option value="3">පරිච්ඡේදය 3</option><option value="4">පරිච්ඡේදය 4</option><option value="5">පරිච්ඡේදය 5</option><option value="6">පරිච්ඡේදය 6</option><option value="7">පරිච්ඡේදය 7</option><option value="8">පරිච්ඡේදය 8</option><option value="9">පරිච්ඡේදය 9</option><option value="10">පරිච්ඡේදය 10</option><option value="11">පරිච්ඡේදය 11</option><option value="12">පරිච්ඡේදය 12</option><option value="13">පරිච්ඡේදය 13</option><option value="14">පරිච්ඡේදය 14</option><option value="15">පරිච්ඡේදය 15</option><option value="16">පරිච්ඡේදය 16</option><option value="17">පරිච්ඡේදය 17</option><option value="18">පරිච්ඡේදය 18</option><option value="19">පරිච්ඡේදය 19</option><option value="20">පරිච්ඡේදය 20</option><option value="21">පරිච්ඡේදය 21</option><option value="22">පරිච්ඡේදය 22</option><option value="23">පරිච්ඡේදය 23</option><option value="24">පරිච්ඡේදය 24</option><option value="25">පරිච්ඡේදය 25</option><option value="26">පරිච්ඡේදය 26</option><option value="27">පරිච්ඡේදය 27</option><option value="28">පරිච්ඡේදය 28</option><option value="29">පරිච්ඡේදය 29</option><option value="30">පරිච්ඡේදය 30</option><option value="31">පරිච්ඡේදය 31</option><option value="32">පරිච්ඡේදය 32</option><option value="33">පරිච්ඡේදය 33</option><option value="34">පරිච්ඡේදය 34</option><option value="35">පරිච්ඡේදය 35</option><option value="36">පරිච්ඡේදය 36</option><option value="37">පරිච්ඡේදය 37</option><option value="38">පරිච්ඡේදය 38</option><option value="39">පරිච්ඡේදය 39</option><option value="40">පරිච්ඡේදය 40</option><option value="41">පරිච්ඡේදය 41</option><option value="42">පරිච්ඡේදය 42</option><option value="43">පරිච්ඡේදය 43</option><option value="44">පරිච්ඡේදය 44</option><option value="45">පරිච්ඡේදය 45</option><option value="46">පරිච්ඡේදය 46</option><option value="47">පරිච්ඡේදය 47</option><option value="48">පරිච්ඡේදය 48</option><option value="49">පරිච්ඡේදය 49</option><option value="50">පරිච්ඡේදය 50</option></select><button id="openStudy" type="button">අධ්‍යයනය බලන්න</button></div>
+<div class="testament-browser">
 <div class="testament-section">
   <div class="testament-heading"><div><span class="testament-kicker">OLD TESTAMENT</span><h3>පරණ ගිවිසුම</h3><p>පොත් 39 · මැවීමේ සිට අනාගතවක්තෘවරුන් දක්වා</p></div><span class="testament-count">39 පොත්</span></div>
   <div id="oldTestamentBooks" class="book-grid" aria-label="පරණ ගිවිසුමේ පොත්"></div>
@@ -104,7 +106,8 @@ footer{text-align:center;color:#77857b;font-size:.78rem;padding:20px}
   <div class="testament-heading"><div><span class="testament-kicker">NEW TESTAMENT</span><h3>අලුත් ගිවිසුම</h3><p>පොත් 27 · යේසුස් ක්‍රිස්තුස් වහන්සේගේ ජීවිතය, ඉගැන්වීම් සහ මුල් සභාව</p></div><span class="testament-count">27 පොත්</span></div>
   <p class="testament-note">අලුත් ගිවිසුමේ පොත් 27ම මෙහි ලැයිස්තුගත කර ඇත. ඒවායේ පරිච්ඡේද අධ්‍යයන අනුපිළිවෙළින් එකතු කරමින් පවතී.</p>
   <div id="newTestamentBooks" class="book-grid" aria-label="අලුත් ගිවිසුමේ පොත්"></div>
-</div>
+
+</div></div>
 
 </section>
 <article class="study" id="1kings1" hidden>

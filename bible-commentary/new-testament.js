@@ -192,7 +192,7 @@ B.forEach(([slug,si,en,overview,context,themes,refs,raw])=>{
  if(chapters.length%2!==0) throw new Error("Bad chapter list "+slug);
  const total=chapters.length/2;
  chapters.forEach((title,i)=>{
-  const n=i+1,heading=chapters[i*2+1];
+  const n=i+1,heading=chapters[i*2+1]||("පරිච්ඡේදය "+n+" — මාතෘකාව සකස් කරමින් පවතී");
   const a=document.createElement("article");a.className="study";a.id=slug+n;a.hidden=true;
   a.innerHTML='<div class="eyebrow">අලුත් ගිවිසුම · '+en+' · Chapter '+n+'</div>'+
    '<h2>'+si+' '+n+' — '+heading+'</h2><div class="reference">බයිබල් කියවීම: '+en+' '+n+'</div>'+

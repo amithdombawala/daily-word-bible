@@ -43,11 +43,12 @@
     books.forEach(([slug, sinhala, english, chapters]) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "book-card" + (available ? "" : " book-card-soon");
+      button.className = "book-card";
       button.innerHTML = '<span class="book-card-name"></span><span class="book-card-en"></span><span class="book-card-meta"></span>';
       button.querySelector(".book-card-name").textContent = sinhala;
       button.querySelector(".book-card-en").textContent = english;
       const bookReady = available || !!studies[slug + "-1"];
+      if (!bookReady) button.classList.add("book-card-soon");
       button.querySelector(".book-card-meta").textContent = bookReady ? chapters + " පරිච්ඡේද" : chapters + " පරිච්ඡේද · ඉක්මනින්";
       button.disabled = !bookReady;
       if (bookReady) {

@@ -1556,13 +1556,27 @@ document.getElementById('markVerseReadBtn')?.addEventListener('click', async () 
   }
   renderReadingStreak();
   if (button) button.disabled = true;
+  let personalSaved = false;
   try {
     await saveReadingDatesToCloud(dates);
-    if (status) status.textContent = 'අද කියවීම Firebase Cloud එකට සුරක්ෂිතව Save කළා.';
+    personalSaved = true;
   } catch (error) {
     console.error('Could not save reading streak to Firebase:', error);
-    if (status) status.textContent = 'Device එකේ Save කළා. Cloud Sync සඳහා Internet / Firebase Rules පරීක්ෂා කරන්න.';
   }
+  try {
+    const recorded = await recordChurchDailyReading();
+    if (status) {
+      status.textContent = recorded
+        ? (personalSaved ? 'අද කියවීම ඔබගේ Streak එකටත් සභාවේ සමස්ත වාර්තාවටත් සුරක්ෂිත කළා.' : 'සභාවේ සමස්ත කියවීම් වාර්තාවට එක් කළා. පුද්ගලික Streak Cloud Sync අසාර්ථකයි.')
+        : (personalSaved ? 'අද කියවීම දැනටමත් සභාවේ වාර්තාවට එක් කර ඇත.' : 'සභාවේ වාර්තාව දැනටමත් ඇත; පුද්ගලික Streak Cloud Sync අසාර්ථකයි.');
+    }
+  } catch (error) {
+    console.error('Could not record church reading:', error);
+    if (status) status.textContent = personalSaved
+      ? 'ඔබගේ පුද්ගලික Streak එක Save කළා. නමුත් සභාවේ වාර්තාව Save වුණේ නැහැ; Firestore Rules පරීක්ෂා කරන්න.'
+      : 'Device එකේ කියවීම සටහන් කළා. Firebase Cloud Sync සහ සභාවේ වාර්තාව Save වුණේ නැහැ.';
+  }
+  if (button) button.disabled = false;
 });
 
 window.createReadingStreakRecovery = createReadingStreakRecovery;
@@ -2398,6 +2412,102 @@ function isAdminRequestedByUrl() {
   );
 }
 
+
+async function recordChurchDailyReading() {
+  await connectFirebase();
+  const user = auth.currentUser || currentUser;
+  if (!user) throw new Error('Firebase user session unavailable');
+  const dateKey = getLocalDateKey(new Date());
+  const claimRef = doc(db, 'churchReadingClaims', user.uid + '_' + dateKey);
+  const existing = await getDoc(claimRef);
+  if (existing.exists()) return false;
+  await setDoc(claimRef, {
+    uid: user.uid,
+    dateKey,
+    createdAt: serverTimestamp()
+  });
+  return true;
+}
+
+async function loadChurchReadingStats() {
+  const status = document.getElementById('churchReadingStatsStatus');
+  const summary = document.getElementById('churchReadingStatsSummary');
+  const daysList = document.getElementById('churchReadingStatsDays');
+  if (!summary || !daysList) return;
+  if (status) status.textContent = 'සභාවේ කියවීම් දත්ත ලබාගනිමින්...';
+  try {
+    const snapshot = await getDocs(collection(db, 'churchReadingClaims'));
+    const counts = new Map();
+    snapshot.forEach(item => {
+      const data = item.data() || {};
+      const stamp = data.createdAt?.toDate ? data.createdAt.toDate() : null;
+      if (!stamp || Number.isNaN(stamp.getTime())) return;
+      const key = getLocalDateKey(stamp);
+      counts.set(key, (counts.get(key) || 0) + 1);
+    });
+    const now = new Date();
+    const todayKey = getLocalDateKey(now);
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    const weekStart = new Date(now);
+    weekStart.setHours(0,0,0,0);
+    weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+    let todayTotal = counts.get(todayKey) || 0;
+    let weekTotal = 0;
+    let monthTotal = 0;
+    for (const [key, count] of counts) {
+      const date = new Date(key + 'T12:00:00');
+      if (date >= weekStart && date <= now) weekTotal += count;
+      if (date >= monthStart && date <= now) monthTotal += count;
+    }
+    summary.replaceChildren();
+    const cards = [
+      ['අද', todayTotal],
+      ['මේ සතියේ', weekTotal],
+      ['මේ මාසයේ', monthTotal]
+    ];
+    cards.forEach(([label, value]) => {
+      const card = document.createElement('div');
+      card.style.cssText = 'background:#f0f5f1;border:1px solid #d9e2dc;border-radius:12px;padding:12px;text-align:center;';
+      const title = document.createElement('div');
+      title.textContent = label;
+      title.style.cssText = 'font-size:.8rem;color:#52695c;';
+      const number = document.createElement('strong');
+      number.textContent = String(value);
+      number.style.cssText = 'display:block;font-size:1.55rem;color:#1d3b2b;margin-top:3px;';
+      card.append(title, number);
+      summary.appendChild(card);
+    });
+    daysList.replaceChildren();
+    for (let offset = 13; offset >= 0; offset--) {
+      const date = new Date(now);
+      date.setDate(date.getDate() - offset);
+      const key = getLocalDateKey(date);
+      const count = counts.get(key) || 0;
+      const row = document.createElement('div');
+      row.style.cssText = 'display:grid;grid-template-columns:95px 1fr 34px;gap:9px;align-items:center;margin:7px 0;font-size:.8rem;color:#52695c;';
+      const label = document.createElement('span');
+      label.textContent = date.toLocaleDateString('si-LK', {day:'2-digit',month:'short'});
+      const track = document.createElement('div');
+      track.style.cssText = 'height:9px;background:#e3ebe5;border-radius:9px;overflow:hidden;';
+      const bar = document.createElement('div');
+      const max = Math.max(1, ...Array.from(counts.values()));
+      bar.style.cssText = 'height:100%;width:' + Math.round(count / max * 100) + '%;background:linear-gradient(90deg,#1d3b2b,#6c9b76);border-radius:9px;';
+      track.appendChild(bar);
+      const number = document.createElement('strong');
+      number.textContent = String(count);
+      number.style.cssText = 'text-align:right;color:#1d3b2b;';
+      row.append(label, track, number);
+      daysList.appendChild(row);
+    }
+    if (status) status.textContent = 'දත්ත යාවත්කාලීනයි. පෙන්වන්නේ සමස්ත ගණන් පමණි; සාමාජික නම් හෝ පුද්ගලික ඉතිහාස නොපෙන්වයි.';
+  } catch (error) {
+    console.error('Could not load church reading statistics:', error);
+    if (status) status.textContent = 'දත්ත ලබාගත නොහැක. Firestore Rules සහ Admin Login පරීක්ෂා කරන්න.';
+  }
+}
+
+window.loadChurchReadingStats = loadChurchReadingStats;
+
 function setupAdminPanel() {
   const adminSection = document.getElementById('adminSection');
   const openAdminBtn = document.getElementById('openAdminPortalBtn');
@@ -2468,6 +2578,7 @@ function setupAdminPanel() {
     }
 
     updateAdminVisibility();
+    if (currentIsAdmin) loadChurchReadingStats();
   });
 
   loginBtn?.addEventListener('click', async () => {
@@ -2497,6 +2608,7 @@ function setupAdminPanel() {
 
       toast('Admin logged in');
       await loadCommunityEntries('dailyDiscussions', 'dailyDiscussionList', 'dailyDiscussionStatus', 'තවම අදහස් පළ කර නැත.');
+      await loadChurchReadingStats();
     } catch (err) {
       console.error('Admin login failed:', err);
       toast('Invalid admin credentials');

@@ -2486,7 +2486,7 @@ async function loadChurchReadingStats() {
       const row = document.createElement('div');
       row.style.cssText = 'display:grid;grid-template-columns:95px 1fr 34px;gap:9px;align-items:center;margin:7px 0;font-size:.8rem;color:#52695c;';
       const label = document.createElement('span');
-      label.textContent = date.toLocaleDateString('si-LK', {day:'2-digit',month:'short'});
+      label.textContent = date.toLocaleDateString('en-US', {day:'2-digit',month:'short'}).replace(/^([A-Za-z]{3})\s/, '$1. ');
       const track = document.createElement('div');
       track.style.cssText = 'height:9px;background:#e3ebe5;border-radius:9px;overflow:hidden;';
       const bar = document.createElement('div');

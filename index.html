@@ -765,9 +765,15 @@
     </div>
 
     <!-- December Plan (Shown automatically when December verses are published) -->
-    <section id="decemberSection" style="display:none;background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:20px;margin-bottom:18px;">
-      <h2 style="margin:0 0 12px;font-size:1.25rem;color:#172d22;">December · දිනපතා වචන</h2>
-      <div id="decemberList"></div>
+    <section id="decemberSection" style="display:none;background:#fafbfa;border:1px solid #d9e2dc;border-radius:20px;padding:14px 16px;margin-bottom:18px;">
+      <details id="decemberVerseDropdown">
+        <summary style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;color:#172d22;font-weight:750;font-size:1.05rem;padding:4px 2px;">
+          <span>📖 December · දිනපතා බයිබල් පද තෝරන්න</span>
+          <span aria-hidden="true" style="color:#a47b3d;font-size:1.2rem;">⌄</span>
+        </summary>
+        <p style="margin:8px 2px 12px;color:#52695c;font-size:.84rem;">අවශ්‍ය දිනය තෝරන්න. පදය තෝරාගත් පසු මෙම ලැයිස්තුව ස්වයංක්‍රීයව වැසේ.</p>
+        <div id="decemberList"></div>
+      </details>
     </section>
 
     <!-- Daily Notifications -->
@@ -1072,7 +1078,7 @@
     })();
   </script>
 
-  <script type="module" src="app.js?v=20261218-church-install-stats-v10"></script>
+  <script type="module" src="app.js?v=20261218-verse-dropdown-v1"></script>
   <script>
     // Independent visible click feedback: this runs even if the app module
     // is delayed or fails before attaching its Firebase reading handler.

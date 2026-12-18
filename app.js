@@ -1308,7 +1308,8 @@ function renderReadingStreak() {
   if (!currentEl || !bestEl || !weekEl || !button || !status) return;
 
   const { current, best, todayKey, dateSet } = calculateReadingStreaks(getReadingDates());
-  currentEl.textContent = String(current);
+  // Show the total number of uniquely marked reading days, not only consecutive days.
+  currentEl.textContent = String(dateSet.size);
   bestEl.textContent = String(best);
 
   // A small, chart-like monthly tracker with progress and compact day tiles.

@@ -700,6 +700,9 @@ function renderDecemberList() {
       displayVerse(selected);
       loadReflectionForRef(selected.ref);
 
+      const verseDropdown = document.getElementById('decemberVerseDropdown');
+      if (verseDropdown) verseDropdown.open = false;
+
       document.getElementById('reference')?.scrollIntoView({
         behavior: 'smooth',
         block: 'center'

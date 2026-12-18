@@ -2458,24 +2458,37 @@ function isAdminRequestedByUrl() {
 }
 
 
+const CHURCH_APP_INSTALL_ID_KEY = 'dailyword-pwa-install-id-v1';
+
+function getOrCreateChurchInstallId() {
+  let installId = localStorage.getItem(CHURCH_APP_INSTALL_ID_KEY);
+  if (!installId) {
+    installId = window.crypto?.randomUUID
+      ? window.crypto.randomUUID()
+      : 'dw-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14);
+    localStorage.setItem(CHURCH_APP_INSTALL_ID_KEY, installId);
+  }
+  return installId;
+}
+
 async function recordChurchDailyReading() {
   await connectFirebase();
   const user = auth.currentUser || currentUser;
   if (!user) throw new Error('Firebase user session unavailable');
   const dateKey = getLocalDateKey(new Date());
-  const claimRef = doc(db, 'churchReadingClaims', user.uid + '_' + dateKey);
+  const installId = getOrCreateChurchInstallId();
+  // One claim per browser/PWA installation per Sri Lanka calendar day.
+  const claimRef = doc(db, 'churchReadingClaims', installId + '_' + dateKey);
   const existing = await getDoc(claimRef);
   if (existing.exists()) return false;
   await setDoc(claimRef, {
     uid: user.uid,
+    installId,
     dateKey,
     createdAt: serverTimestamp()
   });
   return true;
 }
-
-
-const CHURCH_APP_INSTALL_ID_KEY = 'dailyword-pwa-install-id-v1';
 
 function isRunningAsInstalledPwa() {
   return Boolean(
@@ -2497,13 +2510,7 @@ function getPwaPlatformLabel() {
 async function recordPwaInstallation(force = false) {
   if (!force && !isRunningAsInstalledPwa()) return false;
   try {
-    let installId = localStorage.getItem(CHURCH_APP_INSTALL_ID_KEY);
-    if (!installId) {
-      installId = window.crypto?.randomUUID
-        ? window.crypto.randomUUID()
-        : 'dw-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14);
-      localStorage.setItem(CHURCH_APP_INSTALL_ID_KEY, installId);
-    }
+    const installId = getOrCreateChurchInstallId();
     await connectFirebase();
     const user = auth.currentUser || currentUser;
     if (!user) throw new Error('Firebase user session unavailable');
@@ -2561,7 +2568,7 @@ async function loadChurchReadingStats() {
     }
 
     const snapshot = await getDocs(collection(db, 'churchReadingClaims'));
-    const counts = new Map();
+    const uniqueClaimsByDate = new Map();
     snapshot.forEach(item => {
       const data = item.data() || {};
       // Prefer the explicit Sri Lanka local date saved at reading time.
@@ -2574,8 +2581,16 @@ async function loadChurchReadingStats() {
         if (!stamp || Number.isNaN(stamp.getTime())) return;
         key = getLocalDateKey(stamp);
       }
-      counts.set(key, (counts.get(key) || 0) + 1);
+      // New records are unique per installation/day. For legacy records,
+      // retain one count per Firebase UID/day without changing stored data.
+      const uniqueKey = data.installId
+        ? 'install:' + data.installId
+        : 'legacy-uid:' + (data.uid || item.id);
+      if (!uniqueClaimsByDate.has(key)) uniqueClaimsByDate.set(key, new Set());
+      uniqueClaimsByDate.get(key).add(uniqueKey);
     });
+    const counts = new Map();
+    uniqueClaimsByDate.forEach((uniqueClaims, key) => counts.set(key, uniqueClaims.size));
     const now = new Date();
     const todayKey = getLocalDateKey(now);
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);

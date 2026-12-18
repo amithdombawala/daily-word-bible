@@ -1077,6 +1077,13 @@
       -webkit-text-fill-color: #182b20 !important;
     }
 
+    /* Monthly progress badge (e.g. 2 / 31 දින) needs its own dark surface. */
+    body[data-theme="dark"] #readingStreakWeek > div:first-child > span {
+      background: #365340 !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      border: 1px solid #66836f !important;
+    }
     /* Reading Streak: explicit contrast for the generated date cells (1–31). */
     body[data-theme="dark"] #readingStreakWeek > div > div:not([aria-label*="කියවා ඇත"]):not([aria-label*="අද"]) {
       background: #26382d !important;

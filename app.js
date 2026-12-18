@@ -1549,33 +1549,61 @@ document.getElementById('markVerseReadBtn')?.addEventListener('click', async () 
   const status = document.getElementById('readingStreakStatus');
   const dates = getReadingDates();
   const todayKey = getLocalDateKey(new Date());
+
   if (!dates.includes(todayKey)) {
     dates.push(todayKey);
     dates.sort();
     writeReadingDatesLocally(dates);
   }
+
   renderReadingStreak();
   if (button) button.disabled = true;
+
+  // Show an immediate response; do not leave the old Recovery Code sync message visible.
+  if (status) status.textContent = 'සභාවේ කියවීම් වාර්තාවට අද දත්ත යවමින්...';
+
+  let churchRecorded = false;
+  let churchAlreadyRecorded = false;
+  let churchError = null;
   let personalSaved = false;
+
+  try {
+    churchRecorded = await recordChurchDailyReading();
+    churchAlreadyRecorded = !churchRecorded;
+  } catch (error) {
+    churchError = error;
+    console.error('Could not record church reading:', error);
+  }
+
+  if (churchRecorded && status) {
+    status.textContent = 'සභාවේ සමස්ත කියවීම් වාර්තාවට අද කියවීම එක් කළා. පුද්ගලික Streak එකත් Sync කරමින්...';
+  } else if (churchAlreadyRecorded && status) {
+    status.textContent = 'අද කියවීම සභාවේ වාර්තාවේ දැනටමත් තිබේ. පුද්ගලික Streak එකත් Sync කරමින්...';
+  }
+
   try {
     await saveReadingDatesToCloud(dates);
     personalSaved = true;
   } catch (error) {
     console.error('Could not save reading streak to Firebase:', error);
   }
-  try {
-    const recorded = await recordChurchDailyReading();
-    if (status) {
-      status.textContent = recorded
-        ? (personalSaved ? 'අද කියවීම ඔබගේ Streak එකටත් සභාවේ සමස්ත වාර්තාවටත් සුරක්ෂිත කළා.' : 'සභාවේ සමස්ත කියවීම් වාර්තාවට එක් කළා. පුද්ගලික Streak Cloud Sync අසාර්ථකයි.')
-        : (personalSaved ? 'අද කියවීම දැනටමත් සභාවේ වාර්තාවට එක් කර ඇත.' : 'සභාවේ වාර්තාව දැනටමත් ඇත; පුද්ගලික Streak Cloud Sync අසාර්ථකයි.');
+
+  if (status) {
+    if (churchError) {
+      status.textContent = personalSaved
+        ? 'පුද්ගලික Streak එක Sync කළා. සභාවේ වාර්තාව Save වුණේ නැහැ. Firestore Rules පරීක්ෂා කරන්න.'
+        : 'සභාවේ වාර්තාව සහ පුද්ගලික Streak Cloud Sync දෙකම අසාර්ථකයි. Internet / Firestore Rules පරීක්ෂා කරන්න.';
+    } else if (churchRecorded) {
+      status.textContent = personalSaved
+        ? 'අද කියවීම ඔබගේ Streak එකටත් සභාවේ සමස්ත වාර්තාවටත් සාර්ථකව සුරක්ෂිත කළා.'
+        : 'සභාවේ සමස්ත කියවීම් වාර්තාව Save කළා. නමුත් පුද්ගලික Streak Cloud Sync අසාර්ථකයි.';
+    } else {
+      status.textContent = personalSaved
+        ? 'අද කියවීම දැනටමත් සභාවේ වාර්තාවට එක් කර ඇත. පුද්ගලික Streak එකත් Sync කළා.'
+        : 'සභාවේ වාර්තාවේ අද කියවීම දැනටමත් ඇත. නමුත් පුද්ගලික Streak Cloud Sync අසාර්ථකයි.';
     }
-  } catch (error) {
-    console.error('Could not record church reading:', error);
-    if (status) status.textContent = personalSaved
-      ? 'ඔබගේ පුද්ගලික Streak එක Save කළා. නමුත් සභාවේ වාර්තාව Save වුණේ නැහැ; Firestore Rules පරීක්ෂා කරන්න.'
-      : 'Device එකේ කියවීම සටහන් කළා. Firebase Cloud Sync සහ සභාවේ වාර්තාව Save වුණේ නැහැ.';
   }
+
   if (button) button.disabled = false;
 });
 

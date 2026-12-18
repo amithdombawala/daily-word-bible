@@ -58,14 +58,13 @@
           chapterSelect.value = "1";
           document.querySelectorAll(".book-card").forEach(card => card.classList.remove("book-card-active"));
           button.classList.add("book-card-active");
-          const controls = document.querySelector(".controls");
-          // Wait until the parent book dropdown has closed, then move to chapter selection.
-          if (controls) {
+          // Wait until the book dropdown has fully closed, then position the chapter selector clearly on screen.
+          window.setTimeout(() => {
             requestAnimationFrame(() => {
-              controls.scrollIntoView({ behavior: "smooth", block: "center" });
+              chapterSelect.scrollIntoView({ behavior: "smooth", block: "center" });
               chapterSelect.focus({ preventScroll: true });
             });
-          }
+          }, 180);
         });
       }
       target.appendChild(button);

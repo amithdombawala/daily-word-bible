@@ -15,6 +15,7 @@ import {
   getDoc,
   getDocs,
   setDoc,
+  updateDoc,
   deleteDoc,
   query,
   orderBy,
@@ -1755,6 +1756,133 @@ async function connectFirebase() {
   return firebaseConnectPromise;
 }
 
+
+// Members can request approval for a missed reading date.
+async function submitReadingStreakRequest() {
+  const dateInput = document.getElementById('readingStreakMissedDate');
+  const status = document.getElementById('readingStreakRequestStatus');
+  const button = document.getElementById('submitReadingStreakRequestBtn');
+  const dateKey = dateInput?.value || '';
+  const todayKey = getLocalDateKey(new Date());
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateKey) || dateKey > todayKey) {
+    if (status) status.textContent = 'කරුණාකර අද හෝ ඊට පෙර නිවැරදි දිනයක් තෝරන්න.';
+    return;
+  }
+  const existingDates = getReadingDates();
+  if (existingDates.includes(dateKey)) {
+    if (status) status.textContent = 'මෙම දිනය දැනටමත් ඔබගේ Reading Streak එකේ සටහන් වී ඇත.';
+    return;
+  }
+  if (button) button.disabled = true;
+  try {
+    const user = await connectFirebase();
+    const requestRef = doc(db, 'readingStreakRequests', user.uid + '_' + dateKey);
+    const oldRequest = await getDoc(requestRef);
+    if (oldRequest.exists()) {
+      const state = oldRequest.data().status;
+      if (status) status.textContent = state === 'approved'
+        ? 'මෙම දිනය දැනටමත් Admin විසින් අනුමත කර ඇත. App එක නැවත විවෘත කර Streak එක Sync කරන්න.'
+        : state === 'pending' ? 'මෙම දිනය සඳහා ඉල්ලීමක් දැනටමත් යවා ඇත.'
+        : 'මෙම දිනය සඳහා පෙර ඉල්ලීමක් තිබේ. Admin සමඟ සම්බන්ධ වන්න.';
+      return;
+    }
+    await setDoc(requestRef, {
+      uid: user.uid,
+      dateKey,
+      recoveryHash: localStorage.getItem(READING_STREAK_RECOVERY_KEY) || '',
+      status: 'pending',
+      createdAt: serverTimestamp()
+    });
+    if (status) status.textContent = 'ඔබගේ ඉල්ලීම Admin වෙත යවා ඇත. අනුමත වූ පසු App එක නැවත විවෘත කරන්න.';
+    if (dateInput) dateInput.value = '';
+  } catch (error) {
+    console.error('Reading streak request failed:', error);
+    if (status) status.textContent = 'ඉල්ලීම යැවිය නොහැක. Internet සහ Firestore Rules පරීක්ෂා කරන්න.';
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+document.getElementById('submitReadingStreakRequestBtn')?.addEventListener('click', submitReadingStreakRequest);
+
+async function loadAdminReadingStreakRequests() {
+  const list = document.getElementById('adminReadingStreakRequestsList');
+  const status = document.getElementById('adminReadingStreakRequestsStatus');
+  if (!list) return;
+  if (!auth.currentUser || auth.currentUser.isAnonymous || !ADMIN_EMAILS.includes((auth.currentUser.email || '').toLowerCase())) return;
+  if (status) status.textContent = 'ඉල්ලීම් ලබාගනිමින්...';
+  try {
+    const snap = await getDocs(query(collection(db, 'readingStreakRequests'), orderBy('createdAt', 'desc'), limit(100)));
+    const pending = snap.docs.filter(item => item.data().status === 'pending');
+    list.innerHTML = '';
+    if (!pending.length) {
+      list.textContent = 'දැනට අනුමැතිය බලාපොරොත්තු වන ඉල්ලීම් නැත.';
+    }
+    pending.forEach(item => {
+      const data = item.data();
+      const card = document.createElement('div');
+      card.style.cssText = 'padding:11px;margin:8px 0;border:1px solid #d9e2dc;border-radius:11px;background:#fff;';
+      const title = document.createElement('div');
+      title.style.cssText = 'font-weight:750;color:#20382e;';
+      title.textContent = 'කියවූ දිනය: ' + data.dateKey;
+      const detail = document.createElement('div');
+      detail.style.cssText = 'font-size:.74rem;color:#687c70;margin:4px 0 9px;';
+      detail.textContent = 'සාමාජික යොමු අංකය: ' + String(data.uid || '').slice(-8);
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex;gap:8px;';
+      const approve = document.createElement('button');
+      approve.type = 'button'; approve.textContent = 'Approve';
+      approve.style.cssText = 'flex:1;border:0;border-radius:8px;padding:9px;background:#1d6b43;color:#fff;font-weight:700;';
+      approve.addEventListener('click', () => approveReadingStreakRequest(item.id, data, approve));
+      const reject = document.createElement('button');
+      reject.type = 'button'; reject.textContent = 'Reject';
+      reject.style.cssText = 'flex:1;border:1px solid #c88b8b;border-radius:8px;padding:9px;background:#fff;color:#9b3434;font-weight:700;';
+      reject.addEventListener('click', () => rejectReadingStreakRequest(item.id, reject));
+      actions.append(approve, reject); card.append(title, detail, actions); list.append(card);
+    });
+    if (status) status.textContent = 'Pending ඉල්ලීම්: ' + pending.length;
+  } catch (error) {
+    console.error('Could not load streak requests:', error);
+    if (status) status.textContent = 'ඉල්ලීම් ලබාගත නොහැක. Firestore Rules පරීක්ෂා කරන්න.';
+  }
+}
+
+async function approveReadingStreakRequest(requestId, requestData, button) {
+  if (!auth.currentUser || !ADMIN_EMAILS.includes((auth.currentUser.email || '').toLowerCase())) return;
+  if (button) button.disabled = true;
+  try {
+    const targetRef = requestData.recoveryHash
+      ? doc(db, 'readingStreakRecovery', requestData.recoveryHash)
+      : doc(db, 'users', requestData.uid, 'readingStreak', 'main');
+    const targetSnap = await getDoc(targetRef);
+    const currentDates = targetSnap.exists() && Array.isArray(targetSnap.data().dates) ? targetSnap.data().dates : [];
+    const dates = [...new Set([...currentDates, requestData.dateKey])].filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value)).sort();
+    await setDoc(targetRef, { dates, schemaVersion: requestData.recoveryHash ? 2 : 1, updatedAt: serverTimestamp() }, { merge: true });
+    await updateDoc(doc(db, 'readingStreakRequests', requestId), { status: 'approved', reviewedAt: serverTimestamp(), reviewedBy: auth.currentUser.email || '' });
+    toast('Reading Streak request approved');
+    await loadAdminReadingStreakRequests();
+  } catch (error) {
+    console.error('Could not approve streak request:', error);
+    toast('Approve failed. Check Firestore Rules.');
+    if (button) button.disabled = false;
+  }
+}
+
+async function rejectReadingStreakRequest(requestId, button) {
+  if (!auth.currentUser || !ADMIN_EMAILS.includes((auth.currentUser.email || '').toLowerCase())) return;
+  if (button) button.disabled = true;
+  try {
+    await updateDoc(doc(db, 'readingStreakRequests', requestId), { status: 'rejected', reviewedAt: serverTimestamp(), reviewedBy: auth.currentUser.email || '' });
+    await loadAdminReadingStreakRequests();
+  } catch (error) {
+    console.error('Could not reject streak request:', error);
+    toast('Reject failed. Check Firestore Rules.');
+    if (button) button.disabled = false;
+  }
+}
+
+document.getElementById('refreshReadingStreakRequestsBtn')?.addEventListener('click', loadAdminReadingStreakRequests);
+
 // Restore existing cloud history and migrate this browser's previous local history.
 connectFirebase()
   .then(async () => {
@@ -2728,7 +2856,7 @@ function setupAdminPanel() {
     }
 
     updateAdminVisibility();
-    if (currentIsAdmin) loadChurchReadingStats();
+    if (currentIsAdmin) { loadChurchReadingStats(); loadAdminReadingStreakRequests(); }
   });
 
   loginBtn?.addEventListener('click', async () => {
@@ -2759,6 +2887,7 @@ function setupAdminPanel() {
       toast('Admin logged in');
       await loadCommunityEntries('dailyDiscussions', 'dailyDiscussionList', 'dailyDiscussionStatus', 'තවම අදහස් පළ කර නැත.');
       await loadChurchReadingStats();
+      await loadAdminReadingStreakRequests();
     } catch (err) {
       console.error('Admin login failed:', err);
       toast('Invalid admin credentials');

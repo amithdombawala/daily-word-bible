@@ -2442,7 +2442,7 @@ async function loadChurchReadingStats() {
       const data = item.data() || {};
       // Prefer the explicit Sri Lanka local date saved at reading time.
       // Fall back to createdAt only for older claim documents.
-      let key = typeof data.dateKey === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(data.dateKey)
+      let key = typeof data.dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.dateKey)
         ? data.dateKey
         : '';
       if (!key) {

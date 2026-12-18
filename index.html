@@ -1070,6 +1070,25 @@
 
   <script type="module" src="app.js?v=20261218-church-reading-feedback-v7"></script>
   <script>
+    // Independent visible click feedback: this runs even if the app module
+    // is delayed or fails before attaching its Firebase reading handler.
+    (() => {
+      const button = document.getElementById('markVerseReadBtn');
+      const status = document.getElementById('readingStreakStatus');
+      if (!button || !status) return;
+      button.addEventListener('click', () => {
+        status.style.display = 'block';
+        status.style.visibility = 'visible';
+        status.style.minHeight = '1.4em';
+        status.style.padding = '8px 10px';
+        status.style.borderRadius = '8px';
+        status.style.background = '#e8f0e9';
+        status.style.color = '#20382e';
+        status.textContent = 'බොත්තම ක්‍රියාත්මකයි. සභාවේ කියවීම Firebase වෙත යවමින්...';
+      }, true);
+    })();
+  </script>
+  <script>
     (() => {
       const button = document.getElementById('createReadingStreakRecoveryBtn');
       if (!button) return;

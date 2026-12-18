@@ -3,7 +3,7 @@
 // The page still uses Firebase Messaging to create and refresh the FCM token.
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v75';
+const STATIC_CACHE = 'dailyword-offline-v76';
 const APP_SHELL = [
   './',
   './index.html',
@@ -118,6 +118,28 @@ self.addEventListener('fetch', event => {
         if (cachedPage) return cachedPage;
         throw error;
       }
+    })());
+    return;
+  }
+
+  // Always prefer the live application JavaScript. The old cache-first
+  // handler ignored query strings, so a new app.js?v=... could still receive
+  // stale code and miss newly added click handlers.
+  if (url.origin === self.location.origin && url.pathname.endsWith('/app.js')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      try {
+        const fresh = await fetch(request, { cache: 'no-store' });
+        if (fresh && fresh.ok) {
+          await cache.put('./app.js', fresh.clone());
+          return fresh;
+        }
+      } catch (error) {
+        console.warn('[Daily Word] Live app.js unavailable; using offline copy.', error);
+      }
+      const fallback = await cache.match('./app.js');
+      if (fallback) return fallback;
+      throw new Error('Daily Word app.js is unavailable.');
     })());
     return;
   }

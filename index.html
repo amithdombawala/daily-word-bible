@@ -1076,6 +1076,25 @@
       color: #182b20 !important;
       -webkit-text-fill-color: #182b20 !important;
     }
+
+    /* Reading Streak: explicit contrast for the generated date cells (1–31). */
+    body[data-theme="dark"] #readingStreakWeek > div > div:not([aria-label*="කියවා ඇත"]):not([aria-label*="අද"]) {
+      background: #26382d !important;
+      color: #f3f7f4 !important;
+      -webkit-text-fill-color: #f3f7f4 !important;
+      border-color: #536b5b !important;
+    }
+    body[data-theme="dark"] #readingStreakWeek > div > div[aria-label*="කියවා ඇත"] {
+      background: #1d5a3b !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+    body[data-theme="dark"] #readingStreakWeek > div > div[aria-label*="අද"] {
+      background: #d7ad59 !important;
+      color: #182b20 !important;
+      -webkit-text-fill-color: #182b20 !important;
+      border-color: #f0d39e !important;
+    }
   </style>
 
 </body>

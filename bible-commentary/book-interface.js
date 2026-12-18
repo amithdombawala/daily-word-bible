@@ -59,7 +59,13 @@
           document.querySelectorAll(".book-card").forEach(card => card.classList.remove("book-card-active"));
           button.classList.add("book-card-active");
           const controls = document.querySelector(".controls");
-          if (controls) controls.scrollIntoView({ behavior: "smooth", block: "center" });
+          // Wait until the parent book dropdown has closed, then move to chapter selection.
+          if (controls) {
+            requestAnimationFrame(() => {
+              controls.scrollIntoView({ behavior: "smooth", block: "center" });
+              chapterSelect.focus({ preventScroll: true });
+            });
+          }
         });
       }
       target.appendChild(button);

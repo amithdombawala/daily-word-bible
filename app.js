@@ -2592,9 +2592,9 @@ async function loadChurchReadingStats() {
     }
     summary.replaceChildren();
     const cards = [
-      ['අද', todayTotal],
-      ['මේ සතියේ', weekTotal],
-      [`${now.toLocaleDateString('en-US', { month: 'short' })}. මාසයේ`, monthTotal]
+      ['අද සලකුණු', todayTotal],
+      ['මේ සතියේ සලකුණු', weekTotal],
+      [`${now.toLocaleDateString('en-US', { month: 'short' })}. මාසයේ සලකුණු`, monthTotal]
     ];
     cards.forEach(([label, value]) => {
       const card = document.createElement('div');

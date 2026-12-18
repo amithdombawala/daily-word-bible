@@ -1755,6 +1755,7 @@ async function connectFirebase() {
 // Restore existing cloud history and migrate this browser's previous local history.
 connectFirebase()
   .then(async () => {
+    await recordPwaInstallation();
     await syncReadingStreakFromCloud();
 
     // If today's personal reading was already marked before church claims
@@ -2470,6 +2471,59 @@ async function recordChurchDailyReading() {
   return true;
 }
 
+
+const CHURCH_APP_INSTALL_ID_KEY = 'dailyword-pwa-install-id-v1';
+
+function isRunningAsInstalledPwa() {
+  return Boolean(
+    window.matchMedia?.('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function getPwaPlatformLabel() {
+  const ua = navigator.userAgent || '';
+  if (/android/i.test(ua)) return 'Android';
+  if (/iphone|ipad|ipod/i.test(ua)) return 'iOS';
+  if (/windows/i.test(ua)) return 'Windows';
+  if (/macintosh|mac os/i.test(ua)) return 'macOS';
+  if (/linux/i.test(ua)) return 'Linux';
+  return 'Other';
+}
+
+async function recordPwaInstallation(force = false) {
+  if (!force && !isRunningAsInstalledPwa()) return false;
+  try {
+    let installId = localStorage.getItem(CHURCH_APP_INSTALL_ID_KEY);
+    if (!installId) {
+      installId = window.crypto?.randomUUID
+        ? window.crypto.randomUUID()
+        : 'dw-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14);
+      localStorage.setItem(CHURCH_APP_INSTALL_ID_KEY, installId);
+    }
+    await connectFirebase();
+    const user = auth.currentUser || currentUser;
+    if (!user) throw new Error('Firebase user session unavailable');
+    const installRef = doc(db, 'churchAppInstallations', installId);
+    const existing = await getDoc(installRef);
+    if (existing.exists()) return false;
+    await setDoc(installRef, {
+      installId,
+      uid: user.uid,
+      platform: getPwaPlatformLabel(),
+      createdAt: serverTimestamp()
+    });
+    return true;
+  } catch (error) {
+    console.warn('Could not record PWA installation:', error);
+    return false;
+  }
+}
+
+window.addEventListener('appinstalled', () => {
+  recordPwaInstallation(true);
+});
+
 async function loadChurchReadingStats() {
   const status = document.getElementById('churchReadingStatsStatus');
   const summary = document.getElementById('churchReadingStatsSummary');
@@ -2477,6 +2531,26 @@ async function loadChurchReadingStats() {
   if (!summary || !daysList) return;
   if (status) status.textContent = 'සභාවේ කියවීම් දත්ත ලබාගනිමින්...';
   try {
+    const installSnapshot = await getDocs(collection(db, 'churchAppInstallations'));
+    const installSummary = document.getElementById('churchAppInstallSummary');
+    const installStatus = document.getElementById('churchAppInstallStatus');
+    if (installSummary) {
+      installSummary.replaceChildren();
+      const card = document.createElement('div');
+      card.style.cssText = 'background:#f0f5f1;border:1px solid #d9e2dc;border-radius:12px;padding:12px;text-align:center;';
+      const label = document.createElement('div');
+      label.textContent = 'වාර්තා වූ App Installations';
+      label.style.cssText = 'font-size:.8rem;color:#52695c;';
+      const number = document.createElement('strong');
+      number.textContent = String(installSnapshot.size);
+      number.style.cssText = 'display:block;font-size:1.65rem;color:#1d3b2b;margin-top:3px;';
+      card.append(label, number);
+      installSummary.appendChild(card);
+    }
+    if (installStatus) {
+      installStatus.textContent = 'Install කළ App එක අවම වශයෙන් එක් වරක් විවෘත කළ විට ගණනට එක්වේ. Browser එකෙන් පමණක් භාවිත කරන අය මෙයට ඇතුළත් නොවේ.';
+    }
+
     const snapshot = await getDocs(collection(db, 'churchReadingClaims'));
     const counts = new Map();
     snapshot.forEach(item => {

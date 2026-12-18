@@ -1726,7 +1726,20 @@ async function connectFirebase() {
 
 // Restore existing cloud history and migrate this browser's previous local history.
 connectFirebase()
-  .then(() => syncReadingStreakFromCloud())
+  .then(async () => {
+    await syncReadingStreakFromCloud();
+
+    // If today's personal reading was already marked before church claims
+    // were enabled, retry the aggregate church record after Firebase is ready.
+    const todayKey = getLocalDateKey(new Date());
+    if (getReadingDates().includes(todayKey)) {
+      try {
+        await recordChurchDailyReading();
+      } catch (error) {
+        console.warn('Could not sync today's church reading claim:', error);
+      }
+    }
+  })
   .catch(error => {
     console.error('Could not initialize Reading Streak cloud sync:', error);
     const status = document.getElementById('readingStreakStatus');

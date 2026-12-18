@@ -1382,34 +1382,134 @@ function writeReadingDatesLocally(dates) {
   }
 }
 
+const READING_STREAK_RECOVERY_KEY = 'dailyWordReadingStreakRecoveryHash';
+
+function normalizeReadingRecoveryCode(value) {
+  return String(value || '').toUpperCase().replace(/[^A-F0-9]/g, '');
+}
+
+async function hashReadingRecoveryCode(code) {
+  if (!crypto?.subtle) throw new Error('මෙම browser එකේ ආරක්ෂිත Recovery පහසුකම සහාය නොදක්වයි.');
+  const bytes = new TextEncoder().encode(normalizeReadingRecoveryCode(code));
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
+}
+
+function makeReadingRecoveryCode() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  const hex = [...bytes].map(value => value.toString(16).padStart(2, '0')).join('').toUpperCase();
+  return hex.match(/.{1,8}/g).join('-');
+}
+
 async function saveReadingDatesToCloud(dates) {
   const user = await connectFirebase();
-  const streakRef = doc(db, 'users', user.uid, 'readingStreak', 'main');
-  await setDoc(streakRef, { dates, schemaVersion: 1, updatedAt: serverTimestamp() }, { merge: true });
+  const recoveryHash = localStorage.getItem(READING_STREAK_RECOVERY_KEY);
+  if (recoveryHash) {
+    const recoveryRef = doc(db, 'readingStreakRecovery', recoveryHash);
+    await setDoc(recoveryRef, { dates, schemaVersion: 2, updatedAt: serverTimestamp() }, { merge: true });
+  } else {
+    const streakRef = doc(db, 'users', user.uid, 'readingStreak', 'main');
+    await setDoc(streakRef, { dates, schemaVersion: 1, updatedAt: serverTimestamp() }, { merge: true });
+  }
 }
 
 async function syncReadingStreakFromCloud() {
   const status = document.getElementById('readingStreakStatus');
   try {
     const user = await connectFirebase();
-    const streakRef = doc(db, 'users', user.uid, 'readingStreak', 'main');
-    const snapshot = await getDoc(streakRef);
     const localDates = getReadingDates();
+    const recoveryHash = localStorage.getItem(READING_STREAK_RECOVERY_KEY);
+    let snapshot;
+    if (recoveryHash) {
+      snapshot = await getDoc(doc(db, 'readingStreakRecovery', recoveryHash));
+    } else {
+      snapshot = await getDoc(doc(db, 'users', user.uid, 'readingStreak', 'main'));
+    }
     const cloudDates = snapshot.exists() && Array.isArray(snapshot.data().dates)
       ? snapshot.data().dates.filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value))
       : [];
-    // Merge so the first cloud sync migrates existing local history without overwriting cloud history.
+    // Merge existing local history with cloud history; a recovery code keeps the cloud record independent of anonymous UID.
     const mergedDates = [...new Set([...cloudDates, ...localDates])].sort();
     writeReadingDatesLocally(mergedDates);
     if (!snapshot.exists() || mergedDates.length !== cloudDates.length) {
       await saveReadingDatesToCloud(mergedDates);
     }
     renderReadingStreak();
-    if (status) status.textContent = 'Reading History Cloud එකට Sync කර ඇත.';
+    if (status) status.textContent = recoveryHash
+      ? 'Recovery Code සමඟ Reading History Cloud එකට Sync කර ඇත.'
+      : 'Reading History Cloud එකට Sync කර ඇත. Cache මැකුණත් දත්ත ලබාගැනීමට Recovery Code එකක් සාදා සුරකින්න.';
   } catch (error) {
     console.error('Reading streak cloud sync failed:', error);
     renderReadingStreak();
     if (status) status.textContent = 'Cloud Sync තාවකාලිකව අසාර්ථකයි. Internet සහ Firebase Rules පරීක්ෂා කරන්න.';
+  }
+}
+
+async function createReadingStreakRecovery() {
+  const status = document.getElementById('readingStreakStatus');
+  const resultBox = document.getElementById('readingStreakRecoveryResult');
+  const codeOutput = document.getElementById('readingStreakRecoveryCode');
+  const createButton = document.getElementById('createReadingStreakRecoveryBtn');
+  if (createButton) createButton.disabled = true;
+  try {
+    const user = await connectFirebase();
+    const oldSnapshot = await getDoc(doc(db, 'users', user.uid, 'readingStreak', 'main'));
+    const oldDates = oldSnapshot.exists() && Array.isArray(oldSnapshot.data().dates)
+      ? oldSnapshot.data().dates.filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value))
+      : [];
+    const dates = [...new Set([...oldDates, ...getReadingDates()])].sort();
+    const code = makeReadingRecoveryCode();
+    const recoveryHash = await hashReadingRecoveryCode(code);
+    await setDoc(doc(db, 'readingStreakRecovery', recoveryHash), {
+      dates, schemaVersion: 2, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    });
+    localStorage.setItem(READING_STREAK_RECOVERY_KEY, recoveryHash);
+    writeReadingDatesLocally(dates);
+    if (codeOutput) codeOutput.value = code;
+    if (resultBox) resultBox.hidden = false;
+    renderReadingStreak();
+    if (status) status.textContent = 'Recovery Code එක සාර්ථකව සාදා Firebase Cloud එකේ සුරක්ෂිත කළා. Code එක වෙනම තැනක සුරකින්න.';
+  } catch (error) {
+    console.error('Could not create Reading Streak recovery code:', error);
+    if (status) status.textContent = 'Recovery Code සෑදිය නොහැක. Firebase Rules සහ Internet connection පරීක්ෂා කරන්න.';
+  } finally {
+    if (createButton) createButton.disabled = false;
+  }
+}
+
+async function restoreReadingStreakWithRecoveryCode() {
+  const input = document.getElementById('readingStreakRecoveryInput');
+  const status = document.getElementById('readingStreakStatus');
+  const button = document.getElementById('restoreReadingStreakBtn');
+  const code = normalizeReadingRecoveryCode(input?.value);
+  if (code.length !== 32) {
+    if (status) status.textContent = 'කරුණාකර නිවැරදි අකුරු 32ක Recovery Code එක ඇතුළත් කරන්න.';
+    input?.focus();
+    return;
+  }
+  if (button) button.disabled = true;
+  try {
+    await connectFirebase();
+    const recoveryHash = await hashReadingRecoveryCode(code);
+    const recoveryRef = doc(db, 'readingStreakRecovery', recoveryHash);
+    const snapshot = await getDoc(recoveryRef);
+    if (!snapshot.exists()) throw new Error('මෙම Recovery Code එකට අදාළ Reading Streak එක හමු නොවීය.');
+    const cloudDates = Array.isArray(snapshot.data().dates)
+      ? snapshot.data().dates.filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value))
+      : [];
+    const mergedDates = [...new Set([...cloudDates, ...getReadingDates()])].sort();
+    localStorage.setItem(READING_STREAK_RECOVERY_KEY, recoveryHash);
+    writeReadingDatesLocally(mergedDates);
+    await setDoc(recoveryRef, { dates: mergedDates, schemaVersion: 2, updatedAt: serverTimestamp() }, { merge: true });
+    renderReadingStreak();
+    if (input) input.value = '';
+    if (status) status.textContent = 'ඔබගේ පැරණි Reading Streak එක සාර්ථකව නැවත ලබාගත්තා!';
+  } catch (error) {
+    console.error('Could not restore Reading Streak:', error);
+    if (status) status.textContent = error?.message || 'Streak එක ලබාගත නොහැක. Internet සහ Firebase Rules පරීක්ෂා කරන්න.';
+  } finally {
+    if (button) button.disabled = false;
   }
 }
 
@@ -1431,6 +1531,19 @@ document.getElementById('markVerseReadBtn')?.addEventListener('click', async () 
   } catch (error) {
     console.error('Could not save reading streak to Firebase:', error);
     if (status) status.textContent = 'Device එකේ Save කළා. Cloud Sync සඳහා Internet / Firebase Rules පරීක්ෂා කරන්න.';
+  }
+});
+
+document.getElementById('createReadingStreakRecoveryBtn')?.addEventListener('click', createReadingStreakRecovery);
+document.getElementById('restoreReadingStreakBtn')?.addEventListener('click', restoreReadingStreakWithRecoveryCode);
+document.getElementById('copyReadingStreakRecoveryBtn')?.addEventListener('click', async () => {
+  const code = document.getElementById('readingStreakRecoveryCode')?.value || '';
+  const status = document.getElementById('readingStreakStatus');
+  try {
+    await navigator.clipboard.writeText(code);
+    if (status) status.textContent = 'Recovery Code එක Copy කළා. එය ආරක්ෂිත තැනක සුරකින්න.';
+  } catch {
+    if (status) status.textContent = 'Copy කළ නොහැක. Code එක අතින් Copy කර සුරකින්න.';
   }
 });
 

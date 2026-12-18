@@ -486,6 +486,14 @@
         <p style="margin:8px 2px 12px;color:#52695c;font-size:.84rem;">අවශ්‍ය දිනය තෝරන්න. පදය තෝරාගත් පසු මෙම ලැයිස්තුව ස්වයංක්‍රීයව වැසේ.</p>
         <div id="decemberList"></div>
       </details>
+      <div id="readingStreakRequestPanel" style="margin-top:14px;padding:13px;border:1px solid #d9e2dc;border-radius:14px;background:#f4f7f4;">
+        <strong style="display:block;color:#20382e;margin-bottom:5px;">අතපසු වූ කියවීමක් සලකුණු කරගන්න</strong>
+        <p style="margin:0 0 9px;color:#52695c;font-size:.82rem;line-height:1.5;">කියවූ දිනයේ සම්පූර්ණයි ඔබන්න අමතක වූවා නම්, එම දිනය තෝරා Admin අනුමැතිය සඳහා ඉල්ලීමක් යවන්න.</p>
+        <label for="readingStreakMissedDate" style="display:block;font-size:.82rem;color:#52695c;margin-bottom:5px;">කියවූ දිනය</label>
+        <input id="readingStreakMissedDate" type="date" style="width:100%;box-sizing:border-box;border:1px solid #cbd8ce;border-radius:9px;padding:10px;background:#fff;color:#20382e;font:inherit;">
+        <button type="button" id="submitReadingStreakRequestBtn" style="width:100%;margin-top:8px;border:0;border-radius:10px;padding:10px 12px;background:#20382e;color:#fff;font-family:inherit;font-weight:750;cursor:pointer;">Admin අනුමැතියට යවන්න</button>
+        <div id="readingStreakRequestStatus" role="status" aria-live="polite" style="margin-top:8px;color:#52695c;font-size:.8rem;"></div>
+      </div>
     </section>
 
     
@@ -872,6 +880,15 @@
           <div id="churchReadingStatsDays"></div>
           <div id="churchReadingStatsStatus" role="status" aria-live="polite" style="margin-top:9px;font-size:.78rem;color:#52695c;">Admin Login වූ විට දත්ත පෙන්වයි.</div>
           <button type="button" onclick="window.loadChurchReadingStats && window.loadChurchReadingStats()" style="margin-top:9px;border:0;border-radius:9px;padding:8px 12px;background:#1d3b2b;color:#fff;font-family:inherit;font-weight:650;cursor:pointer;">යාවත්කාලීන කරන්න</button>
+        </section>
+
+
+        <section id="adminReadingStreakRequestsPanel" style="margin:18px 0;padding:15px;border:1px solid #d9e2dc;border-radius:14px;background:#f7faf7;">
+          <h3 style="margin:0 0 5px;color:#20382e;">Reading Streak Requests · අතපසු වූ කියවීම්</h3>
+          <p style="margin:0 0 10px;font-size:.82rem;color:#52695c;line-height:1.6;">සාමාජිකයන් එවන අතපසු වූ කියවීම් ඉල්ලීම් පරීක්ෂා කර අනුමත කරන්න.</p>
+          <div id="adminReadingStreakRequestsList"></div>
+          <div id="adminReadingStreakRequestsStatus" role="status" aria-live="polite" style="margin-top:8px;font-size:.78rem;color:#52695c;"></div>
+          <button type="button" id="refreshReadingStreakRequestsBtn" style="margin-top:8px;border:0;border-radius:9px;padding:8px 12px;background:#1d3b2b;color:#fff;font-family:inherit;font-weight:650;cursor:pointer;">ඉල්ලීම් යාවත්කාලීන කරන්න</button>
         </section>
 
         <label for="docxFileInput" style="display:block;font-weight:600;margin-bottom:6px;">Word Document (.docx) Upload</label>

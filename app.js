@@ -1451,43 +1451,61 @@ async function createReadingStreakRecovery() {
   const resultBox = document.getElementById('readingStreakRecoveryResult');
   const codeOutput = document.getElementById('readingStreakRecoveryCode');
   const createButton = document.getElementById('createReadingStreakRecoveryBtn');
-  if (createButton) createButton.disabled = true;
+
+  if (createButton) {
+    createButton.disabled = true;
+    createButton.textContent = 'Recovery Code සකස් කරමින්...';
+  }
+  if (status) status.textContent = 'Recovery Code එක සකස් කරමින් පවතී...';
+
+  let code = '';
   try {
+    // Generate and display the code immediately, before network operations.
+    code = makeReadingRecoveryCode();
+    if (codeOutput) codeOutput.value = code;
+    if (resultBox) resultBox.hidden = false;
+    if (status) status.textContent = 'Code එක සෑදුවා. දැන් Firebase Cloud එකට සුරක්ෂිත කරමින් පවතී...';
+
+    const recoveryHash = await hashReadingRecoveryCode(code);
     const user = await connectFirebase();
-    const existingRecoveryHash = localStorage.getItem(READING_STREAK_RECOVERY_KEY);
     const oldSnapshot = await getDoc(doc(db, 'users', user.uid, 'readingStreak', 'main'));
     const oldDates = oldSnapshot.exists() && Array.isArray(oldSnapshot.data().dates)
-      ? oldSnapshot.data().dates.filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
+      ? oldSnapshot.data().dates.filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value))
       : [];
+    const existingRecoveryHash = localStorage.getItem(READING_STREAK_RECOVERY_KEY);
     let previouslyLinkedDates = [];
     if (existingRecoveryHash) {
-      const previousRecoverySnapshot = await getDoc(doc(db, 'readingStreakRecovery', existingRecoveryHash));
-      if (previousRecoverySnapshot.exists() && Array.isArray(previousRecoverySnapshot.data().dates)) {
-        previouslyLinkedDates = previousRecoverySnapshot.data().dates
-          .filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value));
+      const previousSnapshot = await getDoc(doc(db, 'readingStreakRecovery', existingRecoveryHash));
+      if (previousSnapshot.exists() && Array.isArray(previousSnapshot.data().dates)) {
+        previouslyLinkedDates = previousSnapshot.data().dates
+          .filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value));
       }
     }
     const dates = [...new Set([...oldDates, ...previouslyLinkedDates, ...getReadingDates()])].sort();
-    const code = makeReadingRecoveryCode();
-    const recoveryHash = await hashReadingRecoveryCode(code);
+
     await setDoc(doc(db, 'readingStreakRecovery', recoveryHash), {
-      dates, schemaVersion: 2, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+      dates,
+      schemaVersion: 2,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
     });
+
     localStorage.setItem(READING_STREAK_RECOVERY_KEY, recoveryHash);
     writeReadingDatesLocally(dates);
     if (createButton) {
-      createButton.disabled = true;
-      createButton.textContent = 'Recovery Code සම්බන්ධ කර ඇත ✓';
+      createButton.textContent = 'Recovery Code සුරක්ෂිතයි ✓';
     }
-    if (codeOutput) codeOutput.value = code;
-    if (resultBox) resultBox.hidden = false;
     renderReadingStreak();
-    if (status) status.textContent = 'Recovery Code එක සාර්ථකව සාදා Firebase Cloud එකේ සුරක්ෂිත කළා. Code එක වෙනම තැනක සුරකින්න.';
+    if (status) status.textContent = 'Recovery Code එක Firebase Cloud එකේ සාර්ථකව සුරක්ෂිත කළා. දැන් එය Copy කර ආරක්ෂිතව තබාගන්න.';
   } catch (error) {
     console.error('Could not create Reading Streak recovery code:', error);
-    if (status) status.textContent = 'Recovery Code සෑදිය නොහැක: ' + (error?.code || error?.message || 'නොදන්නා දෝෂයක්') + '. Firebase Rules / Internet පරීක්ෂා කරන්න.';
+    if (status) {
+      status.textContent = code
+        ? 'Code එක පෙන්වා ඇත, නමුත් Firebase Cloud එකට සුරැකීම අසාර්ථකයි: ' + (error?.code || error?.message || 'නොදන්නා දෝෂයක්') + '. Save තහවුරු වන තුරු Code එක backup එකක් ලෙස භාවිතා නොකරන්න.'
+        : 'Recovery Code සෑදිය නොහැක: ' + (error?.message || 'නොදන්නා දෝෂයක්');
+    }
   } finally {
-    if (createButton && !localStorage.getItem(READING_STREAK_RECOVERY_KEY)) createButton.disabled = false;
+    if (createButton) createButton.disabled = false;
   }
 }
 

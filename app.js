@@ -2463,7 +2463,7 @@ async function loadChurchReadingStats() {
     const cards = [
       ['අද', todayTotal],
       ['මේ සතියේ', weekTotal],
-      ['මේ මාසයේ', monthTotal]
+      [`${now.toLocaleDateString('en-US', { month: 'short' })}. මාසයේ`, monthTotal]
     ];
     cards.forEach(([label, value]) => {
       const card = document.createElement('div');

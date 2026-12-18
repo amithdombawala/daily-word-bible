@@ -1305,12 +1305,11 @@ function renderReadingStreak() {
   const weekEl = document.getElementById('readingStreakWeek');
   const button = document.getElementById('markVerseReadBtn');
   const status = document.getElementById('readingStreakStatus');
-  if (!currentEl || !bestEl || !weekEl || !button || !status) return;
+  if (!currentEl || !weekEl || !button || !status) return;
 
   const { current, best, todayKey, dateSet } = calculateReadingStreaks(getReadingDates());
   // Show the total number of uniquely marked reading days, not only consecutive days.
   currentEl.textContent = String(dateSet.size);
-  bestEl.textContent = String(best);
 
   // A small, chart-like monthly tracker with progress and compact day tiles.
   weekEl.innerHTML = '';

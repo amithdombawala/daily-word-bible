@@ -359,6 +359,16 @@
     }
   </style>
 
+
+  <style id="readingStreakRecoveryAccordionFix">
+    #readingStreakRecoveryPanel > summary::-webkit-details-marker { display:none; }
+    #readingStreakRecoveryPanel > summary::marker { content:""; }
+    #readingStreakRecoveryPanel[open] .reading-recovery-chevron { transform:rotate(180deg); }
+    #readingStreakRecoveryPanel:not([open]) { padding-top:12px !important; padding-bottom:12px !important; }
+    body[data-theme="dark"] #readingStreakRecoveryPanel > summary { color:#f0d39e !important; }
+    body[data-theme="dark"] #readingStreakRecoveryPanel .reading-recovery-chevron { color:#f0d39e !important; }
+  </style>
+
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">
 
@@ -459,8 +469,12 @@
       <div id="readingStreakWeek" aria-label="මෙම මාසයේ දිනපතා කියවීම්" style="display:block;margin:10px 0 14px;"></div>
       <button type="button" id="markVerseReadBtn" style="width:100%;font-family:inherit;font-weight:600;border-radius:12px;padding:12px 16px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:none;">✓ අද දවසේ පදය කියෙව්වා</button>
       <div id="readingStreakStatus" role="status" aria-live="polite" style="margin-top:9px;color:#52695c;font-size:0.85rem;">අද පදය කියවා අවසන් වූ පසු බොත්තම ඔබන්න.</div>
-      <div id="readingStreakRecoveryPanel" style="margin-top:14px;padding:13px;border:1px solid #d9e2dc;border-radius:14px;background:#f4f7f4;">
-        <strong style="display:block;color:#20382e;font-size:.92rem;margin-bottom:4px;">🔐 Reading Streak Backup · Recovery Code</strong>
+      <details id="readingStreakRecoveryPanel" style="margin-top:14px;padding:13px;border:1px solid #d9e2dc;border-radius:14px;background:#f4f7f4;">
+        <summary style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;color:#20382e;font-size:.92rem;font-weight:750;">
+          <span>🔐 Reading Streak Backup · Recovery Code</span>
+          <span class="reading-recovery-chevron" aria-hidden="true" style="font-size:1.15rem;transition:transform .2s;">⌄</span>
+        </summary>
+        <div id="readingStreakRecoveryContent" style="padding-top:10px;">
         <p style="margin:0 0 10px;color:#52695c;font-size:.82rem;line-height:1.6;">Cache මැකුණත් හෝ වෙනත් දුරකථනයකින් භාවිතා කළත් ඔබගේ කියවීම් ඉතිහාසය නැවත ලබාගැනීමට Recovery Code එකක් සාදා සුරකින්න. Gmail Login අවශ්‍ය නැහැ.</p>
         <button type="button" id="createReadingStreakRecoveryBtn" style="width:100%;border:0;border-radius:10px;padding:10px 12px;background:#e4c38a;color:#182b20;font-family:inherit;font-weight:750;cursor:pointer;">+ Recovery Code එකක් සාදන්න</button>
         <div id="readingStreakRecoveryResult" hidden style="margin-top:10px;">
@@ -473,7 +487,8 @@
         <label for="readingStreakRecoveryInput" style="display:block;font-size:.82rem;color:#52695c;margin-bottom:5px;">දැනට තිබෙන Recovery Code එකෙන් Streak එක ලබාගන්න</label>
         <input id="readingStreakRecoveryInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%;box-sizing:border-box;border:1px solid #cbd8ce;border-radius:9px;padding:11px;background:#fff;color:#20382e;font-size:.86rem;letter-spacing:.04em;">
         <button type="button" id="restoreReadingStreakBtn" style="width:100%;margin-top:7px;border:0;border-radius:10px;padding:10px 12px;background:#20382e;color:#fff;font-family:inherit;font-weight:750;cursor:pointer;">පැරණි Reading Streak එක ලබාගන්න</button>
-      </div>
+        </div>
+      </details>
     </section>
 
     <!-- Related Verses -->

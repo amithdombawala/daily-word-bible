@@ -44,18 +44,18 @@ footer{text-align:center;color:#77857b;font-size:.78rem;padding:20px}
 @media(max-width:760px){.testament-browser{grid-template-columns:1fr;gap:10px}}
 @media(max-width:600px){.testament-section{padding:11px;margin:0}.book-grid{grid-template-columns:1fr;gap:6px}.book-card{padding:8px 10px}.book-card-name{font-size:.88rem}.testament-heading h3{font-size:1.2rem}.testament-heading p{font-size:.78rem}.controls{grid-template-columns:minmax(0,1fr) minmax(112px,.78fr) auto;gap:5px;padding:6px;margin:6px 0 9px}.controls select{height:44px;font-size:.82rem;padding:6px}.controls button{height:44px;padding:6px 8px;font-size:.78rem;white-space:normal;line-height:1.25}}
 
-/* Compact mobile testament dropdowns */
-.book-picker>summary{display:none}
+/* Testament book dropdowns: visible on desktop and mobile */
+.book-picker{margin-top:8px}
+.book-picker>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;padding:11px 12px;border:1px solid #cbd8c9;border-radius:10px;background:#edf2e9;color:#20382e;font-weight:800;cursor:pointer}
+.book-picker>summary::-webkit-details-marker{display:none}
+.book-picker>summary:after{content:'▾';font-size:1.1rem;color:#80602e}
+.book-picker[open]>summary:after{content:'▴'}
+.book-picker>summary span{margin-left:auto;font-size:.75rem;color:#80602e;background:#fffefa;border-radius:20px;padding:3px 8px}
+.book-picker:not([open]) .book-grid{display:none}
+.book-picker[open] .book-grid{display:grid;margin-top:8px;max-height:50vh;overflow-y:auto;padding:2px}
 @media(max-width:600px){
  .testament-browser{grid-template-columns:1fr;gap:9px}
- .book-picker{margin-top:8px}
- .book-picker>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;padding:11px 12px;border:1px solid #cbd8c9;border-radius:10px;background:#edf2e9;color:#20382e;font-weight:800;cursor:pointer}
- .book-picker>summary::-webkit-details-marker{display:none}
- .book-picker>summary:after{content:'▾';font-size:1.1rem;color:#80602e}
- .book-picker[open]>summary:after{content:'▴'}
- .book-picker>summary span{margin-left:auto;font-size:.75rem;color:#80602e;background:#fffefa;border-radius:20px;padding:3px 8px}
- .book-picker:not([open]) .book-grid{display:none}
- .book-picker[open] .book-grid{display:grid;margin-top:8px;max-height:42vh;overflow-y:auto;padding:2px}
+ .book-picker[open] .book-grid{max-height:42vh}
 }
 </style>
 </head>

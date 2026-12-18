@@ -1565,6 +1565,7 @@ document.getElementById('markVerseReadBtn')?.addEventListener('click', async () 
   }
 });
 
+window.createReadingStreakRecovery = createReadingStreakRecovery;
 document.getElementById('createReadingStreakRecoveryBtn')?.addEventListener('click', createReadingStreakRecovery);
 document.getElementById('restoreReadingStreakBtn')?.addEventListener('click', restoreReadingStreakWithRecoveryCode);
 document.getElementById('copyReadingStreakRecoveryBtn')?.addEventListener('click', async () => {

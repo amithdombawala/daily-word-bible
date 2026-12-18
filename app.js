@@ -1451,18 +1451,23 @@ async function createReadingStreakRecovery() {
   const resultBox = document.getElementById('readingStreakRecoveryResult');
   const codeOutput = document.getElementById('readingStreakRecoveryCode');
   const createButton = document.getElementById('createReadingStreakRecoveryBtn');
-  if (localStorage.getItem(READING_STREAK_RECOVERY_KEY)) {
-    if (status) status.textContent = 'මෙම device එකට Recovery Code එකක් දැනටමත් සම්බන්ධයි. අලුත් device එකකදී පැරණි Code එක භාවිතා කරන්න.';
-    return;
-  }
   if (createButton) createButton.disabled = true;
   try {
     const user = await connectFirebase();
+    const existingRecoveryHash = localStorage.getItem(READING_STREAK_RECOVERY_KEY);
     const oldSnapshot = await getDoc(doc(db, 'users', user.uid, 'readingStreak', 'main'));
     const oldDates = oldSnapshot.exists() && Array.isArray(oldSnapshot.data().dates)
-      ? oldSnapshot.data().dates.filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value))
+      ? oldSnapshot.data().dates.filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
       : [];
-    const dates = [...new Set([...oldDates, ...getReadingDates()])].sort();
+    let previouslyLinkedDates = [];
+    if (existingRecoveryHash) {
+      const previousRecoverySnapshot = await getDoc(doc(db, 'readingStreakRecovery', existingRecoveryHash));
+      if (previousRecoverySnapshot.exists() && Array.isArray(previousRecoverySnapshot.data().dates)) {
+        previouslyLinkedDates = previousRecoverySnapshot.data().dates
+          .filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value));
+      }
+    }
+    const dates = [...new Set([...oldDates, ...previouslyLinkedDates, ...getReadingDates()])].sort();
     const code = makeReadingRecoveryCode();
     const recoveryHash = await hashReadingRecoveryCode(code);
     await setDoc(doc(db, 'readingStreakRecovery', recoveryHash), {
@@ -1480,7 +1485,7 @@ async function createReadingStreakRecovery() {
     if (status) status.textContent = 'Recovery Code එක සාර්ථකව සාදා Firebase Cloud එකේ සුරක්ෂිත කළා. Code එක වෙනම තැනක සුරකින්න.';
   } catch (error) {
     console.error('Could not create Reading Streak recovery code:', error);
-    if (status) status.textContent = 'Recovery Code සෑදිය නොහැක. Firebase Rules සහ Internet connection පරීක්ෂා කරන්න.';
+    if (status) status.textContent = 'Recovery Code සෑදිය නොහැක: ' + (error?.code || error?.message || 'නොදන්නා දෝෂයක්') + '. Firebase Rules / Internet පරීක්ෂා කරන්න.';
   } finally {
     if (createButton && !localStorage.getItem(READING_STREAK_RECOVERY_KEY)) createButton.disabled = false;
   }

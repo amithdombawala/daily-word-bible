@@ -1451,6 +1451,10 @@ async function createReadingStreakRecovery() {
   const resultBox = document.getElementById('readingStreakRecoveryResult');
   const codeOutput = document.getElementById('readingStreakRecoveryCode');
   const createButton = document.getElementById('createReadingStreakRecoveryBtn');
+  if (localStorage.getItem(READING_STREAK_RECOVERY_KEY)) {
+    if (status) status.textContent = 'මෙම device එකට Recovery Code එකක් දැනටමත් සම්බන්ධයි. අලුත් device එකකදී පැරණි Code එක භාවිතා කරන්න.';
+    return;
+  }
   if (createButton) createButton.disabled = true;
   try {
     const user = await connectFirebase();
@@ -1466,6 +1470,10 @@ async function createReadingStreakRecovery() {
     });
     localStorage.setItem(READING_STREAK_RECOVERY_KEY, recoveryHash);
     writeReadingDatesLocally(dates);
+    if (createButton) {
+      createButton.disabled = true;
+      createButton.textContent = 'Recovery Code සම්බන්ධ කර ඇත ✓';
+    }
     if (codeOutput) codeOutput.value = code;
     if (resultBox) resultBox.hidden = false;
     renderReadingStreak();

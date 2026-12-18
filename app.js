@@ -1482,7 +1482,7 @@ async function createReadingStreakRecovery() {
     console.error('Could not create Reading Streak recovery code:', error);
     if (status) status.textContent = 'Recovery Code සෑදිය නොහැක. Firebase Rules සහ Internet connection පරීක්ෂා කරන්න.';
   } finally {
-    if (createButton) createButton.disabled = false;
+    if (createButton && !localStorage.getItem(READING_STREAK_RECOVERY_KEY)) createButton.disabled = false;
   }
 }
 

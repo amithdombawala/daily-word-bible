@@ -2531,24 +2531,30 @@ async function loadChurchReadingStats() {
   if (!summary || !daysList) return;
   if (status) status.textContent = 'සභාවේ කියවීම් දත්ත ලබාගනිමින්...';
   try {
-    const installSnapshot = await getDocs(collection(db, 'churchAppInstallations'));
     const installSummary = document.getElementById('churchAppInstallSummary');
     const installStatus = document.getElementById('churchAppInstallStatus');
-    if (installSummary) {
-      installSummary.replaceChildren();
-      const card = document.createElement('div');
-      card.style.cssText = 'background:#f0f5f1;border:1px solid #d9e2dc;border-radius:12px;padding:12px;text-align:center;';
-      const label = document.createElement('div');
-      label.textContent = 'වාර්තා වූ App Installations';
-      label.style.cssText = 'font-size:.8rem;color:#52695c;';
-      const number = document.createElement('strong');
-      number.textContent = String(installSnapshot.size);
-      number.style.cssText = 'display:block;font-size:1.65rem;color:#1d3b2b;margin-top:3px;';
-      card.append(label, number);
-      installSummary.appendChild(card);
-    }
-    if (installStatus) {
-      installStatus.textContent = 'Install කළ App එක අවම වශයෙන් එක් වරක් විවෘත කළ විට ගණනට එක්වේ. Browser එකෙන් පමණක් භාවිත කරන අය මෙයට ඇතුළත් නොවේ.';
+    try {
+      const installSnapshot = await getDocs(collection(db, 'churchAppInstallations'));
+      if (installSummary) {
+        installSummary.replaceChildren();
+        const card = document.createElement('div');
+        card.style.cssText = 'background:#f0f5f1;border:1px solid #d9e2dc;border-radius:12px;padding:12px;text-align:center;';
+        const label = document.createElement('div');
+        label.textContent = 'වාර්තා වූ App Installations';
+        label.style.cssText = 'font-size:.8rem;color:#52695c;';
+        const number = document.createElement('strong');
+        number.textContent = String(installSnapshot.size);
+        number.style.cssText = 'display:block;font-size:1.65rem;color:#1d3b2b;margin-top:3px;';
+        card.append(label, number);
+        installSummary.appendChild(card);
+      }
+      if (installStatus) {
+        installStatus.textContent = 'Install කළ App එක අවම වශයෙන් එක් වරක් විවෘත කළ විට ගණනට එක්වේ. Browser එකෙන් පමණක් භාවිත කරන අය මෙයට ඇතුළත් නොවේ.';
+      }
+    } catch (installError) {
+      console.warn('Could not load PWA installation statistics:', installError);
+      if (installSummary) installSummary.textContent = 'Install ගණන ලබාගත නොහැක.';
+      if (installStatus) installStatus.textContent = 'Firestore Rules තුළ churchAppInstallations අවසර එකතු කළ පසු ගණන පෙන්වයි.';
     }
 
     const snapshot = await getDocs(collection(db, 'churchReadingClaims'));

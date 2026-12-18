@@ -57,6 +57,37 @@ footer{text-align:center;color:#77857b;font-size:.78rem;padding:20px}
  .testament-browser{grid-template-columns:1fr;gap:9px}
  .book-picker[open] .book-grid{max-height:42vh}
 }
+
+/* Refined Bible Commentary page layout */
+body{background:linear-gradient(180deg,#e9eee7 0,#f4f3ed 360px);line-height:1.8}
+header{position:relative;overflow:hidden;padding:34px 18px 40px;background:radial-gradient(ellipse at 12% 0%,#547b5c 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#8b754b55 0,transparent 32%),linear-gradient(135deg,#14291e,#20382e 58%,#315b40);box-shadow:0 8px 24px #14291e20}
+header:after{content:"";display:block;width:90px;height:2px;margin:17px auto 0;background:linear-gradient(90deg,transparent,#d7b46e,transparent)}
+header h1{letter-spacing:.2px;text-shadow:0 2px 12px #0003}
+main{max-width:980px;margin:22px auto;padding:0 16px 42px}
+.intro{padding:clamp(16px,3vw,28px);border-color:#dce4d8;border-radius:20px;box-shadow:0 12px 32px #20382e10}
+.intro h2{font-size:clamp(1.2rem,2.6vw,1.55rem);margin-top:7px}
+.intro>p{max-width:780px;color:#53645a}
+.testament-browser{gap:16px;margin:22px 0 18px}
+.testament-section{padding:16px;border-radius:17px;border-color:#dce4d8;box-shadow:0 8px 24px #20382e0c}
+.testament-heading{min-height:74px;margin-bottom:12px}
+.testament-heading h3{font-size:1.25rem}
+.testament-count{background:#e8efe5;border:1px solid #d6e2d3;padding:6px 10px}
+.book-picker>summary{padding:13px 14px;border-radius:12px;background:linear-gradient(110deg,#edf3e9,#f8f6ed);border-color:#d6e1d3;box-shadow:inset 0 1px #fff;transition:background .2s,border-color .2s}
+.book-picker>summary:hover{background:#e6efe3;border-color:#9db39b}
+.book-picker[open] .book-grid{max-height:54vh;padding:4px 3px}
+.book-grid{gap:7px}
+.book-card{position:relative;min-height:58px;padding:9px 12px 8px 15px;border-radius:10px;border-color:#e0e7dd;box-shadow:0 2px 7px #20382e08}
+.book-card:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:4px;background:#d5dfd2}
+.book-card:not(:disabled):hover:before{background:#b58b45}
+.book-card-active:before{background:#b58b45}
+.controls{margin:18px 0 12px;padding:10px;border-radius:13px;gap:8px;background:#edf2e9;box-shadow:0 4px 14px #20382e08}
+.controls select,.controls button{border-radius:10px}
+.controls button{box-shadow:0 3px 8px #20382e20}
+.study{padding:clamp(16px,3vw,26px);border-radius:18px;box-shadow:0 10px 28px #20382e0d}
+.study h2{line-height:1.5}
+@media(max-width:760px){main{margin:14px auto;padding:0 11px 30px}.testament-browser{gap:12px}.testament-section{padding:13px}}
+@media(max-width:600px){header{padding:27px 14px 31px}.intro{border-radius:16px}.testament-heading{min-height:0}.book-card{min-height:54px}.book-picker[open] .book-grid{max-height:45vh}.controls{margin-top:14px}}
+
 </style>
 </head>
 <body>
@@ -74,7 +105,7 @@ footer{text-align:center;color:#77857b;font-size:.78rem;padding:20px}
 </div>
 <div class="testament-section new-testament-section">
   <div class="testament-heading"><div><span class="testament-kicker">NEW TESTAMENT</span><h3>අලුත් ගිවිසුම</h3><p>පොත් 27 · යේසුස් ක්‍රිස්තුස් වහන්සේගේ ජීවිතය, ඉගැන්වීම් සහ මුල් සභාව</p></div><span class="testament-count">27 පොත්</span></div>
-  <p class="testament-note">අලුත් ගිවිසුමේ පොත් 27ම මෙහි ලැයිස්තුගත කර ඇත. ඒවායේ පරිච්ඡේද අධ්‍යයන අනුපිළිවෙළින් එකතු කරමින් පවතී.</p>
+  
   <details class="book-picker"><summary>අලුත් ගිවිසුමේ පොත් තෝරන්න <span>පොත් 27</span></summary><div id="newTestamentBooks" class="book-grid" aria-label="අලුත් ගිවිසුමේ පොත්"></div></details>
 
 </div></div>

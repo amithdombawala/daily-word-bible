@@ -319,6 +319,46 @@
       box-shadow:0 0 0 2px rgba(195,154,84,.22),0 3px 8px rgba(0,0,0,.28) !important;
     }
   </style>
+
+  <style id="readingStreakRecoveryDarkModeFix">
+    /* Recovery Code controls: preserve contrast against global dark-mode overrides. */
+    body[data-theme="dark"] #readingStreakSection #readingStreakRecoveryPanel {
+      background:#202f25 !important;
+      border-color:#526b5a !important;
+    }
+    body[data-theme="dark"] #readingStreakSection #createReadingStreakRecoveryBtn {
+      background:#e4c38a !important;
+      color:#182b20 !important;
+      -webkit-text-fill-color:#182b20 !important;
+      border:1px solid #f0d39e !important;
+      opacity:1 !important;
+    }
+    body[data-theme="dark"] #readingStreakSection #copyReadingStreakRecoveryBtn {
+      background:#26382d !important;
+      color:#f0f6f1 !important;
+      -webkit-text-fill-color:#f0f6f1 !important;
+      border:1px solid #6b826f !important;
+    }
+    body[data-theme="dark"] #readingStreakSection #restoreReadingStreakBtn {
+      background:#2e6748 !important;
+      color:#ffffff !important;
+      -webkit-text-fill-color:#ffffff !important;
+      border:1px solid #75a889 !important;
+    }
+    body[data-theme="dark"] #readingStreakSection #readingStreakRecoveryInput,
+    body[data-theme="dark"] #readingStreakSection #readingStreakRecoveryCode {
+      background:#111d16 !important;
+      color:#f0f6f1 !important;
+      -webkit-text-fill-color:#f0f6f1 !important;
+      border-color:#617968 !important;
+    }
+    body[data-theme="dark"] #readingStreakSection #readingStreakRecoveryPanel label,
+    body[data-theme="dark"] #readingStreakSection #readingStreakRecoveryPanel p,
+    body[data-theme="dark"] #readingStreakSection #readingStreakRecoveryPanel strong {
+      color:#e5eee8 !important;
+    }
+  </style>
+
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">
 

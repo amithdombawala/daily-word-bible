@@ -2440,9 +2440,16 @@ async function loadChurchReadingStats() {
     const counts = new Map();
     snapshot.forEach(item => {
       const data = item.data() || {};
-      const stamp = data.createdAt?.toDate ? data.createdAt.toDate() : null;
-      if (!stamp || Number.isNaN(stamp.getTime())) return;
-      const key = getLocalDateKey(stamp);
+      // Prefer the explicit Sri Lanka local date saved at reading time.
+      // Fall back to createdAt only for older claim documents.
+      let key = typeof data.dateKey === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(data.dateKey)
+        ? data.dateKey
+        : '';
+      if (!key) {
+        const stamp = data.createdAt?.toDate ? data.createdAt.toDate() : null;
+        if (!stamp || Number.isNaN(stamp.getTime())) return;
+        key = getLocalDateKey(stamp);
+      }
       counts.set(key, (counts.get(key) || 0) + 1);
     });
     const now = new Date();

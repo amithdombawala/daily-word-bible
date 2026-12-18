@@ -45,7 +45,7 @@ def todays_verse():
 ref, summary, verse_text = todays_verse()
 prompt = (
  "Create a clean, photorealistic, cinematic biblical-era photograph that visually depicts the central event or message of this Bible passage. "
- f"Biblical reference for visual context only: {ref}. Scene context: {summary or verse_text[:900]}. "
+ f"Scene context only: {summary or verse_text[:900]}. "
  "Historically plausible ancient Near Eastern setting, authentic period clothing and architecture, "
  "natural human expressions, reverent dramatic cinematic lighting, rich realistic textures, wide landscape composition. "
  "The image must look like a real film still, with the biblical scene filling the entire frame. "

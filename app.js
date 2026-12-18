@@ -2568,7 +2568,7 @@ async function loadChurchReadingStats() {
     }
 
     const snapshot = await getDocs(collection(db, 'churchReadingClaims'));
-    const uniqueClaimsByDate = new Map();
+    const claimsByDate = new Map();
     snapshot.forEach(item => {
       const data = item.data() || {};
       // Prefer the explicit Sri Lanka local date saved at reading time.
@@ -2581,16 +2581,20 @@ async function loadChurchReadingStats() {
         if (!stamp || Number.isNaN(stamp.getTime())) return;
         key = getLocalDateKey(stamp);
       }
-      // New records are unique per installation/day. For legacy records,
-      // retain one count per Firebase UID/day without changing stored data.
-      const uniqueKey = data.installId
-        ? 'install:' + data.installId
-        : 'legacy-uid:' + (data.uid || item.id);
-      if (!uniqueClaimsByDate.has(key)) uniqueClaimsByDate.set(key, new Set());
-      uniqueClaimsByDate.get(key).add(uniqueKey);
+      if (!claimsByDate.has(key)) {
+        claimsByDate.set(key, { installations: new Set(), legacyUids: new Set() });
+      }
+      const dayClaims = claimsByDate.get(key);
+      if (data.installId) dayClaims.installations.add(data.installId);
+      else dayClaims.legacyUids.add(data.uid || item.id);
     });
     const counts = new Map();
-    uniqueClaimsByDate.forEach((uniqueClaims, key) => counts.set(key, uniqueClaims.size));
+    claimsByDate.forEach((dayClaims, key) => {
+      // During migration, use the larger set rather than adding old UID
+      // records to new installation records. This avoids double-counting
+      // the same installation when old and new claim formats overlap.
+      counts.set(key, Math.max(dayClaims.installations.size, dayClaims.legacyUids.size));
+    });
     const now = new Date();
     const todayKey = getLocalDateKey(now);
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);

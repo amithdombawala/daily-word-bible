@@ -67,7 +67,7 @@
  const main=root.parentElement;
  [...main.children].forEach(el=>{if(el!==root && !el.classList.contains('footer') && !el.classList.contains('to-top'))el.style.display='none';});
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const dateLabel=d=>{try{return new Intl.DateTimeFormat('si-LK',{year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Colombo'}).format(new Date(d+'T12:00:00+05:30'))}catch(e){return d}}; const archiveDateLabel=d=>{try{return new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'Asia/Colombo'}).format(new Date(d+'T12:00:00+05:30'))}catch(e){return d}};
+ const dateLabel=d=>{try{return new Intl.DateTimeFormat('si-LK',{year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Colombo'}).format(new Date(d+'T12:00:00+05:30'))}catch(e){return d}}; const archiveDateLabel=d=>{try{const date=new Date(d+'T12:00:00+05:30');const months=['Jan.','Feb.','Mar.','Apr.','May.','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];return months[date.getUTCMonth()]+' '+date.getUTCDate()}catch(e){return d}};
  try{
   const [libRes,dayRes,archiveRes]=await Promise.all([fetch('./characters.json?v='+Date.now()),fetch('./daily-character.json?v='+Date.now()),fetch('./character-archive.json?v='+Date.now())]);
   if(!libRes.ok||!dayRes.ok||!archiveRes.ok)throw new Error('දත්ත ගොනු පූරණය කළ නොහැක');
@@ -78,7 +78,7 @@
   document.getElementById('daily-date').textContent='අද දින · '+dateLabel(today.date);document.getElementById('daily-date').dataset.date=today.date;
   renderStudy(today.characterId);
   const sorted=[...history].reverse();
-  document.getElementById('character-archive').innerHTML=sorted.map((entry,i)=>{const c=byId[entry.characterId];if(!c)return '';return '<button class="archive-entry" type="button" data-id="'+esc(entry.characterId)+'" data-date="'+esc(entry.date)+'"><strong>'+esc(c.name)+'</strong><small>'+esc(dateLabel(entry.date))+' · '+(entry.cycle?'චක්‍රය '+entry.cycle:'')+'</small></button>'}).join('');
+  document.getElementById('character-archive').innerHTML=sorted.map((entry,i)=>{const c=byId[entry.characterId];if(!c)return '';return '<button class="archive-entry" type="button" data-id="'+esc(entry.characterId)+'" data-date="'+esc(entry.date)+'"><strong>'+esc(c.name)+'</strong><small>'+esc(archiveDateLabel(entry.date))+' · '+(entry.cycle?'චක්‍රය '+entry.cycle:'')+'</small></button>'}).join('');
   document.getElementById('character-archive').addEventListener('click',e=>{const b=e.target.closest('.archive-entry');if(!b)return;const c=byId[b.dataset.id];if(!c)return;document.getElementById('daily-date').textContent='සුරැකි අධ්‍යයනය · '+dateLabel(b.dataset.date);document.getElementById('daily-date').dataset.date=b.dataset.date;renderStudy(b.dataset.id);});
  }catch(err){document.getElementById('daily-study').innerHTML='<p class="daily-loading">දෛනික අධ්‍යයනය පූරණය කිරීමේ ගැටලුවක් ඇතිවිය. පිටුව නැවත Refresh කරන්න.</p>';console.error(err);}
 })();

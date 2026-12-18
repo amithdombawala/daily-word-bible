@@ -1764,7 +1764,7 @@ connectFirebase()
       try {
         await recordChurchDailyReading();
       } catch (error) {
-        console.warn('Could not sync today's church reading claim:', error);
+        console.warn("Could not sync today's church reading claim:", error);
       }
     }
   })

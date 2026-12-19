@@ -1125,6 +1125,22 @@
 
   <script type="module" src="app.js?v=20261219-reading-request-fix"></script>
   <script>
+    // Keep the request button responsive and show a clear error if app.js fails to load.
+    (() => {
+      const button = document.getElementById('submitReadingStreakRequestBtn');
+      const status = document.getElementById('readingStreakRequestStatus');
+      if (!button || !status) return;
+      button.addEventListener('click', () => {
+        if (typeof window.submitReadingStreakRequest === 'function') {
+          window.submitReadingStreakRequest();
+        } else {
+          status.textContent = 'Reading Streak JavaScript එක Load වී නැහැ. Page එක නැවත Load කරන්න; තවමත් මෙය පවතී නම් මට දන්වන්න.';
+          status.style.color = '#a12d25';
+        }
+      });
+    })();
+  </script>
+  <script>
     // Independent visible click feedback: this runs even if the app module
     // is delayed or fails before attaching its Firebase reading handler.
     (() => {

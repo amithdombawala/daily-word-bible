@@ -1394,7 +1394,7 @@ function renderReadingStreak() {
 
   const calendar = document.createElement('div');
   calendar.style.cssText = 'display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;';
-  ['ඉ','ස','අ','බ','බ්‍ර','සි','සෙ'].forEach(name => {
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(name => {
     const heading = document.createElement('div');
     heading.textContent = name;
     heading.style.cssText = 'text-align:center;font-size:.59rem;color:#819087;padding:1px 0 3px;font-weight:700;';

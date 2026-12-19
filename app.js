@@ -1744,43 +1744,62 @@ async function connectFirebase() {
 
 // Members can request approval for a missed reading date.
 async function submitReadingStreakRequest() {
-  const dateInput = document.getElementById('readingStreakMissedDate');
+  const fromInput = document.getElementById('readingStreakMissedDateFrom');
+  const toInput = document.getElementById('readingStreakMissedDateTo');
   const status = document.getElementById('readingStreakRequestStatus');
   const button = document.getElementById('submitReadingStreakRequestBtn');
-  const dateKey = dateInput?.value || '';
+  const dateFrom = fromInput?.value || '';
+  const dateTo = toInput?.value || '';
   if (status) status.textContent = 'ඉල්ලීම පරීක්ෂා කරමින්...';
   const todayKey = getLocalDateKey(new Date());
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey) || dateKey > todayKey) {
-    if (status) status.textContent = 'කරුණාකර අද හෝ ඊට පෙර නිවැරදි දිනයක් තෝරන්න.';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateFrom) || !/^\d{4}-\d{2}-\d{2}$/.test(dateTo) || dateFrom > dateTo || dateTo > todayKey) {
+    if (status) status.textContent = 'කරුණාකර නිවැරදි ආරම්භක සහ අවසන් දිනයන් තෝරන්න. අනාගත දිනයක් තෝරාගත නොහැක.';
     return;
   }
+  const start = new Date(dateFrom + 'T12:00:00');
+  const end = new Date(dateTo + 'T12:00:00');
+  const dayCount = Math.round((end - start) / 86400000) + 1;
+  if (dayCount > 31) {
+    if (status) status.textContent = 'එක් ඉල්ලීමකින් උපරිම දින 31ක් පමණක් තෝරාගත හැක.';
+    return;
+  }
+  const requestedDates = [];
+  for (let i = 0; i < dayCount; i++) {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    requestedDates.push(getLocalDateKey(d));
+  }
   const existingDates = getReadingDates();
-  if (existingDates.includes(dateKey)) {
-    if (status) status.textContent = 'මෙම දිනය දැනටමත් ඔබගේ Reading Streak එකේ සටහන් වී ඇත.';
+  const missingDates = requestedDates.filter(date => !existingDates.includes(date));
+  if (!missingDates.length) {
+    if (status) status.textContent = 'තෝරාගත් සියලු දිනයන් දැනටමත් Reading Streak එකේ සටහන් වී ඇත.';
     return;
   }
   if (button) button.disabled = true;
   try {
     const user = await connectFirebase();
-    const requestRef = doc(db, 'readingStreakRequests', user.uid + '_' + dateKey);
+    const requestId = user.uid + '_' + dateFrom + '_' + dateTo;
+    const requestRef = doc(db, 'readingStreakRequests', requestId);
     const oldRequest = await getDoc(requestRef);
     if (oldRequest.exists()) {
       const state = oldRequest.data().status;
       if (status) status.textContent = state === 'approved'
-        ? 'මෙම දිනය දැනටමත් Admin විසින් අනුමත කර ඇත. App එක නැවත විවෘත කර Streak එක Sync කරන්න.'
-        : state === 'pending' ? 'මෙම දිනය සඳහා ඉල්ලීමක් දැනටමත් යවා ඇත.'
-        : 'මෙම දිනය සඳහා පෙර ඉල්ලීමක් තිබේ. Admin සමඟ සම්බන්ධ වන්න.';
+        ? 'මෙම දිනයන් සඳහා ඉල්ලීම දැනටමත් අනුමත කර ඇත. App එක නැවත විවෘත කර Streak එක Sync කරන්න.'
+        : state === 'pending' ? 'මෙම දිනයන් සඳහා ඉල්ලීමක් දැනටමත් යවා ඇත.'
+        : 'මෙම දිනයන් සඳහා පෙර ඉල්ලීමක් තිබේ. Admin සමඟ සම්බන්ධ වන්න.';
       return;
     }
     await setDoc(requestRef, {
       uid: user.uid,
-      dateKey,
+      dateFrom,
+      dateTo,
       recoveryHash: localStorage.getItem(READING_STREAK_RECOVERY_KEY) || '',
       status: 'pending',
       createdAt: serverTimestamp()
     });
-    if (status) status.textContent = 'ඔබගේ ඉල්ලීම Admin වෙත යවා ඇත. අනුමත වූ පසු App එක නැවත විවෘත කරන්න.';
-    if (dateInput) dateInput.value = '';
+    if (status) status.textContent = 'ඔබගේ ' + missingDates.length + ' දින සඳහා ඉල්ලීම Admin වෙත යවා ඇත. අනුමත වූ පසු App එක නැවත විවෘත කරන්න.';
+    if (fromInput) fromInput.value = '';
+    if (toInput) toInput.value = '';
   } catch (error) {
     console.error('Reading streak request failed:', error);
     if (status) status.textContent = 'ඉල්ලීම යැවිය නොහැක. Internet සහ Firestore Rules පරීක්ෂා කරන්න.';
@@ -1810,7 +1829,7 @@ async function loadAdminReadingStreakRequests() {
       card.style.cssText = 'padding:11px;margin:8px 0;border:1px solid #d9e2dc;border-radius:11px;background:#fff;';
       const title = document.createElement('div');
       title.style.cssText = 'font-weight:750;color:#20382e;';
-      title.textContent = 'කියවූ දිනය: ' + data.dateKey;
+      title.textContent = 'කියවූ දිනයන්: ' + (data.dateFrom || data.dateKey) + (data.dateTo && data.dateTo !== data.dateFrom ? ' සිට ' + data.dateTo : '');
       const detail = document.createElement('div');
       detail.style.cssText = 'font-size:.74rem;color:#687c70;margin:4px 0 9px;';
       detail.textContent = 'සාමාජික යොමු අංකය: ' + String(data.uid || '').slice(-8);
@@ -1842,7 +1861,19 @@ async function approveReadingStreakRequest(requestId, requestData, button) {
       : doc(db, 'users', requestData.uid, 'readingStreak', 'main');
     const targetSnap = await getDoc(targetRef);
     const currentDates = targetSnap.exists() && Array.isArray(targetSnap.data().dates) ? targetSnap.data().dates : [];
-    const dates = [...new Set([...currentDates, requestData.dateKey])].filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value)).sort();
+    const startKey = requestData.dateFrom || requestData.dateKey;
+    const endKey = requestData.dateTo || requestData.dateKey;
+    const rangeDates = [];
+    const startDate = new Date(startKey + 'T12:00:00');
+    const endDate = new Date(endKey + 'T12:00:00');
+    const dayCount = Math.round((endDate - startDate) / 86400000) + 1;
+    if (!Number.isFinite(dayCount) || dayCount < 1 || dayCount > 31) throw new Error('Invalid requested date range');
+    for (let i = 0; i < dayCount; i++) {
+      const d = new Date(startDate);
+      d.setDate(startDate.getDate() + i);
+      rangeDates.push(getLocalDateKey(d));
+    }
+    const dates = [...new Set([...currentDates, ...rangeDates])].filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value)).sort();
     await setDoc(targetRef, { dates, schemaVersion: requestData.recoveryHash ? 2 : 1, updatedAt: serverTimestamp() }, { merge: true });
     await updateDoc(doc(db, 'readingStreakRequests', requestId), { status: 'approved', reviewedAt: serverTimestamp(), reviewedBy: auth.currentUser.email || '' });
     toast('Reading Streak request approved');

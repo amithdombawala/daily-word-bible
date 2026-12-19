@@ -1324,8 +1324,8 @@ placeReadingStreakAfterMeaning();
 let selectedReadingStreakMonth = (() => {
   const today = new Date();
   return today.getFullYear() === 2027 && today.getMonth() >= 0 && today.getMonth() <= 5
-    ? today.getMonth()
-    : 0;
+    ? `2027-${String(today.getMonth()).padStart(2, '0')}`
+    : '2026-11';
 })();
 
 function renderReadingStreak() {
@@ -1343,26 +1343,34 @@ function renderReadingStreak() {
   // A small, chart-like monthly tracker with progress and compact day tiles.
   weekEl.innerHTML = '';
   weekEl.style.cssText = 'display:block;margin:10px 0 14px;padding:11px 12px 10px;background:#f3f7f3;border:1px solid #e0e9e1;border-radius:14px;';
-  const year = 2027;
-  const month = selectedReadingStreakMonth;
+  const monthOptions = [
+    { key: '2026-11', year: 2026, month: 11, si: 'දෙසැම්බර්', en: 'December' },
+    { key: '2027-00', year: 2027, month: 0, si: 'ජනවාරි', en: 'January' },
+    { key: '2027-01', year: 2027, month: 1, si: 'පෙබරවාරි', en: 'February' },
+    { key: '2027-02', year: 2027, month: 2, si: 'මාර්තු', en: 'March' },
+    { key: '2027-03', year: 2027, month: 3, si: 'අප්‍රේල්', en: 'April' },
+    { key: '2027-04', year: 2027, month: 4, si: 'මැයි', en: 'May' },
+    { key: '2027-05', year: 2027, month: 5, si: 'ජූනි', en: 'June' }
+  ];
+  const selectedMonth = monthOptions.find(item => item.key === selectedReadingStreakMonth) || monthOptions[0];
+  const year = selectedMonth.year;
+  const month = selectedMonth.month;
   const monthDates = Array.from({ length: new Date(year, month + 1, 0).getDate() }, (_, i) => new Date(year, month, i + 1));
   const completedThisMonth = monthDates.filter(date => dateSet.has(getLocalDateKey(date))).length;
   const monthHeading = document.createElement('div');
   monthHeading.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;';
   const monthSelect = document.createElement('select');
-  monthSelect.setAttribute('aria-label', '2027 කියවීම් මාසය තෝරන්න');
+  monthSelect.setAttribute('aria-label', 'කියවීම් මාසය තෝරන්න');
   monthSelect.style.cssText = 'font-size:.82rem;font-weight:750;color:#1d3b2b;background:#fff;border:1px solid #d5e1d7;border-radius:9px;padding:5px 8px;max-width:62%;';
-  const sinhalaMonths = ['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි'];
-  const englishMonths = ['January','February','March','April','May','June'];
-  sinhalaMonths.forEach((name, index) => {
+  monthOptions.forEach(item => {
     const option = document.createElement('option');
-    option.value = String(index);
-    option.textContent = `${name} · ${englishMonths[index]} 2027`;
-    option.selected = index === month;
+    option.value = item.key;
+    option.textContent = `${item.si} · ${item.en} ${item.year}`;
+    option.selected = item.key === selectedMonth.key;
     monthSelect.appendChild(option);
   });
   monthSelect.addEventListener('change', () => {
-    selectedReadingStreakMonth = Number(monthSelect.value);
+    selectedReadingStreakMonth = monthSelect.value;
     renderReadingStreak();
   });
   const monthCount = document.createElement('span');

@@ -486,17 +486,26 @@
         <p style="margin:8px 2px 12px;color:#52695c;font-size:.84rem;">අවශ්‍ය දිනය තෝරන්න. පදය තෝරාගත් පසු මෙම ලැයිස්තුව ස්වයංක්‍රීයව වැසේ.</p>
         <div id="decemberList"></div>
       </details>
-      <div id="readingStreakRequestPanel" style="margin-top:14px;padding:13px;border:1px solid #d9e2dc;border-radius:14px;background:#f4f7f4;">
-        <strong style="display:block;color:#20382e;margin-bottom:5px;">අතපසු වූ කියවීමක් සලකුණු කරගන්න</strong>
-        <p style="margin:0 0 9px;color:#52695c;font-size:.82rem;line-height:1.5;">කියවූ දිනයේ සම්පූර්ණයි ඔබන්න අමතක වූවා නම්, එම දිනය තෝරා Admin අනුමැතිය සඳහා ඉල්ලීමක් යවන්න.</p>
-        <label for="readingStreakMissedDateFrom" style="display:block;font-size:.82rem;color:#52695c;margin-bottom:5px;">ආරම්භක දිනය</label>
-        <input id="readingStreakMissedDateFrom" type="date" style="width:100%;box-sizing:border-box;border:1px solid #cbd8ce;border-radius:9px;padding:10px;background:#fff;color:#20382e;font:inherit;">
-        <label for="readingStreakMissedDateTo" style="display:block;font-size:.82rem;color:#52695c;margin:9px 0 5px;">අවසන් දිනය</label>
-        <input id="readingStreakMissedDateTo" type="date" style="width:100%;box-sizing:border-box;border:1px solid #cbd8ce;border-radius:9px;padding:10px;background:#fff;color:#20382e;font:inherit;">
-        <small style="display:block;margin-top:6px;color:#687c70;font-size:.75rem;">එක් ඉල්ලීමකින් උපරිම දින 31ක් තෝරාගත හැක.</small>
-        <button type="button" id="submitReadingStreakRequestBtn" style="width:100%;margin-top:8px;border:0;border-radius:10px;padding:10px 12px;background:#20382e;color:#fff;font-family:inherit;font-weight:750;cursor:pointer;">Admin අනුමැතියට යවන්න</button>
-        <div id="readingStreakRequestStatus" role="status" aria-live="polite" style="margin-top:8px;color:#52695c;font-size:.8rem;"></div>
-      </div>
+    </section>
+
+    <!-- Separate, compact missed-reading request dropdown -->
+    <section id="readingStreakRequestSection" style="background:linear-gradient(135deg,#fff9e9 0%,#f5f7f3 100%);border:2px solid #c39a54;border-radius:18px;padding:10px 12px;margin:0 0 12px;box-shadow:0 5px 16px rgba(125,91,35,.10);">
+      <details id="readingStreakRequestDropdown">
+        <summary style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;color:#173b29;font-weight:800;font-size:.94rem;padding:9px 10px;background:#f0e2bd;border:1px solid #c39a54;border-radius:11px;">
+          <span>අතපසු වූ කියවීමක් සලකුණු කරගන්න</span>
+          <span aria-hidden="true" style="color:#a47b3d;font-size:1.1rem;">⌄</span>
+        </summary>
+        <div id="readingStreakRequestPanel" style="padding:12px 2px 2px;">
+          <p style="margin:0 0 9px;color:#52695c;font-size:.82rem;line-height:1.5;">කියවූ දිනයේ සම්පූර්ණයි ඔබන්න අමතක වූවා නම්, එම දිනය තෝරා Admin අනුමැතිය සඳහා ඉල්ලීමක් යවන්න.</p>
+          <label for="readingStreakMissedDateFrom" style="display:block;font-size:.82rem;color:#52695c;margin-bottom:5px;">ආරම්භක දිනය</label>
+          <input id="readingStreakMissedDateFrom" type="date" style="width:100%;box-sizing:border-box;border:1px solid #cbd8ce;border-radius:9px;padding:10px;background:#fff;color:#20382e;font:inherit;">
+          <label for="readingStreakMissedDateTo" style="display:block;font-size:.82rem;color:#52695c;margin:9px 0 5px;">අවසන් දිනය</label>
+          <input id="readingStreakMissedDateTo" type="date" style="width:100%;box-sizing:border-box;border:1px solid #cbd8ce;border-radius:9px;padding:10px;background:#fff;color:#20382e;font:inherit;">
+          <small style="display:block;margin-top:6px;color:#687c70;font-size:.75rem;">එක් ඉල්ලීමකින් උපරිම දින 31ක් තෝරාගත හැක.</small>
+          <button type="button" id="submitReadingStreakRequestBtn" style="width:100%;margin-top:8px;border:0;border-radius:10px;padding:10px 12px;background:#20382e;color:#fff;font-family:inherit;font-weight:750;cursor:pointer;">Admin අනුමැතියට යවන්න</button>
+          <div id="readingStreakRequestStatus" role="status" aria-live="polite" style="margin-top:8px;color:#52695c;font-size:.8rem;"></div>
+        </div>
+      </details>
     </section>
 
     

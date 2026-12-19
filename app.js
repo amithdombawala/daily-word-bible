@@ -1748,8 +1748,9 @@ async function submitReadingStreakRequest() {
   const status = document.getElementById('readingStreakRequestStatus');
   const button = document.getElementById('submitReadingStreakRequestBtn');
   const dateKey = dateInput?.value || '';
+  if (status) status.textContent = 'ඉල්ලීම පරීක්ෂා කරමින්...';
   const todayKey = getLocalDateKey(new Date());
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateKey) || dateKey > todayKey) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey) || dateKey > todayKey) {
     if (status) status.textContent = 'කරුණාකර අද හෝ ඊට පෙර නිවැරදි දිනයක් තෝරන්න.';
     return;
   }

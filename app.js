@@ -1198,7 +1198,7 @@ displayVerse(activeVerse);
      await loadCommunityEntries(config.collection, config.listId, config.statusId, config.emptyMessage);
    } catch (error) {
      console.error('Could not submit ' + config.collection + ':', error);
-     communityStatus(config.statusId, 'පළ කිරීමට නොහැක. Firebase Rules සහ Internet connection පරීක්ෂා කරන්න.', true);
+     communityStatus(config.statusId, 'පළ කිරීමට නොහැක (' + (error?.code || 'unknown') + '). Firebase Console හි error එක පරීක්ෂා කරන්න.', true);
    } finally {
      if (submitButton) submitButton.disabled = false;
    }

@@ -1275,9 +1275,15 @@ function shiftLocalDate(date, offset) {
 function getReadingDates() {
   try {
     const dates = JSON.parse(localStorage.getItem(READING_STREAK_KEY) || '[]');
-    return Array.isArray(dates)
-      ? [...new Set(dates.filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value)))].sort()
-      : [];
+    if (!Array.isArray(dates)) return [];
+    // November 2026 was intentionally cleared from this user's personal streak history.
+    const cleaned = [...new Set(dates.filter(value =>
+      /^\d{4}-\d{2}-\d{2}$/.test(value) && !value.startsWith('2026-11-')
+    ))].sort();
+    if (cleaned.length !== dates.length) {
+      localStorage.setItem(READING_STREAK_KEY, JSON.stringify(cleaned));
+    }
+    return cleaned;
   } catch {
     return [];
   }

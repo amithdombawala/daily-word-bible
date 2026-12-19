@@ -1126,19 +1126,19 @@ displayVerse(activeVerse);
            !auth.currentUser.isAnonymous &&
            ADMIN_EMAILS.includes(signedInEmail)
          );
-         if (canDeleteCommunityEntry && ['dailyDiscussions', 'dailyTestimonies'].includes(collectionName)) {
+         if (canDeleteCommunityEntry && ['dailyDiscussions', 'prayerRequests', 'dailyTestimonies'].includes(collectionName)) {
            const deleteButton = document.createElement('button');
            deleteButton.type = 'button';
            deleteButton.textContent = 'මකන්න · Delete';
            deleteButton.style.cssText = 'margin-top:10px;border:0;border-radius:8px;padding:8px 13px;background:#8b3028;color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;';
            deleteButton.addEventListener('click', async () => {
-             if (!confirm(collectionName === 'dailyDiscussions' ? 'මෙම අදහස ස්ථිරවම මකා දමන්නද?' : 'මෙම සාක්ෂිය ස්ථිරවම මකා දමන්නද?')) return;
+             if (!confirm(collectionName === 'dailyDiscussions' ? 'මෙම අදහස ස්ථිරවම මකා දමන්නද?' : collectionName === 'prayerRequests' ? 'මෙම යාච්ඤා ඉල්ලීම ස්ථිරවම මකා දමන්නද?' : 'මෙම සාක්ෂිය ස්ථිරවම මකා දමන්නද?')) return;
              deleteButton.disabled = true;
              deleteButton.textContent = 'මකාදමමින්...';
              try {
                await deleteDoc(doc(db, collectionName, docSnap.id));
                card.remove();
-               communityStatus(statusId, collectionName === 'dailyDiscussions' ? 'අදහස මකා දැමුවා.' : 'සාක්ෂිය මකා දැමුවා.');
+               communityStatus(statusId, collectionName === 'dailyDiscussions' ? 'අදහස මකා දැමුවා.' : collectionName === 'prayerRequests' ? 'යාච්ඤා ඉල්ලීම මකා දැමුවා.' : 'සාක්ෂිය මකා දැමුවා.');
                if (!list.children.length) {
                  const empty = document.createElement('p');
                  empty.textContent = emptyMessage;
@@ -1190,7 +1190,7 @@ displayVerse(activeVerse);
        uid: user.uid,
        displayName: displayName.slice(0, 40),
        text: text.slice(0, config.maxLength),
-       ...(config.collection === 'dailyTestimonies' ? { dateKey: getLocalDateKey(new Date()) } : {}),
+       ...(['dailyTestimonies', 'prayerRequests'].includes(config.collection) ? { dateKey: getLocalDateKey(new Date()) } : {}),
        createdAt: serverTimestamp()
      });
      if (textInput) textInput.value = '';

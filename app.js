@@ -1321,6 +1321,13 @@ function placeReadingStreakAfterMeaning() {
 
 placeReadingStreakAfterMeaning();
 
+let selectedReadingStreakMonth = (() => {
+  const today = new Date();
+  return today.getFullYear() === 2027 && today.getMonth() >= 0 && today.getMonth() <= 5
+    ? today.getMonth()
+    : 0;
+})();
+
 function renderReadingStreak() {
   const currentEl = document.getElementById('currentReadingStreak');
   const bestEl = document.getElementById('bestReadingStreak');
@@ -1336,24 +1343,32 @@ function renderReadingStreak() {
   // A small, chart-like monthly tracker with progress and compact day tiles.
   weekEl.innerHTML = '';
   weekEl.style.cssText = 'display:block;margin:10px 0 14px;padding:11px 12px 10px;background:#f3f7f3;border:1px solid #e0e9e1;border-radius:14px;';
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth();
+  const year = 2027;
+  const month = selectedReadingStreakMonth;
   const monthDates = Array.from({ length: new Date(year, month + 1, 0).getDate() }, (_, i) => new Date(year, month, i + 1));
   const completedThisMonth = monthDates.filter(date => dateSet.has(getLocalDateKey(date))).length;
   const monthHeading = document.createElement('div');
   monthHeading.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;';
-  const monthName = document.createElement('strong');
-  const sinhalaMonthShort = ['ජන','පෙබ','මාර්','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝ','සැප්','ඔක්','නොවැ','දෙසැ'][month];
-  const monthSinhala = sinhalaMonthShort;
-  const monthEnglish = now.toLocaleDateString('en-US', { month: 'short' }) + '.';
-  monthName.textContent = `${monthSinhala} · ${monthEnglish} ${year}`;
-  monthName.setAttribute('aria-label', `${monthSinhala} · ${monthEnglish} ${year}`);
-  monthName.style.cssText = 'font-size:.82rem;color:#1d3b2b;font-weight:750;';
+  const monthSelect = document.createElement('select');
+  monthSelect.setAttribute('aria-label', '2027 කියවීම් මාසය තෝරන්න');
+  monthSelect.style.cssText = 'font-size:.82rem;font-weight:750;color:#1d3b2b;background:#fff;border:1px solid #d5e1d7;border-radius:9px;padding:5px 8px;max-width:62%;';
+  const sinhalaMonths = ['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි'];
+  const englishMonths = ['January','February','March','April','May','June'];
+  sinhalaMonths.forEach((name, index) => {
+    const option = document.createElement('option');
+    option.value = String(index);
+    option.textContent = `${name} · ${englishMonths[index]} 2027`;
+    option.selected = index === month;
+    monthSelect.appendChild(option);
+  });
+  monthSelect.addEventListener('change', () => {
+    selectedReadingStreakMonth = Number(monthSelect.value);
+    renderReadingStreak();
+  });
   const monthCount = document.createElement('span');
   monthCount.textContent = `${completedThisMonth} / ${monthDates.length} දින`;
   monthCount.style.cssText = 'font-size:.72rem;font-weight:750;color:#1d3b2b;background:#e2ece4;border-radius:20px;padding:3px 8px;white-space:nowrap;';
-  monthHeading.append(monthName, monthCount);
+  monthHeading.append(monthSelect, monthCount);
   weekEl.appendChild(monthHeading);
 
   const progressTrack = document.createElement('div');

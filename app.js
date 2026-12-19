@@ -54,8 +54,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Micah 5:2", "බෙත්ලෙහෙම්හි සිට ඉශ්‍රායෙල් කෙරෙහි ආණ්ඩුකාරයාණන් පැමිණෙනසේක."],
-      ["Luke 1:32–33", "උන්වහන්සේ මහෝත්තමයාණන්ගේ පුත්‍රයාණෝය; උන්වහන්සේගේ රාජ්‍යයට කෙළවරක් නැත."]
+      ["Micah 5:2", "බෙත්ලෙහෙම්හි සිට ඉශ්‍රායෙල් කෙරෙහි ආණ්ඩුකාරයාණන් පැමිණෙනසේක.", "The promised ruler will come from Bethlehem, and His origins are from ancient times."],
+      ["Luke 1:32–33", "උන්වහන්සේ මහෝත්තමයාණන්ගේ පුත්‍රයාණෝය; උන්වහන්සේගේ රාජ්‍යයට කෙළවරක් නැත.", "Jesus will reign forever, and His kingdom will never end."]
     ]
   },
   {
@@ -67,8 +67,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Matthew 2:1", "යේසුස්වහන්සේ බෙත්ලෙහෙම්හි උපන්සේක."],
-      ["John 7:42", "ක්‍රිස්තුස් දාවිත්ගේ වංශයෙන්ද බෙත්ලෙහෙම් නුවරින්ද පැමිණෙන බව ලියවිල්ල කියයි."]
+      ["Matthew 2:1", "යේසුස්වහන්සේ බෙත්ලෙහෙම්හි උපන්සේක.", "Jesus was born in Bethlehem during the reign of King Herod."],
+      ["John 7:42", "ක්‍රිස්තුස් දාවිත්ගේ වංශයෙන්ද බෙත්ලෙහෙම් නුවරින්ද පැමිණෙන බව ලියවිල්ල කියයි.", "Scripture foretold that the Messiah would come from David's family and Bethlehem."]
     ]
   },
   {
@@ -80,8 +80,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Matthew 1:22–23", "කන්‍යාව පුත්‍රයෙකු බිහිකරන බවත් උන්වහන්සේ එම්මානුවෙල් බවත් ඉටුවිය."],
-      ["Luke 1:35", "උපදින ශුද්ධ තැනන්වහන්සේ දෙවියන්වහන්සේගේ පුත්‍රයාණෝය."]
+      ["Matthew 1:22–23", "කන්‍යාව පුත්‍රයෙකු බිහිකරන බවත් උන්වහන්සේ එම්මානුවෙල් බවත් ඉටුවිය.", "Jesus' birth fulfilled the prophecy that Immanuel, God with us, would come."],
+      ["Luke 1:35", "උපදින ශුද්ධ තැනන්වහන්සේ දෙවියන්වහන්සේගේ පුත්‍රයාණෝය.", "Jesus' birth would be through the power of the Holy Spirit; He is the Son of God."]
     ]
   },
   {
@@ -93,8 +93,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Luke 1:32–33", "දාවිත්ගේ සිංහාසනය උන්වහන්සේට දී උන්වහන්සේ සදාකාලයටම රජකම් කරනසේක."],
-      ["Psalm 89:3–4", "දාවිත්ගේ වංශය සදාකාලයටම ස්ථිර කරන බවට දෙවියන්වහන්සේ පොරොන්දු වූසේක."]
+      ["Luke 1:32–33", "දාවිත්ගේ සිංහාසනය උන්වහන්සේට දී උන්වහන්සේ සදාකාලයටම රජකම් කරනසේක.", "Jesus will reign forever, and His kingdom will never end."],
+      ["Psalm 89:3–4", "දාවිත්ගේ වංශය සදාකාලයටම ස්ථිර කරන බවට දෙවියන්වහන්සේ පොරොන්දු වූසේක.", "God promised to establish David's descendants and throne for generations."]
     ]
   },
   {
@@ -106,8 +106,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Isaiah 7:14", "කන්‍යාව පුත්‍රයෙකු බිහිකර එම්මානුවෙල් යන නම තබන්නීය."],
-      ["Luke 1:30", "මරියාට භය නොවන්නැයි දේවදූතයා පැවසීය; ඇයට දෙවියන්වහන්සේගේ කරුණාව ලැබුණි."]
+      ["Isaiah 7:14", "කන්‍යාව පුත්‍රයෙකු බිහිකර එම්මානුවෙල් යන නම තබන්නීය.", "The promised child would be called Immanuel, meaning God is with us."],
+      ["Luke 1:30", "මරියාට භය නොවන්නැයි දේවදූතයා පැවසීය; ඇයට දෙවියන්වහන්සේගේ කරුණාව ලැබුණි.", "The angel reassured Mary that she had found favor with God."]
     ]
   },
   {
@@ -119,8 +119,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Luke 2:11", "දාවිත්ගේ නුවර ගැළවුම්කාරයාණන් වන ක්‍රිස්තුස්වහන්සේ උපන්සේක."],
-      ["Acts 4:12", "ගැළවීම ලැබෙන්නේ යේසුස් ක්‍රිස්තුස්වහන්සේ කරණකොටගෙනය."]
+      ["Luke 2:11", "දාවිත්ගේ නුවර ගැළවුම්කාරයාණන් වන ක්‍රිස්තුස්වහන්සේ උපන්සේක.", "The Savior, Christ the Lord, was born for all people."],
+      ["Acts 4:12", "ගැළවීම ලැබෙන්නේ යේසුස් ක්‍රිස්තුස්වහන්සේ කරණකොටගෙනය.", "Salvation is found in Jesus Christ alone."]
     ]
   },
   {
@@ -132,8 +132,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["John 1:1–3", "ආරම්භයේදී වාක්‍යයාණෝ සිටිසේක; සියල්ල උන්වහන්සේ කරණකොටගෙන සාදන ලදී."],
-      ["Romans 8:15", "අපට භයවීමේ ආත්මයක් නොව පුත්‍රකමේ ආත්මය ලැබී ඇත."]
+      ["John 1:1–3", "ආරම්භයේදී වාක්‍යයාණෝ සිටිසේක; සියල්ල උන්වහන්සේ කරණකොටගෙන සාදන ලදී.", "Jesus, the Word, existed from the beginning, and all things were made through Him."],
+      ["Romans 8:15", "අපට භයවීමේ ආත්මයක් නොව පුත්‍රකමේ ආත්මය ලැබී ඇත.", "Through God, believers receive adoption as His children rather than a spirit of fear."]
     ]
   },
   {
@@ -145,8 +145,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Luke 1:45", "ස්වාමීන්වහන්සේ පැවසූ දේ ඉටුවන බව විශ්වාස කළ මරියා ආශීර්වාද ලද්දීය."],
-      ["Hebrews 11:6", "ඇදහිල්ල නැතුව දෙවියන්වහන්සේ සතුටු කිරීම අසීරුය."]
+      ["Luke 1:45", "ස්වාමීන්වහන්සේ පැවසූ දේ ඉටුවන බව විශ්වාස කළ මරියා ආශීර්වාද ලද්දීය.", "Mary is blessed because she believed that God's promise would be fulfilled."],
+      ["Hebrews 11:6", "ඇදහිල්ල නැතුව දෙවියන්වහන්සේ සතුටු කිරීම අසීරුය.", "Faith is essential to pleasing God and seeking Him."]
     ]
   },
   {
@@ -158,8 +158,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["1 Samuel 2:1–2", "හන්නා ස්වාමීන්වහන්සේ තුළ ප්‍රීතිවී උන්වහන්සේගේ ශුද්ධකම ප්‍රකාශ කළාය."],
-      ["Luke 1:49", "සර්වබලධාරී දෙවියන්වහන්සේ මරියා උදෙසා මහත් දේ කළසේක."]
+      ["1 Samuel 2:1–2", "හන්නා ස්වාමීන්වහන්සේ තුළ ප්‍රීතිවී උන්වහන්සේගේ ශුද්ධකම ප්‍රකාශ කළාය.", "Hannah rejoices in the Lord and praises His holiness and strength."],
+      ["Luke 1:49", "සර්වබලධාරී දෙවියන්වහන්සේ මරියා උදෙසා මහත් දේ කළසේක.", "The Mighty One has done great things, and His name is holy."]
     ]
   },
   {
@@ -171,8 +171,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Matthew 1:19–20", "යෝසෙප්ට දේවදූතයා සිහිනයකින් පෙනී මරියා භාර්යාව කරගැනීමට උපදෙස් දුන්නේය."],
-      ["Proverbs 3:5–6", "තමන්ගේ නුවණ මත නොව ස්වාමීන්වහන්සේ කෙරෙහි විශ්වාස කරන්න."]
+      ["Matthew 1:19–20", "යෝසෙප්ට දේවදූතයා සිහිනයකින් පෙනී මරියා භාර්යාව කරගැනීමට උපදෙස් දුන්නේය.", "Joseph trusted God's message and accepted Mary as his wife."],
+      ["Proverbs 3:5–6", "තමන්ගේ නුවණ මත නොව ස්වාමීන්වහන්සේ කෙරෙහි විශ්වාස කරන්න.", "Trust the Lord wholeheartedly and let Him guide your path."]
     ]
   },
   {
@@ -184,8 +184,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["John 13:14–15", "යේසුස්වහන්සේ සේවකයෙකු මෙන් ක්‍රියා කර අපට ආදර්ශයක් දුන්සේක."],
-      ["Hebrews 2:14–17", "මනුෂ්‍යයන්ගේ ස්වභාවය ගෙන අපට උපකාර කරන පිණිස යේසුස්වහන්සේ පැමිණිසේක."]
+      ["John 13:14–15", "යේසුස්වහන්සේ සේවකයෙකු මෙන් ක්‍රියා කර අපට ආදර්ශයක් දුන්සේක.", "Jesus showed that serving others with humility is the example to follow."],
+      ["Hebrews 2:14–17", "මනුෂ්‍යයන්ගේ ස්වභාවය ගෙන අපට උපකාර කරන පිණිස යේසුස්වහන්සේ පැමිණිසේක.", "Jesus shared our human nature so He could help and redeem us."]
     ]
   },
   {
@@ -197,8 +197,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["John 1:1", "වාක්‍යයාණෝ ආරම්භයේදී දෙවියන්වහන්සේ සමඟ සිටිසේක; වාක්‍යයාණෝ දෙවියන්වහන්සේ වූසේක."],
-      ["Colossians 1:15", "උන්වහන්සේ අදෘශ්‍යමාන දෙවියන්වහන්සේගේ ස්වරූපයයි."]
+      ["John 1:1", "වාක්‍යයාණෝ ආරම්භයේදී දෙවියන්වහන්සේ සමඟ සිටිසේක; වාක්‍යයාණෝ දෙවියන්වහන්සේ වූසේක.", "The Word existed from the beginning and was God."],
+      ["Colossians 1:15", "උන්වහන්සේ අදෘශ්‍යමාන දෙවියන්වහන්සේගේ ස්වරූපයයි.", "Jesus reveals the nature and glory of the invisible God."]
     ]
   },
   {
@@ -210,8 +210,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Micah 5:2", "බෙත්ලෙහෙම්හි සිට ඉශ්‍රායෙල්හි පාලකයාණන් පැමිණෙනසේක."],
-      ["Luke 2:1–4", "යෝසෙප් ලියවීම සඳහා මරියා සමඟ බෙත්ලෙහෙමට ගියේය."]
+      ["Micah 5:2", "බෙත්ලෙහෙම්හි සිට ඉශ්‍රායෙල්හි පාලකයාණන් පැමිණෙනසේක.", "The promised ruler will come from Bethlehem, and His origins are from ancient times."],
+      ["Luke 2:1–4", "යෝසෙප් ලියවීම සඳහා මරියා සමඟ බෙත්ලෙහෙමට ගියේය.", "Joseph travelled to Bethlehem with Mary to be registered."]
     ]
   },
   {
@@ -223,8 +223,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Philippians 2:6–7", "ක්‍රිස්තුස්වහන්සේ සේවක ස්වරූපය ගෙන තමන්වම පහත් කළසේක."],
-      ["2 Corinthians 8:9", "ක්‍රිස්තුස්වහන්සේ අප උදෙසා දිළිඳුවූසේක; උන්වහන්සේගේ කරුණාවෙන් අපට සම්පත් ලැබේ."]
+      ["Philippians 2:6–7", "ක්‍රිස්තුස්වහන්සේ සේවක ස්වරූපය ගෙන තමන්වම පහත් කළසේක.", "Jesus humbled Himself and took the form of a servant."],
+      ["2 Corinthians 8:9", "ක්‍රිස්තුස්වහන්සේ අප උදෙසා දිළිඳුවූසේක; උන්වහන්සේගේ කරුණාවෙන් අපට සම්පත් ලැබේ.", "Jesus became poor for our sake so that through His grace we might become rich."]
     ]
   },
   {
@@ -236,8 +236,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Matthew 2:11", "ශාස්ත්‍රවන්තයෝ ළදරුවාට නමස්කාර කර තෑගි පිදුවෝය."],
-      ["John 1:11", "උන්වහන්සේ තමන්ගේම සෙනඟ වෙත පැමිණිසේක."]
+      ["Matthew 2:11", "ශාස්ත්‍රවන්තයෝ ළදරුවාට නමස්කාර කර තෑගි පිදුවෝය.", "The wise men worshipped Jesus and presented Him with gifts."],
+      ["John 1:11", "උන්වහන්සේ තමන්ගේම සෙනඟ වෙත පැමිණිසේක.", "Jesus came to His own people, though many did not receive Him."]
     ]
   },
   {
@@ -249,8 +249,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Isaiah 9:6", "අපට පුත්‍රයෙක් දෙන ලද්දේය; උන්වහන්සේ සමාදානයේ කුමාරයාණෝය."],
-      ["Titus 2:11–13", "සියලු මනුෂ්‍යයන්ට ගැළවීම ගෙනෙන දෙවියන්වහන්සේගේ කරුණාව ප්‍රකාශවී ඇත."]
+      ["Isaiah 9:6", "අපට පුත්‍රයෙක් දෙන ලද්දේය; උන්වහන්සේ සමාදානයේ කුමාරයාණෝය.", "The promised Son is the Wonderful Counselor and Prince of Peace."],
+      ["Titus 2:11–13", "සියලු මනුෂ්‍යයන්ට ගැළවීම ගෙනෙන දෙවියන්වහන්සේගේ කරුණාව ප්‍රකාශවී ඇත.", "God's saving grace has appeared and teaches us to live faithfully."]
     ]
   },
     {
@@ -262,8 +262,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Psalm 148:2", "දේවදූතයෙනි, ස්වර්ගීය සේනාවෙනි, ස්වාමීන්වහන්සේට ප්‍රශංසා කරන්න."],
-      ["Luke 2:20", "එඬේරුන් තමන් ඇසූ හා දුටු දේ ගැන දෙවියන්වහන්සේට ප්‍රශංසා කළෝය."]
+      ["Psalm 148:2", "දේවදූතයෙනි, ස්වර්ගීය සේනාවෙනි, ස්වාමීන්වහන්සේට ප්‍රශංසා කරන්න.", "All the angels and heavenly hosts are called to praise the Lord."],
+      ["Luke 2:20", "එඬේරුන් තමන් ඇසූ හා දුටු දේ ගැන දෙවියන්වහන්සේට ප්‍රශංසා කළෝය.", "The shepherds praised God for everything they had heard and seen."]
     ]
   },
   {
@@ -275,8 +275,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Luke 2:20", "එඬේරුන් දෙවියන්වහන්සේට මහිමයත් ප්‍රශංසාවත් කළෝය."],
-      ["Psalm 96:2–3", "ස්වාමීන්වහන්සේට ගී ගයමින් උන්වහන්සේගේ ගැළවීම ප්‍රකාශ කරන්න."]
+      ["Luke 2:20", "එඬේරුන් දෙවියන්වහන්සේට මහිමයත් ප්‍රශංසාවත් කළෝය.", "The shepherds praised God for everything they had heard and seen."],
+      ["Psalm 96:2–3", "ස්වාමීන්වහන්සේට ගී ගයමින් උන්වහන්සේගේ ගැළවීම ප්‍රකාශ කරන්න.", "Praise the Lord and tell all nations about His salvation and glory."]
     ]
   },
   {
@@ -288,8 +288,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Numbers 24:17", "යාකොබ්ගෙන් තාරකාවක් නැඟී එන බවට අනාවැකියක් කියැවේ."],
-      ["Isaiah 60:3", "ජාතීන් ඔබගේ ආලෝකය වෙතට පැමිණෙන්නෝය."]
+      ["Numbers 24:17", "යාකොබ්ගෙන් තාරකාවක් නැඟී එන බවට අනාවැකියක් කියැවේ.", "A star and ruler would arise from Jacob, pointing to the promised King."],
+      ["Isaiah 60:3", "ජාතීන් ඔබගේ ආලෝකය වෙතට පැමිණෙන්නෝය.", "Nations and kings will be drawn to God's light."]
     ]
   },
   {
@@ -301,8 +301,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Psalm 72:10–11", "රජවරු පැමිණ උන්වහන්සේට නමස්කාර කර තෑගි ගෙනෙන්නෝය."],
-      ["Isaiah 60:6", "රන් හා සුවඳ ද්‍රව්‍ය ගෙන ස්වාමීන්වහන්සේගේ ප්‍රශංසාව ප්‍රකාශ කරනු ඇත."]
+      ["Psalm 72:10–11", "රජවරු පැමිණ උන්වහන්සේට නමස්කාර කර තෑගි ගෙනෙන්නෝය.", "Kings will bring gifts and bow before the promised King."],
+      ["Isaiah 60:6", "රන් හා සුවඳ ද්‍රව්‍ය ගෙන ස්වාමීන්වහන්සේගේ ප්‍රශංසාව ප්‍රකාශ කරනු ඇත.", "The nations will bring gifts and proclaim the praise of the Lord."]
     ]
   },
   {
@@ -314,8 +314,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["John 8:12", "යේසුස්වහන්සේ ලෝකයේ ආලෝකයය; උන්වහන්සේ අනුව යන්නා අන්ධකාරයේ නොහැසිරේ."],
-      ["Isaiah 9:2", "අන්ධකාරයේ ගමන් කළ සෙනඟ මහත් ආලෝකයක් දුටුවෝය."]
+      ["John 8:12", "යේසුස්වහන්සේ ලෝකයේ ආලෝකයය; උන්වහන්සේ අනුව යන්නා අන්ධකාරයේ නොහැසිරේ.", "Jesus is the light of the world; whoever follows Him will not walk in darkness."],
+      ["Isaiah 9:2", "අන්ධකාරයේ ගමන් කළ සෙනඟ මහත් ආලෝකයක් දුටුවෝය.", "Those walking in darkness will see a great light."]
     ]
   },
   {
@@ -327,8 +327,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Romans 5:8", "අප පව්කාරයන්ව සිටියද ක්‍රිස්තුස්වහන්සේ අප වෙනුවෙන් මරණයට පත්වූසේක."],
-      ["1 John 4:10", "දෙවියන්වහන්සේ අපට ප්‍රේම කළ බව තම පුත්‍රයාණන් එවීමෙන් පෙන්වූසේක."]
+      ["Romans 5:8", "අප පව්කාරයන්ව සිටියද ක්‍රිස්තුස්වහන්සේ අප වෙනුවෙන් මරණයට පත්වූසේක.", "God demonstrated His love by Christ dying for us while we were still sinners."],
+      ["1 John 4:10", "දෙවියන්වහන්සේ අපට ප්‍රේම කළ බව තම පුත්‍රයාණන් එවීමෙන් පෙන්වූසේක.", "God showed His love by sending His Son as the sacrifice for our sins."]
     ]
   },
   {
@@ -340,8 +340,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Romans 5:8", "අප වෙනුවෙන් ක්‍රිස්තුස්වහන්සේ මරණයට පත්වීමෙන් දෙවියන්වහන්සේගේ ප්‍රේමය පෙන්වූසේක."],
-      ["1 John 4:9", "දෙවියන්වහන්සේ තම ඒකජාතක පුත්‍රයාණන් ලෝකයට එවූසේක."]
+      ["Romans 5:8", "අප වෙනුවෙන් ක්‍රිස්තුස්වහන්සේ මරණයට පත්වීමෙන් දෙවියන්වහන්සේගේ ප්‍රේමය පෙන්වූසේක.", "God demonstrated His love by Christ dying for us while we were still sinners."],
+      ["1 John 4:9", "දෙවියන්වහන්සේ තම ඒකජාතක පුත්‍රයාණන් ලෝකයට එවූසේක.", "God revealed His love by sending His only Son so that we might live through Him."]
     ]
   },
   {
@@ -353,8 +353,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Luke 2:51", "මරියා මේ සියලු දේ තම සිතේ තබාගත්තාය."],
-      ["Psalm 119:11", "පව් නොකරන පිණිස දෙවියන්වහන්සේගේ වචනය සිතේ තබාගනිමි."]
+      ["Luke 2:51", "මරියා මේ සියලු දේ තම සිතේ තබාගත්තාය.", "Mary treasured these events and kept them in her heart."],
+      ["Psalm 119:11", "පව් නොකරන පිණිස දෙවියන්වහන්සේගේ වචනය සිතේ තබාගනිමි.", "Keeping God's word in our hearts helps us turn away from sin."]
     ]
   },
   {
@@ -366,8 +366,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["James 1:17", "සෑම යහපත් දීමනාවක්ම ඉහළින්, දෙවියන්වහන්සේගෙන් පැමිණේ."],
-      ["Romans 6:23", "දෙවියන්වහන්සේගේ දීමනාව අපගේ ස්වාමිවූ යේසුස් ක්‍රිස්තුස්වහන්සේ තුළ සදාකාල ජීවනයයි."]
+      ["James 1:17", "සෑම යහපත් දීමනාවක්ම ඉහළින්, දෙවියන්වහන්සේගෙන් පැමිණේ.", "Every good and perfect gift comes from God."],
+      ["Romans 6:23", "දෙවියන්වහන්සේගේ දීමනාව අපගේ ස්වාමිවූ යේසුස් ක්‍රිස්තුස්වහන්සේ තුළ සදාකාල ජීවනයයි.", "God gives eternal life through Jesus Christ our Lord."]
     ]
   },
   {
@@ -379,8 +379,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Psalm 46:1", "දෙවියන්වහන්සේ අපගේ රක්ෂස්ථානයත් ශක්තියත්ය."],
-      ["Psalm 124:8", "අපගේ උපකාරය අහසත් පොළොවත් මැවූ ස්වාමීන්වහන්සේගේ නාමයෙහිය."]
+      ["Psalm 46:1", "දෙවියන්වහන්සේ අපගේ රක්ෂස්ථානයත් ශක්තියත්ය.", "God is our refuge and strength, always ready to help in trouble."],
+      ["Psalm 124:8", "අපගේ උපකාරය අහසත් පොළොවත් මැවූ ස්වාමීන්වහන්සේගේ නාමයෙහිය.", "Our help comes from the Lord, the Maker of heaven and earth."]
     ]
   },
   {
@@ -392,8 +392,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Deuteronomy 11:12", "ස්වාමීන්වහන්සේගේ ඇස් අවුරුද්ද පුරාම දේශය කෙරෙහි යොමු වී තිබේ."],
-      ["Psalm 65:9", "දෙවියන්වහන්සේ පොළොව බලා එයට ජලය දී සාරවත් කරනසේක."]
+      ["Deuteronomy 11:12", "ස්වාමීන්වහන්සේගේ ඇස් අවුරුද්ද පුරාම දේශය කෙරෙහි යොමු වී තිබේ.", "The Lord watches over the land throughout the year."],
+      ["Psalm 65:9", "දෙවියන්වහන්සේ පොළොව බලා එයට ජලය දී සාරවත් කරනසේක.", "God cares for the earth and makes it fruitful."]
     ]
   },
   {
@@ -405,8 +405,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Ephesians 1:7", "ක්‍රිස්තුස්වහන්සේ තුළ උන්වහන්සේගේ රුධිරයෙන් මිදීම හා පව් කමාව අපට ඇත."],
-      ["Psalm 103:8", "ස්වාමීන්වහන්සේ කරුණාවන්තය, දයාවන්තය, කෝපවීමට ප්‍රමාදය."]
+      ["Ephesians 1:7", "ක්‍රිස්තුස්වහන්සේ තුළ උන්වහන්සේගේ රුධිරයෙන් මිදීම හා පව් කමාව අපට ඇත.", "Through Christ, we receive redemption and forgiveness by His grace."],
+      ["Psalm 103:8", "ස්වාමීන්වහන්සේ කරුණාවන්තය, දයාවන්තය, කෝපවීමට ප්‍රමාදය.", "The Lord is compassionate, gracious, and slow to anger."]
     ]
   },
   {
@@ -418,8 +418,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["Hebrews 12:1–2", "ඇදහිල්ලේ ධාවනය ඉවසීමෙන් දුවමින් යේසුස්වහන්සේ දෙස බලමු."],
-      ["1 Corinthians 9:24", "දිනුම් ත්‍යාගය ලබන පිණිස ධාවනයේ යෙදෙන්න."]
+      ["Hebrews 12:1–2", "ඇදහිල්ලේ ධාවනය ඉවසීමෙන් දුවමින් යේසුස්වහන්සේ දෙස බලමු.", "Run the race of faith with perseverance, keeping your eyes on Jesus."],
+      ["1 Corinthians 9:24", "දිනුම් ත්‍යාගය ලබන පිණිස ධාවනයේ යෙදෙන්න.", "Run with purpose so that you may receive the prize."]
     ]
   },
   {
@@ -431,8 +431,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["2 Corinthians 5:17", "ක්‍රිස්තුස්වහන්සේ තුළ සිටින තැනැත්තා අලුත් මැවිල්ලකි."],
-      ["Revelation 21:5", "බලව, මම සියල්ල අලුත් කරමි යයි දෙවියන්වහන්සේ කියනසේක."]
+      ["2 Corinthians 5:17", "ක්‍රිස්තුස්වහන්සේ තුළ සිටින තැනැත්තා අලුත් මැවිල්ලකි.", "Anyone in Christ is a new creation; the old has passed away."],
+      ["Revelation 21:5", "බලව, මම සියල්ල අලුත් කරමි යයි දෙවියන්වහන්සේ කියනසේක.", "God promises to make all things new."]
     ]
   },
   {
@@ -444,8 +444,8 @@ const verses = [
     "meaningSi": "මෙම දේව වචනය මෙනෙහි කර ඔබගේ දෛනික ජීවිතයට අදාළ කරගන්න.",
     "meaningEn": "Reflect on this Scripture and consider how to apply it to your daily life.",
     "related": [
-      ["James 4:14", "ඔබගේ ජීවිතය හෙට සිදුවන්නේ කුමක්දැයි නොදන්නා මීදුමක් මෙනි."],
-      ["Ephesians 5:15–16", "කාලය ප්‍රයෝජනයට ගනිමින් ප්‍රඥාවන්තව හැසිරෙන්න."]
+      ["James 4:14", "ඔබගේ ජීවිතය හෙට සිදුවන්නේ කුමක්දැයි නොදන්නා මීදුමක් මෙනි.", "Human life is brief and uncertain, like a mist that quickly disappears."],
+      ["Ephesians 5:15–16", "කාලය ප්‍රයෝජනයට ගනිමින් ප්‍රඥාවන්තව හැසිරෙන්න.", "Live wisely and make the most of every opportunity."]
     ]
   }
 ];
@@ -929,7 +929,7 @@ function displayVerse(verse) {
       if (!Array.isArray(item)) return;
       const reference = String(item[0] || '').trim();
       const normalizeRef = value => String(value || '').toLowerCase()
-        .replace(/[–—]/g, '-').replace(/\\s+/g, '').replace(/[^a-z0-9:.-]/g, '');
+        .replace(/[–—]/g, '-').replace(/\s+/g, '').replace(/[^a-z0-9:.-]/g, '');
       const fullVerse = getAllVerses().find(candidate =>
         normalizeRef(candidate.ref) === normalizeRef(reference)
       );
@@ -953,34 +953,19 @@ function displayVerse(verse) {
       sinhalaHeading.style.cssText = 'display:block;margin:4px 0 3px;';
       const sinhalaText = document.createElement('p');
       sinhalaText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;';
-      sinhalaText.textContent = fullVerse?.si || item[1] || 'මෙම පදයේ සම්පූර්ණ සිංහල පාඨය තවම එකතු කර නැත.';
+      sinhalaText.textContent = fullVerse?.si || item[1] || 'මෙම පදයේ සිංහල පාඨය තවම එකතු කර නැත.';
       const englishHeading = document.createElement('strong');
-      englishHeading.textContent = 'English · World English Bible (WEB)';
+      englishHeading.textContent = 'English Meaning';
       englishHeading.style.cssText = 'display:block;margin:4px 0 3px;';
       const englishText = document.createElement('p');
       englishText.style.cssText = 'margin:0;white-space:pre-wrap;';
-      englishText.textContent = 'English WEB පාඨය ලබාගනිමින්...';
+      englishText.textContent = item[2] || 'English meaning is not available yet.';
       detail.append(sinhalaHeading, sinhalaText, englishHeading, englishText);
-      toggle.addEventListener('click', async () => {
+      toggle.addEventListener('click', () => {
         const expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!expanded));
         detail.hidden = expanded;
         indicator.textContent = expanded ? '+' : '−';
-        if (!expanded && detail.dataset.webLoaded !== 'true') {
-          try {
-            const apiUrl = 'https://bible-api.com/' + encodeURIComponent(reference) + '?translation=web';
-            const response = await fetch(apiUrl);
-            if (!response.ok) throw new Error('WEB verse request failed: ' + response.status);
-            const data = await response.json();
-            const webText = String(data.text || '').trim();
-            if (!webText) throw new Error('No WEB verse text returned');
-            englishText.textContent = webText;
-            detail.dataset.webLoaded = 'true';
-          } catch (error) {
-            console.warn('Could not load the English WEB related verse:', reference, error);
-            englishText.textContent = 'English WEB පාඨය මේ මොහොතේ ලබාගත නොහැක. Internet connection එක පරීක්ෂා කර නැවත උත්සාහ කරන්න.';
-          }
-        }
       });
       entry.append(toggle, detail);
       relatedEl.appendChild(entry);

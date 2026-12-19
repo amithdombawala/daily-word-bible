@@ -1119,6 +1119,41 @@ displayVerse(activeVerse);
          body.textContent = String(data.text || '');
          body.style.cssText = 'margin:0;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere;';
          card.append(heading, date, body);
+
+         const signedInEmail = (auth.currentUser?.email || '').toLowerCase();
+         const canDeleteCommunityEntry = Boolean(
+           auth.currentUser &&
+           !auth.currentUser.isAnonymous &&
+           ADMIN_EMAILS.includes(signedInEmail)
+         );
+         if (canDeleteCommunityEntry && collectionName === 'dailyTestimonies') {
+           const deleteButton = document.createElement('button');
+           deleteButton.type = 'button';
+           deleteButton.textContent = 'මකන්න · Delete';
+           deleteButton.style.cssText = 'margin-top:10px;border:0;border-radius:8px;padding:8px 13px;background:#8b3028;color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;';
+           deleteButton.addEventListener('click', async () => {
+             if (!confirm('මෙම සාක්ෂිය ස්ථිරවම මකා දමන්නද?')) return;
+             deleteButton.disabled = true;
+             deleteButton.textContent = 'මකාදමමින්...';
+             try {
+               await deleteDoc(doc(db, collectionName, docSnap.id));
+               card.remove();
+               communityStatus(statusId, 'සාක්ෂිය මකා දැමුවා.');
+               if (!list.children.length) {
+                 const empty = document.createElement('p');
+                 empty.textContent = emptyMessage;
+                 empty.style.cssText = 'margin:0;color:#52695c;font-size:0.88rem;';
+                 list.appendChild(empty);
+               }
+             } catch (error) {
+               console.error('Could not delete daily testimony:', error);
+               communityStatus(statusId, 'මකා දැමීමට නොහැක. Firebase Rules පරීක්ෂා කරන්න.', true);
+               deleteButton.disabled = false;
+               deleteButton.textContent = 'මකන්න · Delete';
+             }
+           });
+           card.appendChild(deleteButton);
+         }
          list.appendChild(card);
        });
      }

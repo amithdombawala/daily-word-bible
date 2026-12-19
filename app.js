@@ -1155,6 +1155,7 @@ displayVerse(activeVerse);
        uid: user.uid,
        displayName: displayName.slice(0, 40),
        text: text.slice(0, config.maxLength),
+       ...(config.collection === 'dailyTestimonies' ? { dateKey: getLocalDateKey(new Date()) } : {}),
        createdAt: serverTimestamp()
      });
      if (textInput) textInput.value = '';

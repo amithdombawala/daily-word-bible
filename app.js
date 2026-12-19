@@ -1474,13 +1474,16 @@ async function syncReadingStreakFromCloud() {
     } else {
       snapshot = await getDoc(doc(db, 'users', user.uid, 'readingStreak', 'main'));
     }
-    const cloudDates = snapshot.exists() && Array.isArray(snapshot.data().dates)
+    const rawCloudDates = snapshot.exists() && Array.isArray(snapshot.data().dates)
       ? snapshot.data().dates.filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value))
       : [];
-    // Merge existing local history with cloud history; a recovery code keeps the cloud record independent of anonymous UID.
-    const mergedDates = [...new Set([...cloudDates, ...localDates])].sort();
+    // Remove the user's November 2026 entries from both local and cloud history before merging.
+    const cloudDates = rawCloudDates.filter(value => !value.startsWith('2026-11-'));
+    const cleanLocalDates = localDates.filter(value => !value.startsWith('2026-11-'));
+    const mergedDates = [...new Set([...cloudDates, ...cleanLocalDates])].sort();
     writeReadingDatesLocally(mergedDates);
-    if (!snapshot.exists() || mergedDates.length !== cloudDates.length) {
+    if (!snapshot.exists() || mergedDates.length !== rawCloudDates.length ||
+        mergedDates.some((value, index) => value !== rawCloudDates[index])) {
       await saveReadingDatesToCloud(mergedDates);
     }
     renderReadingStreak();

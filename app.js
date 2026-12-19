@@ -1842,7 +1842,7 @@ async function approveReadingStreakRequest(requestId, requestData, button) {
       : doc(db, 'users', requestData.uid, 'readingStreak', 'main');
     const targetSnap = await getDoc(targetRef);
     const currentDates = targetSnap.exists() && Array.isArray(targetSnap.data().dates) ? targetSnap.data().dates : [];
-    const dates = [...new Set([...currentDates, requestData.dateKey])].filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value)).sort();
+    const dates = [...new Set([...currentDates, requestData.dateKey])].filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value)).sort();
     await setDoc(targetRef, { dates, schemaVersion: requestData.recoveryHash ? 2 : 1, updatedAt: serverTimestamp() }, { merge: true });
     await updateDoc(doc(db, 'readingStreakRequests', requestId), { status: 'approved', reviewedAt: serverTimestamp(), reviewedBy: auth.currentUser.email || '' });
     toast('Reading Streak request approved');

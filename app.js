@@ -1397,7 +1397,7 @@ function renderReadingStreak() {
   ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(name => {
     const heading = document.createElement('div');
     heading.textContent = name;
-    heading.style.cssText = 'text-align:center;font-size:.59rem;color:#819087;padding:1px 0 3px;font-weight:700;';
+    heading.style.cssText = 'text-align:center;font-size:.59rem;color:#819087;padding:1px 0 3px;font-weight:800;';
     calendar.appendChild(heading);
   });
   const firstWeekday = new Date(year, month, 1).getDay();

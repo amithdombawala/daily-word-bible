@@ -398,6 +398,65 @@
     }
   </style>
 
+
+  <style id="egyptianAntiquePreviewTheme">
+    /* Optional matte Egyptian antique preview. Original theme remains the default and is one tap away. */
+    body[data-skin="egyptian"] {
+      background-color:#d8c9a8 !important;
+      background-image:repeating-linear-gradient(0deg,rgba(92,72,43,.025) 0,rgba(92,72,43,.025) 1px,transparent 1px,transparent 5px) !important;
+      color:#342f25 !important;
+    }
+    body[data-skin="egyptian"] main > header h1 { color:#3c382b !important; }
+    body[data-skin="egyptian"] main > header > div:first-child > div > div { color:#76684b !important; }
+    body[data-skin="egyptian"] #logoRefreshBtn { background:#eee4cc !important;border:1px solid #a28e63 !important;box-shadow:0 2px 5px rgba(53,43,28,.12) !important; }
+    body[data-skin="egyptian"] #date { background:#eee4cc !important;color:#514832 !important;border-color:#b6a47b !important; }
+    body[data-skin="egyptian"] #themeToggleBtn,
+    body[data-skin="egyptian"] #otherToggleBtn { background:#3d4938 !important;color:#eee4cc !important;border:1px solid #8d805e !important; }
+    body[data-skin="egyptian"] #egyptianThemePreviewBtn { background:#e8dfc9 !important;color:#51452e !important;border:1px solid #8f7950 !important; }
+    body[data-skin="egyptian"] main > section:not(:first-of-type) {
+      background:#eee5d1 !important;color:#393326 !important;border:1px solid #b7a47a !important;
+      box-shadow:0 3px 9px rgba(59,48,31,.09) !important;
+    }
+    body[data-skin="egyptian"] main > section:not(:first-of-type) h2,
+    body[data-skin="egyptian"] main > section:not(:first-of-type) h3 { color:#46513b !important; }
+    body[data-skin="egyptian"] main > section:not(:first-of-type) p,
+    body[data-skin="egyptian"] main > section:not(:first-of-type) label,
+    body[data-skin="egyptian"] main > section:not(:first-of-type) span { color:#514936; }
+    body[data-skin="egyptian"] main > section:not(:first-of-type) button {
+      background:#46513d !important;color:#f0e5cc !important;border:1px solid #9d895e !important;
+      box-shadow:none !important;
+    }
+    body[data-skin="egyptian"] .snow-scripture-card {
+      background:#454b39 !important;border:2px solid #9c8655 !important;
+      box-shadow:0 4px 12px rgba(54,45,29,.14) !important;
+    }
+    body[data-skin="egyptian"] .snow-scripture-card #dailySceneImage { display:none !important; }
+    body[data-skin="egyptian"] .snow-scripture-card > div[style*="position:absolute"] {
+      background:linear-gradient(145deg,#515541,#343e31) !important;
+    }
+    body[data-skin="egyptian"] .snow-scripture-card h2 { color:#eee2c5 !important; }
+    body[data-skin="egyptian"] .snow-scripture-card p { color:#f0e8d7 !important; }
+    body[data-skin="egyptian"] .snow-scripture-card button {
+      box-shadow:none !important;border:1px solid #b09a69 !important;
+    }
+    body[data-skin="egyptian"] #dailyWordLaunchScreen {
+      background:#3e4938 !important;
+    }
+    body[data-skin="egyptian"] #dailyWordLaunchScreen img {
+      box-shadow:none !important;border:1px solid #a38e60 !important;
+    }
+    body[data-skin="egyptian"] #dailyWordLaunchScreen .launch-title { text-shadow:none !important;color:#eee4ce !important; }
+    body[data-skin="egyptian"] #dailyWordLaunchScreen .launch-subtitle { color:#c8b58a !important; }
+    body[data-skin="egyptian"] #dailyWordLaunchScreen .launch-rule { background:#ad9867 !important; }
+    body[data-skin="egyptian"] footer button { color:#756747 !important; }
+    body[data-skin="egyptian"][data-theme="dark"] {
+      background:#242b23 !important;color:#e6ddc8 !important;
+    }
+    body[data-skin="egyptian"][data-theme="dark"] main > section:not(:first-of-type) {
+      background:#30382e !important;color:#e6ddc8 !important;border-color:#746747 !important;
+    }
+  </style>
+
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">
 
@@ -423,6 +482,7 @@
 
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
         <button type="button" id="themeToggleBtn" aria-label="Switch to dark mode" aria-pressed="false" style="font-family:inherit;font-weight:600;border-radius:999px;padding:9px 14px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:1px solid #d5dfd8;">🌙 Dark Mode</button>
+        <button type="button" id="egyptianThemePreviewBtn" aria-pressed="false" style="font-family:inherit;font-size:.78rem;font-weight:700;border-radius:999px;padding:7px 11px;cursor:pointer;background:#e8dfc9;color:#4b432f;border:1px solid #9b8962;">🏺 Antique Preview</button>
         <button type="button" id="otherToggleBtn" aria-expanded="false" style="font-family:inherit;font-weight:600;border-radius:999px;padding:9px 14px;cursor:pointer;background:#1d3b2b;color:#f5f2eb;border:1px solid #d5dfd8;">Other</button>
         
         <div id="fontSizeControls" role="group" aria-label="අකුරු ප්‍රමාණය" style="display:flex;align-items:center;gap:4px;margin-top:2px;">
@@ -1302,6 +1362,29 @@
       border-color: #f0d39e !important;
     }
   </style>
+
+
+  <script id="egyptianAntiquePreviewController">
+    (() => {
+      const key = 'dailyWordVisualSkin';
+      const button = document.getElementById('egyptianThemePreviewBtn');
+      if (!button) return;
+      const apply = skin => {
+        const antique = skin === 'egyptian';
+        document.body.dataset.skin = antique ? 'egyptian' : 'original';
+        button.textContent = antique ? '↩ Original Theme' : '🏺 Antique Preview';
+        button.setAttribute('aria-pressed', String(antique));
+        button.setAttribute('aria-label', antique ? 'Restore original Daily Word theme' : 'Preview matte Egyptian antique theme');
+        try { localStorage.setItem(key, antique ? 'egyptian' : 'original'); } catch {}
+      };
+      let saved = 'original';
+      try { saved = localStorage.getItem(key) || 'original'; } catch {}
+      apply(saved);
+      button.addEventListener('click', () => {
+        apply(document.body.dataset.skin === 'egyptian' ? 'original' : 'egyptian');
+      });
+    })();
+  </script>
 
 </body>
 </html>

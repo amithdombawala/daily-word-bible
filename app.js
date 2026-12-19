@@ -1789,7 +1789,7 @@ async function submitReadingStreakRequest() {
   }
 }
 
-document.getElementById('submitReadingStreakRequestBtn')?.addEventListener('click', submitReadingStreakRequest);
+window.submitReadingStreakRequest = submitReadingStreakRequest;
 
 async function loadAdminReadingStreakRequests() {
   const list = document.getElementById('adminReadingStreakRequestsList');

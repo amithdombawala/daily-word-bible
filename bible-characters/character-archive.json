@@ -18,5 +18,10 @@
     "date": "2026-12-20",
     "characterId": "peter",
     "cycle": 1
+  },
+  {
+    "date": "2026-12-21",
+    "characterId": "esther",
+    "cycle": 1
   }
 ]

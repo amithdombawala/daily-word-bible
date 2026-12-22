@@ -2,6 +2,10 @@ name: Render Daily Word Cinematic Presentation
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "presentation/**"
+      - ".github/workflows/render-daily-word-presentation.yml"
 
 permissions:
   contents: read
@@ -17,8 +21,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: presentation/package.json
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -36,6 +38,9 @@ jobs:
           python -m pip install --upgrade pip edge-tts
           mkdir -p public out
           python -m edge_tts --voice en-US-GuyNeural --rate=-5% --text "$(cat narration.txt)" --write-media public/narration.mp3
+      - name: Ensure Remotion browser
+        working-directory: presentation
+        run: npx remotion browser ensure
       - name: Render Full HD MP4
         working-directory: presentation
         run: npx remotion render src/index.jsx DailyWordFilm out/daily-word-presentation.mp4 --codec h264 --crf 18

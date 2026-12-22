@@ -3,41 +3,40 @@ import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrent
 
 const BASE = "https://amithdombawala.github.io/daily-word-bible/";
 const scenes = [
-{title:"A Word from God.",second:"A Light for Every Day.",si:"දිනපතා දේව වචනය",eyebrow:"DAILY WORD",body:"A quiet moment with Scripture can change the direction of an entire day.",image:BASE+"imageshero-cross.jpg.jfif",tag:"FAITH • SCRIPTURE • DAILY LIFE"},
-{title:"Begin every day",second:"with the Word.",si:"සෑම දවසක්ම දේව වචනයෙන් ආරම්භ කරන්න",eyebrow:"TODAY'S SCRIPTURE",body:"Read the daily Bible passage in Sinhala and English, with a calm, beautiful reading experience.",image:BASE+"open-bible-landscape-v2.jpg",tag:"SINHALA + ENGLISH"},
-{title:"Understand the",second:"meaning behind the verse.",si:"දේව වචනයේ අර්ථය ජීවිතයට ගන්න",eyebrow:"VERSE MEANING",body:"Take time to reflect on the message and discover how God's Word speaks into everyday life.",image:BASE+"open-bible-background.jpg",tag:"REFLECT • LEARN • GROW"},
-{title:"Let Scripture",second:"connect with Scripture.",si:"සම්බන්ධිත බයිබල් පද තුළින් තවත් ගැඹුරට",eyebrow:"RELATED VERSES",body:"Explore related Bible references and follow the themes that connect the whole story of Scripture.",image:BASE+"imagesbg-bible.jpg.jpeg",tag:"DISCOVER THE CONNECTIONS"},
-{title:"Build a daily",second:"rhythm of reading.",si:"දිනපතා කියවීමේ පුරුද්දක් ගොඩනඟන්න",eyebrow:"READING STREAK",body:"Mark the days you read, keep your progress visible, and stay encouraged as consistency grows.",image:BASE+"open-bible-landscape-v2.jpg",tag:"ONE DAY • ONE STEP • EVERY DAY"},
-{title:"Remember the",second:"journey of faith.",si:"ඔබගේ ඇදහිල්ලේ ගමන සටහන් කරගන්න",eyebrow:"MONTHLY JOURNAL",body:"A simple monthly view helps you look back on the days you spent in the Word and celebrate steady growth.",image:BASE+"imagesbg-bible.jpg.jpeg",tag:"REFLECT ON YOUR JOURNEY"},
-{title:"Pray with purpose.",second:"Grow together.",si:"අරමුණක් ඇතිව යාච්ඤා කරමු",eyebrow:"PRAYER NOTES",body:"Keep prayer close to your heart and remember the needs and hopes shared within the church community.",image:BASE+"open-bible-background.jpg",tag:"PRAYER • CARE • COMMUNITY"},
-{title:"Share what God",second:"has done.",si:"දෙවියන්වහන්සේ කළ දේ බෙදාගන්න",eyebrow:"DAILY TESTIMONY",body:"Celebrate answered prayers, moments of grace, and the testimonies that encourage someone else's faith.",image:BASE+"imageshero-cross.jpg.jpg",tag:"EVERY STORY CAN ENCOURAGE"},
-{title:"Go deeper",second:"into the Bible.",si:"බයිබලය තවත් ගැඹුරින් අධ්‍යයනය කරන්න",eyebrow:"STUDY • HISTORY • DISCOVERY",body:"Explore Bible Character Study, Bible Commentary, and the Bible Timeline to discover people, context, and the unfolding story of Scripture.",image:BASE+"timeline-scenes.webp.png",tag:"CHARACTERS • COMMENTARY • TIMELINE"},
-{title:"Make room",second:"for the Word every day.",si:"දිනපතා දේව වචනයෙන් ජීවිතයට ආලෝකය",eyebrow:"DAILY WORD",body:"A simple companion for reading, reflection, prayer, and a closer walk with God.",image:BASE+"open-bible-landscape-v2.jpg",tag:"DAILY WORD  |  දිනපතා දේව වචනය"}
+ {title:"දිනපතා දේව වචනය",eyebrow:"DAILY WORD APP",body:"දේව වචනය කියවීමට, මෙනෙහි කිරීමට සහ ඇදහිල්ලෙන් වර්ධනය වීමට ඔබේ දෛනික සහායකයා.",step:"01  •  යෙදුම විවෘත කිරීම",detail:"දුරකථනයෙන් හෝ පරිගණකයෙන් Daily Word වෙත පිවිසෙන්න.",image:"imageshero-cross.jpg.jfif"},
+ {title:"දවසේ බයිබල් පාඨය",eyebrow:"TODAY'S SCRIPTURE",body:"අද දිනයට නියමිත බයිබල් පාඨය සිංහලෙන් සහ ඉංග්‍රීසියෙන් කියවන්න.",step:"02  •  පාඨය කියවීම",detail:"දිනය තෝරාගෙන එදිනට අදාළ පාඨය බලන්න. කියවීමේ සැලැස්මෙන් වෙනත් දිනත් තෝරාගත හැකිය.",image:"open-bible-landscape-v2.jpg"},
+ {title:"අර්ථය මෙනෙහි කරන්න",eyebrow:"VERSE MEANING",body:"පාඨයේ අදහස තේරුම්ගෙන ඔබේ ජීවිතයට අදාළ කරගන්න.",step:"03  •  අර්ථය",detail:"පාඨයට පහළින් ඇති අර්ථය කියවා මොහොතක් නිහඬව මෙනෙහි කරන්න.",image:"open-bible-background.jpg"},
+ {title:"සම්බන්ධිත බයිබල් පාඨ",eyebrow:"RELATED VERSES",body:"එකම අදහසට සම්බන්ධ වෙනත් බයිබල් පාඨ සොයා බලන්න.",step:"04  •  තවත් පාඨ සොයන්න",detail:"Related Verses තෝරා අදාළ යොමු සහ පැහැදිලි කිරීම් කියවන්න.",image:"imagesbg-bible.jpg.jpeg"},
+ {title:"කියවීමේ දින සටහන",eyebrow:"READING STREAK",body:"ඔබ කියවූ දින සලකුණු කර ඔබේ දෛනික පුරුද්ද පවත්වාගන්න.",step:"05  •  කියවීම සලකුණු කිරීම",detail:"කියවීම අවසන් වූ පසු සම්පූර්ණ කළ බව සලකුණු කරන්න. Recovery Code එකත් ආරක්ෂිතව තබාගන්න.",image:"open-bible-landscape-v2.jpg"},
+ {title:"මාසික සඟරාව",eyebrow:"MONTHLY JOURNAL",body:"ඔබගේ මෙනෙහි කිරීම් සහ කියවීමේ ගමන නැවත බලන්න.",step:"06  •  සටහන් තබාගැනීම",detail:"ඔබේ අදහස් ලියා Save කරන්න. Monthly Journal තුළින් මාසය අනුව සටහන් නැවත කියවන්න.",image:"imagesbg-bible.jpg.jpeg"},
+ {title:"යාච්ඤා සහ සාක්ෂි",eyebrow:"PRAYER NOTES • TESTIMONY",body:"යාච්ඤා ඉල්ලීම් සහ දෙවියන්වහන්සේ කළ දේවල් ප්‍රජාව සමඟ බෙදාගන්න.",step:"07  •  Other මෙනුව",detail:"Other විවෘත කර Daily Discussion, Prayer Notes හෝ Daily Testimony තෝරන්න. ඔබේ පණිවිඩය ලියා පළ කරන්න.",image:"open-bible-background.jpg"},
+ {title:"බයිබලය ගැඹුරින් අධ්‍යයනය",eyebrow:"CHARACTER • COMMENTARY • TIMELINE",body:"බයිබලයේ චරිත, ඉගැන්වීම් සහ ඉතිහාසය තවත් හොඳින් හඳුනාගන්න.",step:"08  •  අධ්‍යයන මෙවලම්",detail:"Other මෙනුවෙන් Bible Character Study, Bible Commentary සහ Bible Timeline වෙත යන්න.",image:"timeline-scenes.webp.png"},
+ {title:"පදය රූපයක් ලෙස",eyebrow:"VERSE ON IMAGE",body:"ඔබ කැමති බයිබල් පදයක් අලංකාර රූපයක් සමඟ සකස් කරගන්න.",step:"09  •  රූපයක් සකස් කිරීම",detail:"Other මෙනුවේ Verse on Image තෝරා පදය සහ පෙනුම සකස් කර රූපය ලබාගන්න. Dark Mode ද අවශ්‍ය පරිදි මාරු කරන්න.",image:"imageshero-cross.jpg.jfif"},
+ {title:"දිනපතා වර්ධනය වෙමු",eyebrow:"DAILY WORD",body:"කියවන්න. මෙනෙහි කරන්න. යාච්ඤා කරන්න. දේව වචනය ඔබේ ජීවිතයට ආලෝකයක් කරගන්න.",step:"10  •  දිනපතා භාවිතය",detail:"සෑම දිනකම යෙදුම විවෘත කර ඔබේ ඇදහිල්ලේ ගමන ඉදිරියට ගෙනයන්න.",image:"open-bible-landscape-v2.jpg"}
 ];
 
 const Scene = ({item,index}) => {
- const frame = useCurrentFrame();
- const opacity = interpolate(frame,[0,22,490,540],[0,1,1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
- const zoom = interpolate(frame,[0,540],[1.08,1.0]);
- const rise = interpolate(frame,[0,38],[34,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+ const frame=useCurrentFrame();
+ const opacity=interpolate(frame,[0,22,490,540],[0,1,1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+ const zoom=interpolate(frame,[0,540],[1.07,1]);
+ const rise=interpolate(frame,[0,38],[28,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
  return <AbsoluteFill style={{backgroundColor:"#0b1711",opacity}}>
-  <AbsoluteFill style={{overflow:"hidden"}}>
-   <Img src={item.image} style={{width:"100%",height:"100%",objectFit:"cover",transform:"scale("+zoom+")",filter:"brightness(0.57) saturate(0.78)"}} />
-  </AbsoluteFill>
-  <AbsoluteFill style={{background:"linear-gradient(90deg, rgba(5,15,10,.92) 0%, rgba(8,22,14,.72) 48%, rgba(8,18,12,.24) 100%), linear-gradient(0deg, rgba(5,12,8,.65), transparent 55%)"}} />
-  <div style={{position:"absolute",left:150,top:132,width:5,height:112,borderRadius:8,background:"#c39a54"}} />
-  <div style={{position:"absolute",left:190,top:130,right:150,bottom:125,display:"flex",flexDirection:"column",justifyContent:"center",color:"#f7f4e9",opacity,transform:"translateY("+rise+"px)"}}>
-   <div style={{color:"#dfbd82",fontSize:22,fontWeight:700,letterSpacing:7,marginBottom:32}}>{item.eyebrow}</div>
-   <div style={{fontSize:index===0||index===9?82:72,lineHeight:1.08,fontWeight:700,letterSpacing:-2,maxWidth:1120,textShadow:"0 4px 30px rgba(0,0,0,.35)"}}>{item.title}<br/><span style={{color:"#e5c58e"}}>{item.second}</span></div>
-   <div style={{marginTop:32,fontFamily:"'Noto Sans Sinhala', sans-serif",fontSize:31,lineHeight:1.6,color:"#f4ead6",maxWidth:1050}}>{item.si}</div>
-   <div style={{marginTop:24,maxWidth:890,color:"rgba(247,244,233,.88)",fontSize:25,lineHeight:1.55,fontWeight:400}}>{item.body}</div>
-   <div style={{marginTop:42,color:"#d8bd8a",fontSize:16,fontWeight:700,letterSpacing:4}}>{item.tag}</div>
+  <AbsoluteFill style={{overflow:"hidden"}}><Img src={BASE+item.image} style={{width:"100%",height:"100%",objectFit:"cover",transform:"scale("+zoom+")",filter:"brightness(.43) saturate(.72)"}}/></AbsoluteFill>
+  <AbsoluteFill style={{background:"linear-gradient(90deg,rgba(5,15,10,.94),rgba(8,22,14,.72) 58%,rgba(8,18,12,.2)),linear-gradient(0deg,rgba(5,12,8,.7),transparent 65%)"}}/>
+  <div style={{position:"absolute",left:145,top:125,width:5,height:112,borderRadius:8,background:"#c39a54"}}/>
+  <div style={{position:"absolute",left:185,top:125,right:145,bottom:110,display:"flex",flexDirection:"column",justifyContent:"center",color:"#f7f4e9",opacity,transform:"translateY("+rise+"px)"}}>
+   <div style={{color:"#dfbd82",fontSize:21,fontWeight:800,letterSpacing:5,marginBottom:26}}>{item.eyebrow}</div>
+   <div style={{fontFamily:"'Noto Sans Sinhala',sans-serif",fontSize:62,lineHeight:1.35,fontWeight:800,maxWidth:1250,textShadow:"0 4px 30px #0008"}}>{item.title}</div>
+   <div style={{marginTop:25,fontFamily:"'Noto Sans Sinhala',sans-serif",fontSize:30,lineHeight:1.6,color:"#f2e6ce",maxWidth:1120}}>{item.body}</div>
+   <div style={{marginTop:36,padding:"17px 24px",maxWidth:1120,border:"1px solid rgba(220,190,135,.48)",borderRadius:14,background:"rgba(8,25,16,.72)"}}>
+    <div style={{fontFamily:"'Noto Sans Sinhala',sans-serif",fontSize:25,fontWeight:800,color:"#e8c58b"}}>{item.step}</div>
+    <div style={{marginTop:8,fontFamily:"'Noto Sans Sinhala',sans-serif",fontSize:22,lineHeight:1.55,color:"#fff9eb"}}>{item.detail}</div>
+   </div>
   </div>
-  <div style={{position:"absolute",left:190,right:150,bottom:58,display:"flex",justifyContent:"space-between",color:"rgba(255,255,255,.66)",fontSize:15,letterSpacing:3}}><span>DAILY WORD</span><span>{String(index+1).padStart(2,"0")} / 10</span></div>
+  <div style={{position:"absolute",left:185,right:145,bottom:48,display:"flex",justifyContent:"space-between",color:"rgba(255,255,255,.65)",fontSize:15,letterSpacing:3}}><span>දිනපතා දේව වචනය  |  DAILY WORD</span><span>{String(index+1).padStart(2,"0")} / 10</span></div>
  </AbsoluteFill>;
 };
-
-export const DailyWordFilm = () => <AbsoluteFill style={{backgroundColor:"#0b1711"}}>
+export const DailyWordFilm=()=> <AbsoluteFill style={{backgroundColor:"#0b1711"}}>
  {scenes.map((item,index)=><Sequence key={item.eyebrow} from={index*540} durationInFrames={540}><Scene item={item} index={index}/></Sequence>)}
- <Audio src={staticFile("narration.mp3")} volume={0.96}/>
+ <Audio src={staticFile("narration.mp3")} volume={1}/>
 </AbsoluteFill>;

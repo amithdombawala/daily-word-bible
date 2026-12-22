@@ -588,6 +588,46 @@ verses.forEach((verse) => {
 const localDate = new Date();
 const dayStart = new Date(localDate.getFullYear(), localDate.getMonth(), localDate.getDate());
 
+// Refresh the app at the next Sri Lanka midnight so TODAY'S SCRIPTURE,
+// the date label, and daily reading state roll over without a manual refresh.
+const SRI_LANKA_TIME_ZONE = 'Asia/Colombo';
+function getSriLankaDateKey(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: SRI_LANKA_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(date);
+  const part = type => parts.find(item => item.type === type)?.value || '';
+  return part('year') + '-' + part('month') + '-' + part('day');
+}
+function scheduleSriLankaMidnightRefresh() {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: SRI_LANKA_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(now);
+  const part = type => Number(parts.find(item => item.type === type)?.value || 0);
+  // Sri Lanka is UTC+05:30; compute the next local midnight as a UTC instant.
+  const nextMidnightUtc = Date.UTC(part('year'), part('month') - 1, part('day') + 1) - (5 * 60 + 30) * 60 * 1000;
+  const delay = Math.max(1000, nextMidnightUtc - now.getTime());
+  window.setTimeout(() => window.location.reload(), delay);
+}
+const pageSriLankaDateKey = getSriLankaDateKey();
+scheduleSriLankaMidnightRefresh();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && getSriLankaDateKey() !== pageSriLankaDateKey) {
+    window.location.reload();
+  }
+});
+window.addEventListener('pageshow', () => {
+  if (getSriLankaDateKey() !== pageSriLankaDateKey) {
+    window.location.reload();
+  }
+});
+
 const dateEl = document.getElementById('date');
 if (dateEl) {
   dateEl.textContent = localDate.toLocaleDateString('en-US', {

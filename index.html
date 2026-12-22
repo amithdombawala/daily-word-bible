@@ -445,6 +445,14 @@
     }
   </style>
 
+
+  <style id="readingStreakStatusDarkModeFix">
+    /* Keep the Reading Streak cloud-sync confirmation readable but not bright white in Dark Mode. */
+    body[data-theme="dark"] #readingStreakSection #readingStreakStatus {
+      color:#b8cbbd !important;
+      -webkit-text-fill-color:#b8cbbd !important;
+    }
+  </style>
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">
 

@@ -52,6 +52,19 @@ jobs:
           test -f bible-history/index.html
           test -d bible-history/src/assets/images
 
+      - name: Add return button to the built Bible Timeline page
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("bible-history/index.html")
+          html = p.read_text(encoding="utf-8")
+          if 'id="dailyWordReturnButton"' not in html:
+              button = """<a id="dailyWordReturnButton" href="/daily-word-bible/" aria-label="Daily Word App වෙත ආපසු යන්න" style="position:fixed!important;top:12px!important;left:12px!important;z-index:2147483647!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;padding:0 12px!important;background:#20382e!important;color:#fffefa!important;border:1px solid #c39a54!important;border-radius:9px!important;font-family:'Noto Sans Sinhala',sans-serif!important;font-size:12px!important;font-weight:700!important;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.22)!important;">← Daily Word App</a>"""
+              html = html.replace("</body>", button + "\\n</body>")
+              p.write_text(html, encoding="utf-8")
+          PY
+          grep -q 'id="dailyWordReturnButton"' bible-history/index.html
+
       - name: Commit the built Bible History page
         run: |
           git config user.name "github-actions[bot]"

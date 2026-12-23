@@ -59,8 +59,8 @@ jobs:
           p = Path("bible-history/index.html")
           html = p.read_text(encoding="utf-8")
           if 'id="dailyWordReturnButton"' not in html:
-              button = """<a id="dailyWordReturnButton" href="/daily-word-bible/" aria-label="Daily Word App වෙත ආපසු යන්න" style="position:fixed!important;top:8px!important;left:8px!important;z-index:2147483647!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:25px!important;padding:0 7px!important;background:#20382e!important;color:#fffefa!important;border:1px solid #c39a54!important;border-radius:7px!important;font-family:'Noto Sans Sinhala',sans-serif!important;font-size:9px!important;font-weight:700!important;text-decoration:none!important;box-shadow:0 1px 4px rgba(0,0,0,.16)!important;">← Daily Word</a>"""
-              html = html.replace("</body>", button + "\\n</body>")
+              button = """<div id="dailyWordReturnRow" style="display:block!important;width:100%!important;box-sizing:border-box!important;padding:6px 8px 12px!important;line-height:1!important;"><a id="dailyWordReturnButton" href="/daily-word-bible/" aria-label="Daily Word App වෙත ආපසු යන්න" style="position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:19px!important;padding:0 5px!important;background:#20382e!important;color:#fffefa!important;border:1px solid #c39a54!important;border-radius:5px!important;font-family:'Noto Sans Sinhala',sans-serif!important;font-size:8px!important;font-weight:700!important;line-height:1!important;text-decoration:none!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important;">← Daily Word</a></div>"""
+              html = html.replace("<body>", "<body>\\n" + button)
               p.write_text(html, encoding="utf-8")
           PY
           grep -q 'id="dailyWordReturnButton"' bible-history/index.html

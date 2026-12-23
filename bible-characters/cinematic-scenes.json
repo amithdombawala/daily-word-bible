@@ -1,0 +1,1441 @@
+{
+  "version": 1,
+  "style": "photorealistic cinematic biblical-era scenes; historically grounded clothing, locations and props; no text, no watermark",
+  "note": "Each image is tied to the matching characterId and sectionIndex. Empty image means not yet generated; never use another character's image as a fallback.",
+  "characters": [
+    {
+      "characterId": "david",
+      "characterName": "දාවිත් රජු",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "පවුල් පසුබිම සහ ළමා කාලය",
+          "bibleReference": "1 සාමුවෙල් 16:10–13; 17:34–37",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "අභිෂේකය සහ ගොලියත්",
+          "bibleReference": "1 සාමුවෙල් 16:1–13; 17:1–54",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "සාවුල්ගෙන් පලායාම",
+          "bibleReference": "1 සාමුවෙල් 18–26",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "රජකම සහ ගිවිසුම",
+          "bibleReference": "2 සාමුවෙල් 5–7",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "පාපය සහ පසුතැවිල්ල",
+          "bibleReference": "2 සාමුවෙල් 11–12; ගීතාවලිය 51",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "පවුල, අබ්සලොම් සහ අවසාන කාලය",
+          "bibleReference": "2 සාමුවෙල් 13–19; 1 රාජාවලිය 1–2",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "නමස්කාරය සහ ජීවිත පාඩම්",
+          "bibleReference": "ගීතාවලිය 23; 27; 51; 103; ක්‍රියා 13:22",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "moses",
+      "characterName": "මෝසෙස්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "උපත සහ ආරක්ෂාව",
+          "bibleReference": "නික්මයාම 1:8–2:10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "මිසරයෙන් පලායාම සහ මිදියන්",
+          "bibleReference": "නික්මයාම 2:11–25",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "දැවෙන පඳුර සහ කැඳවීම",
+          "bibleReference": "නික්මයාම 3–4",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "පාරාවෝ සහ නික්මයාම",
+          "bibleReference": "නික්මයාම 5–14",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "සීනයි ගිවිසුම සහ නීතිය",
+          "bibleReference": "නික්මයාම 19–24; 32–34",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "වනයේ ගමන සහ අභියෝග",
+          "bibleReference": "නික්මයාම 16–17; ගණන් කථාව 11–14; 20",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "අවසාන උපදෙස් සහ උරුමය",
+          "bibleReference": "ද්විතීය කථාව 34; යෝෂුවා 1:1–2",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "joseph",
+      "characterName": "යෝසෙප්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "පවුල සහ විශේෂ ආදරය",
+          "bibleReference": "උත්පත්ති 30:22–24; 37:1–11",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "සහෝදරයන් විසින් විකිණීම",
+          "bibleReference": "උත්පත්ති 37:12–36",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "පොතිෆර්ගේ ගෘහය සහ පරීක්ෂාව",
+          "bibleReference": "උත්පත්ති 39",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "සිරගෙදර සිහින අර්ථකථනය",
+          "bibleReference": "උත්පත්ති 40–41:36",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "මිසරයේ උසස් තනතුර",
+          "bibleReference": "උත්පත්ති 41:37–57",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "සහෝදරයන් සමඟ නැවත හමුවීම",
+          "bibleReference": "උත්පත්ති 42–45",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "දෙවියන්වහන්සේගේ සැලැස්ම",
+          "bibleReference": "උත්පත්ති 46–50; 50:20",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "peter",
+      "characterName": "පේතෘස්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "පවුල් පසුබිම සහ කැඳවීම",
+          "bibleReference": "මතෙව් 4:18–22; යොහන් 1:40–42",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "ගෝලයෙකු ලෙස වර්ධනය",
+          "bibleReference": "මතෙව් 16:13–23; 17:1–8",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "ජලය මත ගමන් කිරීම",
+          "bibleReference": "මතෙව් 14:22–33",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "ප්‍රතික්ෂේප කිරීම",
+          "bibleReference": "ලූක් 22:31–34, 54–62",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "නැවත පිහිටුවීම",
+          "bibleReference": "යොහන් 21:1–19",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "පෙන්තකොස්ත සහ සභාවේ සේවය",
+          "bibleReference": "ක්‍රියා 2:1–41; 3:1–26",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "අන්‍යජාතීන් වෙත දොර විවෘත කිරීම",
+          "bibleReference": "ක්‍රියා 10; 11:1–18; 1 පේතෘස් 5:1–4",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "esther",
+      "characterName": "එස්තර්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "පවුල් පසුබිම සහ අනාථභාවය",
+          "bibleReference": "එස්තර් 2:5–7",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "රැජින බවට පත්වීම",
+          "bibleReference": "එස්තර් 2:8–20",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "මොර්දෙකයි සහ හාමාන්",
+          "bibleReference": "එස්තර් 3",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "තීරණාත්මක කැඳවීම",
+          "bibleReference": "එස්තර් 4",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "ධෛර්යයෙන් රජු වෙත යාම",
+          "bibleReference": "එස්තර් 5–7",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "ජනතාවගේ ගැළවීම",
+          "bibleReference": "එස්තර් 8–9",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම්",
+          "bibleReference": "එස්තර් 4:14; 9:20–32",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "abraham",
+      "characterName": "ආබ්‍රහම්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "කැඳවීම",
+          "bibleReference": "උත්පත්ති 12:1–9",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "පොරොන්දුව සහ ගිවිසුම",
+          "bibleReference": "උත්පත්ති 12:1–3; 15:1–6",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "ලොත් සමඟ වෙන්වීම",
+          "bibleReference": "උත්පත්ති 13",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "මෙල්කිසදෙක්ගේ ආශීර්වාදය",
+          "bibleReference": "උත්පත්ති 14:17–24",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "ඉෂ්මායෙල් සහ ඉසාක්",
+          "bibleReference": "උත්පත්ති 16; 17; 21",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "ඉසාක් පිළිබඳ පරීක්ෂාව",
+          "bibleReference": "උත්පත්ති 22:1–19",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "උරුමය",
+          "bibleReference": "හෙබ්‍රෙව් 11:8–19; රෝම 4",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "noah",
+      "characterName": "නෝවා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "නෝවාගේ පවුල",
+          "bibleReference": "උත්පත්ති 5:28–32; 6:9–10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "ලෝකයේ දුෂ්ටකම",
+          "bibleReference": "උත්පත්ති 6:5–8",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "නැව සෑදීම",
+          "bibleReference": "උත්පත්ති 6:13–22; 7:1–16",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "මහා ජලගැල්ම",
+          "bibleReference": "උත්පත්ති 7",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "නව ආරම්භය",
+          "bibleReference": "උත්පත්ති 8",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "දේදුන්න සහ ගිවිසුම",
+          "bibleReference": "උත්පත්ති 9:1–17",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ඇදහිල්ලේ පාඩම",
+          "bibleReference": "හෙබ්‍රෙව් 11:7",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "daniel",
+      "characterName": "දානියෙල්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "බබිලෝනියට ගෙනයාම",
+          "bibleReference": "දානියෙල් 1:1–7",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "ආහාර පිළිබඳ තීරණය",
+          "bibleReference": "දානියෙල් 1:8–21",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "නෙබුකද්නෙශර්ගේ සිහිනය",
+          "bibleReference": "දානියෙල් 2",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "ගිනි උදුනේ පරීක්ෂාව",
+          "bibleReference": "දානියෙල් 3",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "සිංහ ගුහාව",
+          "bibleReference": "දානියෙල් 6",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "දර්ශන සහ අනාගතය",
+          "bibleReference": "දානියෙල් 7–12",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "දානියෙල් 6:10; 9:3–19",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "paul",
+      "characterName": "පාවුල්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "මුල් ජීවිතය",
+          "bibleReference": "ක්‍රියා 21:39; 22:3; පිලිප්පි 3:5–6",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "සභාවට පීඩා කිරීම",
+          "bibleReference": "ක්‍රියා 7:58–8:3",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "දමස්කයට යන මඟේ හමුවීම",
+          "bibleReference": "ක්‍රියා 9:1–19",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "ශුභාරංචිය ප්‍රකාශ කිරීම",
+          "bibleReference": "ක්‍රියා 9:20–31; 13–14",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "මිෂනාරි ගමන්",
+          "bibleReference": "ක්‍රියා 13–20",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "ලිපි සහ ඉගැන්වීම්",
+          "bibleReference": "රෝම 1:1–7; 1 කොරින්ති 15; එපීස 2:8–10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "අවසාන සාක්ෂිය",
+          "bibleReference": "ක්‍රියා 27–28; 2 තිමෝති 4:6–8",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "joshua",
+      "characterName": "යෝෂුවා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "මෝසෙස්ගේ සේවකයා",
+          "bibleReference": "නික්මයාම 17:8–16; 24:13",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "කානාන් දේශය පරීක්ෂා කිරීම",
+          "bibleReference": "ගණන් කථාව 13–14",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "නායකත්වයට පත් කිරීම",
+          "bibleReference": "ද්විතීය කථාව 31:7–8; යෝෂුවා 1",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "යොර්දානය තරණය",
+          "bibleReference": "යෝෂුවා 3–4",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "යෙරිකෝව",
+          "bibleReference": "යෝෂුවා 6",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "දේශය බෙදාදීම",
+          "bibleReference": "යෝෂුවා 13–21",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "අවසාන අභියෝගය",
+          "bibleReference": "යෝෂුවා 23–24",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "solomon",
+      "characterName": "සලමොන්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "රාජකමට පත්වීම",
+          "bibleReference": "1 රාජාවලිය 1–2",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "ප්‍රඥාව ඉල්ලීම",
+          "bibleReference": "1 රාජාවලිය 3:3–15",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "ප්‍රඥාවෙන් විනිශ්චය",
+          "bibleReference": "1 රාජාවලිය 3:16–28",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "දේවමාළිගාව ඉදිකිරීම",
+          "bibleReference": "1 රාජාවලිය 5–8",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "ධනය සහ කීර්තිය",
+          "bibleReference": "1 රාජාවලිය 10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "හදවත වෙනතකට හැරීම",
+          "bibleReference": "1 රාජාවලිය 11",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "පාඩම",
+          "bibleReference": "හිතෝපදේශ 1:7; දේශනාකාරයා 12:13",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "elijah",
+      "characterName": "එලියා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "නියඟය ප්‍රකාශ කිරීම",
+          "bibleReference": "1 රාජාවලිය 17:1",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "කෙරිත් ඇළ සහ සාරෙප්තා",
+          "bibleReference": "1 රාජාවලිය 17:2–16",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "වැන්දඹුවගේ පුත්‍රයා",
+          "bibleReference": "1 රාජාවලිය 17:17–24",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "කර්මෙල් කන්ද",
+          "bibleReference": "1 රාජාවලිය 18",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "අධෛර්යය සහ දෙවියන්වහන්සේගේ සැනසීම",
+          "bibleReference": "1 රාජාවලිය 19",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "නාබොත්ගේ මිදිවත්ත",
+          "bibleReference": "1 රාජාවලිය 21",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "එලිෂාට වගකීම පැවරීම",
+          "bibleReference": "2 රාජාවලිය 2:1–15",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "ruth",
+      "characterName": "රූත්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "නොමිගේ පවුලට සම්බන්ධ වීම",
+          "bibleReference": "රූත් 1:1–5",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "නොමි සමඟ ගමන",
+          "bibleReference": "රූත් 1:6–18",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "බෙත්ලෙහෙමේ ජීවිතය",
+          "bibleReference": "රූත් 1:19–2:3",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "බෝවස්ගේ කරුණාව",
+          "bibleReference": "රූත් 2",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "ගැළවුම්කරුගේ නෑදෑයා",
+          "bibleReference": "රූත් 3",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "විවාහය සහ පුත්‍රයා",
+          "bibleReference": "රූත් 4:1–17",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "උරුමය",
+          "bibleReference": "රූත් 4:18–22; මතෙව් 1:5",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "jeremiah",
+      "characterName": "යෙරෙමියා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "කැඳවීම",
+          "bibleReference": "යෙරෙමියා 1:4–10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "අනතුරු ඇඟවීම",
+          "bibleReference": "යෙරෙමියා 2–6",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "විරෝධතා සහ තර්ජන",
+          "bibleReference": "යෙරෙමියා 20; 26; 37–38",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "නව ගිවිසුමේ පොරොන්දුව",
+          "bibleReference": "යෙරෙමියා 31:31–34",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "යෙරුසලමේ වැටීම",
+          "bibleReference": "යෙරෙමියා 39",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "විලාපය සහ ශෝකය",
+          "bibleReference": "විලාප ගී 3:21–26",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "යෙරෙමියා 1:7–8; 20:9",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "isaiah",
+      "characterName": "යෙසායා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "කාලය සහ සේවය",
+          "bibleReference": "යෙසායා 1:1",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "දේවමාළිගාවේ දර්ශනය",
+          "bibleReference": "යෙසායා 6:1–8",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "ජනතාවට අවවාදය",
+          "bibleReference": "යෙසායා 1:10–20",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "එම්මානුවෙල් ලකුණ",
+          "bibleReference": "යෙසායා 7:14",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "දුක් විඳින සේවකයා",
+          "bibleReference": "යෙසායා 52:13–53:12",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "බලාපොරොත්තුව සහ නව මැවීම",
+          "bibleReference": "යෙසායා 40:1–11; 65:17–25",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "යෙසායා 6:8",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "jonah",
+      "characterName": "යෝනා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "කැඳවීම සහ පලායාම",
+          "bibleReference": "යෝනා 1:1–3",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "මුහුදේ කුණාටුව",
+          "bibleReference": "යෝනා 1:4–16",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "මහත් මත්ස්‍යයා",
+          "bibleReference": "යෝනා 1:17–2:10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "නිනිවයට නැවත කැඳවීම",
+          "bibleReference": "යෝනා 3:1–4",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "නිනිවයේ පසුතැවිල්ල",
+          "bibleReference": "යෝනා 3:5–10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "යෝනාගේ කෝපය",
+          "bibleReference": "යෝනා 4",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "යෝනා 4:10–11",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "job",
+      "characterName": "යෝබ්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "ධර්මිෂ්ඨ ජීවිතය",
+          "bibleReference": "යෝබ් 1:1–5",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "විපත්ති පැමිණීම",
+          "bibleReference": "යෝබ් 1–2",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "මිතුරන්ගේ තර්ක",
+          "bibleReference": "යෝබ් 3–31",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "එලීහුගේ කථාව",
+          "bibleReference": "යෝබ් 32–37",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "දෙවියන්වහන්සේගේ පිළිතුර",
+          "bibleReference": "යෝබ් 38–42:6",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "යෝබ් වෙනුවෙන් මැදිහත් වීම",
+          "bibleReference": "යෝබ් 42:7–17",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "යාකොබ් 5:11",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "samuel",
+      "characterName": "සාමුවෙල්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "උපත සඳහා යාච්ඤාව",
+          "bibleReference": "1 සාමුවෙල් 1:1–20",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "දෙවියන්වහන්සේට කැප කිරීම",
+          "bibleReference": "1 සාමුවෙල් 1:21–28",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "දෙවියන්වහන්සේගේ හඬ",
+          "bibleReference": "1 සාමුවෙල් 3",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "අනාගතවක්තෘ සහ විනිශ්චයකරු",
+          "bibleReference": "1 සාමුවෙල් 3:19–21; 7",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "සාවුල් රජු",
+          "bibleReference": "1 සාමුවෙල් 8–10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "දාවිත් අභිෂේක කිරීම",
+          "bibleReference": "1 සාමුවෙල් 15–16",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "1 සාමුවෙල් 12:23–24",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "gideon",
+      "characterName": "ගිඩියොන්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "මිදියන්ගේ පීඩනය",
+          "bibleReference": "විනිශ්චයකාරයෝ 6:1–6",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "කැඳවීම",
+          "bibleReference": "විනිශ්චයකාරයෝ 6:11–24",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "බාල්ගේ පූජාසනය බිඳ දැමීම",
+          "bibleReference": "විනිශ්චයකාරයෝ 6:25–32",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "ලොම් පිඩු ලකුණ",
+          "bibleReference": "විනිශ්චයකාරයෝ 6:36–40",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "තුන්සියය සමඟ ජය",
+          "bibleReference": "විනිශ්චයකාරයෝ 7",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "ජනතාවගේ ප්‍රතිචාරය",
+          "bibleReference": "විනිශ්චයකාරයෝ 8:22–23",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "අවවාදය",
+          "bibleReference": "විනිශ්චයකාරයෝ 8:27",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "deborah",
+      "characterName": "දෙබොරා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "විනිශ්චයකාරිය ලෙස සේවය",
+          "bibleReference": "විනිශ්චයකාරයෝ 4:1–5",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "බාරාක් කැඳවීම",
+          "bibleReference": "විනිශ්චයකාරයෝ 4:6–10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "යුද්ධයේ ජය",
+          "bibleReference": "විනිශ්චයකාරයෝ 4:11–16",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "යායෙල්ගේ ක්‍රියාව",
+          "bibleReference": "විනිශ්චයකාරයෝ 4:17–24",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "ජයග්‍රාහී ගීතය",
+          "bibleReference": "විනිශ්චයකාරයෝ 5",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "නායකත්වයේ පාඩම",
+          "bibleReference": "විනිශ්චයකාරයෝ 5:7",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "hannah",
+      "characterName": "හන්නා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "දරුවන් නොමැති වේදනාව",
+          "bibleReference": "1 සාමුවෙල් 1:1–8",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "ශීලෝහි යාච්ඤාව",
+          "bibleReference": "1 සාමුවෙල් 1:9–18",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "සාමුවෙල්ගේ උපත",
+          "bibleReference": "1 සාමුවෙල් 1:19–20",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "පොරොන්දුව ඉටු කිරීම",
+          "bibleReference": "1 සාමුවෙල් 1:21–28",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "ස්තුති ගීතය",
+          "bibleReference": "1 සාමුවෙල් 2:1–10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "දරුවන්ට ආශීර්වාදය",
+          "bibleReference": "1 සාමුවෙල් 2:18–21",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "1 සාමුවෙල් 1:27–28",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "mary",
+      "characterName": "මරියා (යේසුස්වහන්සේගේ මව)",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "දේවදූතයාගේ පණිවිඩය",
+          "bibleReference": "ලූක් 1:26–38",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "යටහත්කමේ පිළිතුර",
+          "bibleReference": "ලූක් 1:38",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "එලිසබෙත් හමුවීම",
+          "bibleReference": "ලූක් 1:39–56",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "යේසුස්වහන්සේගේ උපත",
+          "bibleReference": "ලූක් 2:1–20",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "දේවමාළිගාවේ කැප කිරීම",
+          "bibleReference": "ලූක් 2:22–38",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "කනාහි විවාහය",
+          "bibleReference": "යොහන් 2:1–11",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "කුරුසිය අසල",
+          "bibleReference": "යොහන් 19:25–27",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "martha",
+      "characterName": "මාර්තා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "යේසුස්වහන්සේ පිළිගැනීම",
+          "bibleReference": "ලූක් 10:38–42",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "සේවය සහ ප්‍රමුඛතා",
+          "bibleReference": "ලූක් 10:40–42",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "ලාසරුස්ගේ මරණය",
+          "bibleReference": "යොහන් 11:17–22",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "ඇදහිල්ලේ ප්‍රකාශය",
+          "bibleReference": "යොහන් 11:23–27",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "ලාසරුස් නැවත ජීවත්වීම",
+          "bibleReference": "යොහන් 11:38–44",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "අවසාන භෝජනය",
+          "bibleReference": "යොහන් 12:1–2",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "ලූක් 10:41–42; යොහන් 11:25–27",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "mary_magdalene",
+      "characterName": "මග්දලායේ මරියා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "සුවය ලැබීම",
+          "bibleReference": "ලූක් 8:1–3",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "සේවයට සහාය වීම",
+          "bibleReference": "ලූක් 8:2–3",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "කුරුසිය අසල",
+          "bibleReference": "මතෙව් 27:55–56; යොහන් 19:25",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "භූමදානය දැකීම",
+          "bibleReference": "මතෙව් 27:57–61",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "හිස් සොහොන",
+          "bibleReference": "යොහන් 20:1–10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "නැඟිට සිටින යේසුස්වහන්සේ හමුවීම",
+          "bibleReference": "යොහන් 20:11–18",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "යොහන් 20:18",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "timothy",
+      "characterName": "තිමෝති",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "පවුල් පසුබිම",
+          "bibleReference": "ක්‍රියා 16:1; 2 තිමෝති 1:5; 3:14–15",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "පාවුල් සමඟ සේවය",
+          "bibleReference": "ක්‍රියා 16:1–5",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "විශ්වාසවන්ත සහකාරයා",
+          "bibleReference": "පිලිප්පි 2:19–22",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "තරුණ නායකත්වය",
+          "bibleReference": "1 තිමෝති 4:12",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "සභාව රැකබලා ගැනීම",
+          "bibleReference": "1 තිමෝති 3–5",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "දුක් විඳීමේදී ස්ථිරව සිටීම",
+          "bibleReference": "2 තිමෝති 1:6–8",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "1 තිමෝති 4:12",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "barnabas",
+      "characterName": "බර්ණබස්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "මුල් නම සහ ත්‍යාගශීලීකම",
+          "bibleReference": "ක්‍රියා 4:36–37",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "සාවුල් වෙනුවෙන් පෙනී සිටීම",
+          "bibleReference": "ක්‍රියා 9:26–28",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "අන්තියෝකියේ සේවය",
+          "bibleReference": "ක්‍රියා 11:19–26",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "මිෂනාරි ගමන",
+          "bibleReference": "ක්‍රියා 13–14",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "යෙරුසලමේ සභා තීරණය",
+          "bibleReference": "ක්‍රියා 15:1–35",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "මාර්ක් සමඟ වෙන්වීම",
+          "bibleReference": "ක්‍රියා 15:36–41",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "ජීවිත පාඩම",
+          "bibleReference": "ක්‍රියා 11:23–24",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "nehemiah",
+      "characterName": "නෙහෙමියා",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "ශෝකය සහ යාච්ඤාව",
+          "bibleReference": "නෙහෙමියා 1",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "රජුගෙන් අවසර ඉල්ලීම",
+          "bibleReference": "නෙහෙමියා 2:1–8",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "පවුරු පරීක්ෂා කිරීම",
+          "bibleReference": "නෙහෙමියා 2:11–20",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "විරෝධතා මධ්‍යයේ වැඩ කිරීම",
+          "bibleReference": "නෙහෙමියා 4",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "අභ්‍යන්තර අසාධාරණය විසඳීම",
+          "bibleReference": "නෙහෙමියා 5",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "පවුරු නිම කිරීම",
+          "bibleReference": "නෙහෙමියා 6",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "වචනයට නැවත හැරීම",
+          "bibleReference": "නෙහෙමියා 8–10",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "isaac",
+      "characterName": "ඉසාක්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "පොරොන්දු වූ උපත",
+          "bibleReference": "උත්පත්ති 17:15–21; 21:1–7",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "මොරියා කන්දේ පරීක්ෂාව",
+          "bibleReference": "උත්පත්ති 22:1–19",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "රෙබෙකා සමඟ විවාහය",
+          "bibleReference": "උත්පත්ති 24",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "යාකොබ් සහ ඒසව්",
+          "bibleReference": "උත්පත්ති 25:19–34; 27",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "දෙවියන්වහන්සේගේ පොරොන්දුව",
+          "bibleReference": "උත්පත්ති 26:1–5",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "ළිං සහ සාමය",
+          "bibleReference": "උත්පත්ති 26:12–33",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "උරුමය",
+          "bibleReference": "උත්පත්ති 28:1–5; හෙබ්‍රෙව් 11:20",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "jacob",
+      "characterName": "යාකොබ්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "උපත සහ සහෝදරයා",
+          "bibleReference": "උත්පත්ති 25:19–26",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "කුලුඳුල්කම ලබාගැනීම",
+          "bibleReference": "උත්පත්ති 25:27–34; 27",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "බෙතෙල්හි සිහිනය",
+          "bibleReference": "උත්පත්ති 28:10–22",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "පදන්-අරාම්හි වසර",
+          "bibleReference": "උත්පත්ති 29–31",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "යාබොක්හි පොරබැදීම",
+          "bibleReference": "උත්පත්ති 32:22–32",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "ඒසව් සමඟ නැවත හමුවීම",
+          "bibleReference": "උත්පත්ති 33",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "පවුල සහ උරුමය",
+          "bibleReference": "උත්පත්ති 35; 49–50",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "characterId": "aaron",
+      "characterName": "ආරොන්",
+      "scenes": [
+        {
+          "sectionIndex": 0,
+          "event": "මෝසෙස්ගේ සහෝදරයා",
+          "bibleReference": "නික්මයාම 4:10–16",
+          "image": ""
+        },
+        {
+          "sectionIndex": 1,
+          "event": "පාරාවෝ ඉදිරියේ සේවය",
+          "bibleReference": "නික්මයාම 7–12",
+          "image": ""
+        },
+        {
+          "sectionIndex": 2,
+          "event": "රතු මුහුදෙන් පසු",
+          "bibleReference": "නික්මයාම 17:8–16",
+          "image": ""
+        },
+        {
+          "sectionIndex": 3,
+          "event": "උත්තම පූජකයා ලෙස පත් කිරීම",
+          "bibleReference": "නික්මයාම 28–29; ලෙවී කථාව 8",
+          "image": ""
+        },
+        {
+          "sectionIndex": 4,
+          "event": "රන් වස්සාගේ සිදුවීම",
+          "bibleReference": "නික්මයාම 32",
+          "image": ""
+        },
+        {
+          "sectionIndex": 5,
+          "event": "පූජක සේවයේ වගකීම",
+          "bibleReference": "ලෙවී කථාව 9–10",
+          "image": ""
+        },
+        {
+          "sectionIndex": 6,
+          "event": "අවසානය",
+          "bibleReference": "ගණන් කථාව 20:22–29",
+          "image": ""
+        }
+      ]
+    }
+  ]
+}

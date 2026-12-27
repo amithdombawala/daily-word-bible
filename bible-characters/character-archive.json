@@ -53,5 +53,10 @@
     "date": "2026-12-27",
     "characterId": "abraham",
     "cycle": 2
+  },
+  {
+    "date": "2026-12-28",
+    "characterId": "noah",
+    "cycle": 2
   }
 ]

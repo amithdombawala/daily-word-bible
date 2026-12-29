@@ -1963,7 +1963,7 @@
         const toggle = document.getElementById('otherToggleBtn');
         const modal = document.getElementById('otherModal');
         const isOpen = modal && !modal.hidden && modal.style.display === 'flex';
-        if (toggle && !isOpen) toggle.click();
+        if (toggle) toggle.click();
       };
 
       document.getElementById('dwQuickOtherBtn')?.addEventListener('click', openOther);

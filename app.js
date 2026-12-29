@@ -1443,7 +1443,7 @@ placeReadingStreakAfterMeaning();
 
 let selectedReadingStreakMonth = (() => {
   const today = new Date();
-  return today.getFullYear() === 2027 && today.getMonth() >= 0 && today.getMonth() <= 5
+  return today.getFullYear() === 2027 && today.getMonth() >= 0 && today.getMonth() <= 11
     ? `2027-${String(today.getMonth()).padStart(2, '0')}`
     : '2026-11';
 })();
@@ -1470,7 +1470,13 @@ function renderReadingStreak() {
     { key: '2027-02', year: 2027, month: 2, si: 'මාර්තු', en: 'March' },
     { key: '2027-03', year: 2027, month: 3, si: 'අප්‍රේල්', en: 'April' },
     { key: '2027-04', year: 2027, month: 4, si: 'මැයි', en: 'May' },
-    { key: '2027-05', year: 2027, month: 5, si: 'ජූනි', en: 'June' }
+    { key: '2027-05', year: 2027, month: 5, si: 'ජූනි', en: 'June' },
+    { key: '2027-06', year: 2027, month: 6, si: 'ජූලි', en: 'July' },
+    { key: '2027-07', year: 2027, month: 7, si: 'අගෝස්තු', en: 'August' },
+    { key: '2027-08', year: 2027, month: 8, si: 'සැප්තැම්බර්', en: 'September' },
+    { key: '2027-09', year: 2027, month: 9, si: 'ඔක්තෝබර්', en: 'October' },
+    { key: '2027-10', year: 2027, month: 10, si: 'නොවැම්බර්', en: 'November' },
+    { key: '2027-11', year: 2027, month: 11, si: 'දෙසැම්බර්', en: 'December' }
   ];
   const selectedMonth = monthOptions.find(item => item.key === selectedReadingStreakMonth) || monthOptions[0];
   const year = selectedMonth.year;

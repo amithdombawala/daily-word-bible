@@ -3,7 +3,7 @@
 // The page still uses Firebase Messaging to create and refresh the FCM token.
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v80';
+const STATIC_CACHE = 'dailyword-offline-v81';
 const APP_SHELL = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const APP_SHELL = [
   './prophets-hero.webp',
   './app.js',
   './reading-plan-2027.js',
+  './related-verses-si.js',
   './manifest.json',
   './icon.svg',
   './icon-192.png',

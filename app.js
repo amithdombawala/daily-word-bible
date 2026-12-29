@@ -854,7 +854,7 @@ function render2027ReadingPlan(monthIndex = 0) {
         <span style="min-width:0;flex:1;">
           <strong style="display:block;color:#1d3b2b;">${escapeHtml(item.ref)}</strong>
           <span style="display:block;color:#52695c;font-size:.86rem;">${escapeHtml(item.title)}</span>
-          <small style="display:block;margin-top:4px;color:#718176;font-size:.75rem;">${item.day} ${escapeHtml(month.name)} 2027 · ${escapeHtml(item.weekday)}</small>
+          <small class="reading-plan-2027-date" style="display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;background:#edf1ec;color:#52695c;font-size:.76rem;font-weight:700;">${item.day} ${escapeHtml(month.name)} 2027 · ${escapeHtml(item.weekday)}</small>
           <span class="reading-plan-2027-toggle-label" style="display:inline-block;margin-top:5px;color:#8a6735;font-size:.78rem;font-weight:700;">සම්පූර්ණ පදය කියවන්න ↓</span>
         </span>
       </button>

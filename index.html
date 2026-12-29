@@ -901,7 +901,7 @@
 
     <div id="dailyWordHome" class="dw-home-anchor" aria-hidden="true"></div>
     <!-- 2027 Annual Vision: shown automatically during 2027; church logo remains unchanged. -->
-    <section id="annualVision2027" aria-labelledby="annualVisionTitle" hidden>
+    <section id="annualVision2027" aria-labelledby="annualVisionTitle">
       <div class="annual-vision-kicker">HOUSE OF PRAYER · 2027</div>
       <h2 id="annualVisionTitle">2027 වාර්ෂික දැක්ම</h2>
       <div class="annual-vision-divider" aria-hidden="true"></div>
@@ -912,20 +912,6 @@
       <blockquote class="annual-vision-verse">“එබැවින් නුඹලා ස්වාමිවූ ක්‍රිස්තුස් ජේසුස්වහන්සේව පිළිගත් ලෙස, උන්වහන්සේ තුළ මුල්ඇද ගොඩනගන ලදුව, නුඹලාට ඉගැන්නූ ලෙසම නුඹලාගේ ඇදහිල්ලෙහි පිහිටා, බොහෝසෙයින් ස්තුතිදෙමින් උන්වහන්සේ තුළ හැසිරියල්ලා”</blockquote>
       <div class="annual-vision-reference">කොලොස්සි 2:6–7</div>
     </section>
-    <script>
-      (() => {
-        const today = new Intl.DateTimeFormat('en-CA', {
-          timeZone: 'Asia/Colombo',
-          year: 'numeric', month: '2-digit', day: '2-digit'
-        }).format(new Date());
-        const vision = document.getElementById('annualVision2027');
-        if (vision && today >= '2027-01-01' && today <= '2027-12-31') {
-          vision.hidden = false;
-        }
-      })();
-    </script>
-
-
     <!-- New dashboard quick navigation -->
     <nav class="dw-quick-nav" aria-label="ප්‍රධාන කොටස්">
       <a href="#dailyWordHome" class="dw-quick-link dw-quick-link-active">⌂ <span>මුල් පිටුව</span></a>

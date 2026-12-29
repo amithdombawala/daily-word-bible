@@ -47,11 +47,25 @@
       color:#e1c58f;font-size:.78rem;font-weight:700;line-height:1.7;
     }
     #annualVision2027 .annual-vision-motto {
-      margin:5px 0 16px;color:#fff;
-      font-size:clamp(1.18rem,3.9vw,1.52rem);
-      line-height:1.7;font-weight:800;
+      position:relative;display:table;
+      max-width:100%;box-sizing:border-box;
+      margin:8px auto 18px;padding:10px clamp(18px,4vw,34px);
+      color:#fff8e9;font-size:clamp(1.08rem,3.6vw,1.42rem);
+      line-height:1.65;font-weight:800;text-align:center;
+      border:1px solid rgba(226,195,137,.78);
+      border-radius:9px;
+      background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+      box-shadow:0 5px 15px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.1);
       text-shadow:0 2px 12px rgba(0,0,0,.22);
     }
+    #annualVision2027 .annual-vision-motto::before,
+    #annualVision2027 .annual-vision-motto::after {
+      content:"✦";position:absolute;top:50%;transform:translateY(-50%);
+      color:#e7c783;font-size:.72rem;
+      text-shadow:0 0 7px rgba(231,199,131,.65);
+    }
+    #annualVision2027 .annual-vision-motto::before {left:9px;}
+    #annualVision2027 .annual-vision-motto::after {right:9px;}
     #annualVision2027 .annual-vision-theme-label { margin-top:2px; }
     #annualVision2027 .annual-vision-summary {
       margin:5px 0 11px;color:#f2d9a9;

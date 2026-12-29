@@ -1711,9 +1711,12 @@
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', dark ? '#101a15' : '#1a3829');
       };
-      let saved = 'light';
-      try { saved = localStorage.getItem(key) || 'light'; } catch {}
-      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      // New mobile installs start in Dark Mode; desktop keeps Light Mode.
+      // An explicit theme choice saved by the user always takes priority.
+      let saved = null;
+      try { saved = localStorage.getItem(key); } catch {}
+      const mobileDefault = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
+      applyTheme(saved === 'dark' || (!saved && mobileDefault) ? 'dark' : 'light');
       document.addEventListener('DOMContentLoaded', () => {
         const btn = document.getElementById('themeToggleBtn');
         btn?.addEventListener('click', () => {

@@ -1,4 +1,4 @@
-import base64, json, os, re, subprocess, urllib.request
+import base64, csv, io, json, os, re, subprocess, urllib.request
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -81,18 +81,36 @@ for attempt in range(1, 7):
     if len(candidate) < 10000:
         raise RuntimeError("Generated image looks incomplete")
 
+    # Tesseract can hallucinate isolated letters and digits from clouds,
+    # faces, clothing folds, and foliage. Read word-level confidence and only
+    # reject clear, high-confidence markings instead of any OCR noise.
     ocr = subprocess.run(
-        ["tesseract", "stdin", "stdout", "--psm", "11"],
+        ["tesseract", "stdin", "stdout", "--psm", "11", "tsv"],
         input=candidate, capture_output=True, check=False
     )
-    detected_text = ocr.stdout.decode("utf-8", errors="ignore").strip()
-    if ocr.returncode == 0 and not re.search(r"\d", detected_text):
+    detected_marks = []
+    if ocr.returncode == 0:
+        tsv = ocr.stdout.decode("utf-8", errors="ignore")
+        for row in csv.DictReader(io.StringIO(tsv), delimiter="\\t"):
+            token = re.sub(r"[^A-Za-z0-9]", "", row.get("text", ""))
+            try:
+                confidence = float(row.get("conf", "-1"))
+            except ValueError:
+                continue
+            # Reject clearly recognized digits (e.g. "21"), and only reject
+            # longer words when OCR confidence is exceptionally high.
+            if token and (
+                (re.search(r"\\d", token) and confidence >= 80)
+                or (token.isalpha() and len(token) >= 4 and confidence >= 92)
+            ):
+                detected_marks.append((token, round(confidence, 1)))
+    if ocr.returncode == 0 and not detected_marks:
         image_bytes = candidate
         break
-    print(f"Rejected generated image {attempt}/6: OCR detected possible text/numerals: {detected_text[:100]!r}")
+    print(f"Rejected generated image {attempt}/6: high-confidence text marks: {detected_marks[:8]!r}")
 
 if image_bytes is None:
-    raise RuntimeError("All generated images contained possible text/numerals; refusing to publish a watermarked scene.")
+    raise RuntimeError("All generated images contained high-confidence text/numerals; refusing to publish a potentially watermarked scene.")
 
 (ROOT / "daily-scene.png").write_bytes(image_bytes)
 (ROOT / "daily-scene-meta.json").write_text(json.dumps({"date": TODAY.strftime("%Y-%m-%d"), "reference": ref, "style": "realistic-cinematic-bible-scene", "textOverlay": False, "ocrChecked": True}, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")

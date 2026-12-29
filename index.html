@@ -7,6 +7,59 @@
   <link rel="manifest" href="./manifest.json" />
   <title>Daily Word</title>
   <style>
+    /* 2027 church vision panel — responsive and independent of the church logo. */
+    #annualVision2027 {
+      display:block;
+      margin:0 0 18px;
+      padding:clamp(17px,3.2vw,25px);
+      border:1px solid rgba(195,154,84,.55);
+      border-radius:21px;
+      background:
+        radial-gradient(ellipse at 88% 0%,rgba(195,154,84,.16),transparent 48%),
+        linear-gradient(145deg,#203d2d 0%,#142d20 100%);
+      color:#f5f2e9;
+      box-shadow:0 10px 25px rgba(18,41,29,.14);
+      text-align:center;
+      box-sizing:border-box;
+    }
+    #annualVision2027[hidden] { display:none !important; }
+    #annualVision2027 .annual-vision-kicker {
+      color:#d9bd88;font-size:.68rem;font-weight:800;letter-spacing:.18em;
+    }
+    #annualVision2027 h2 {
+      margin:5px 0 0;color:#fff8e9;font-size:clamp(1.15rem,3.5vw,1.55rem);
+      line-height:1.35;font-weight:800;
+    }
+    #annualVision2027 .annual-vision-divider {
+      width:54px;height:2px;margin:13px auto 12px;
+      border-radius:3px;background:#c39a54;
+    }
+    #annualVision2027 .annual-vision-label {
+      color:#d9bd88;font-size:.75rem;font-weight:800;letter-spacing:.04em;
+    }
+    #annualVision2027 .annual-vision-motto {
+      margin:4px 0 14px;color:#fff;font-size:clamp(1.08rem,3.7vw,1.42rem);
+      line-height:1.55;font-weight:800;
+    }
+    #annualVision2027 .annual-vision-theme-label { margin-top:2px; }
+    #annualVision2027 .annual-vision-summary {
+      margin:4px 0 9px;color:#f2d9a9;font-size:clamp(.9rem,2.8vw,1.05rem);
+      font-weight:700;line-height:1.5;
+    }
+    #annualVision2027 .annual-vision-verse {
+      max-width:690px;margin:0 auto;padding:11px 13px;
+      border-left:2px solid #c39a54;border-radius:0 10px 10px 0;
+      background:rgba(255,255,255,.065);color:#f4f3ec;
+      font-size:clamp(.82rem,2.5vw,.96rem);line-height:1.8;text-align:left;
+    }
+    #annualVision2027 .annual-vision-reference {
+      margin-top:9px;color:#e2c18a;font-size:.85rem;font-weight:800;
+    }
+    @media(max-width:600px) {
+      #annualVision2027 { margin-bottom:13px;padding:16px 13px;border-radius:17px; }
+      #annualVision2027 .annual-vision-verse { padding:10px 11px;line-height:1.75; }
+    }
+
     .snow-scripture-card {
       position: relative;
       overflow: hidden;
@@ -489,6 +542,31 @@
       </div>
       <div id="date" style="background:#f7f9f7;border:1px solid #d5dfd8;color:#3d5448;padding:8px 16px;border-radius:999px;font-size:0.88rem;font-weight:500;"></div>
     </header>
+
+    <!-- 2027 Annual Vision: shown automatically during 2027; church logo remains unchanged. -->
+    <section id="annualVision2027" aria-labelledby="annualVisionTitle" hidden>
+      <div class="annual-vision-kicker">HOUSE OF PRAYER · 2027</div>
+      <h2 id="annualVisionTitle">2027 වාර්ෂික දැක්ම</h2>
+      <div class="annual-vision-divider" aria-hidden="true"></div>
+      <div class="annual-vision-label">සභාවේ දර්ශනය</div>
+      <p class="annual-vision-motto">සියල්ලෝම සියල්ලෙන් සියල්ලන්වෙතට</p>
+      <div class="annual-vision-label annual-vision-theme-label">2027 වසරේ තේමාව</div>
+      <p class="annual-vision-summary">ක්‍රිස්තුස් වහන්සේ තුළ මුල් ඇද ගොඩනැගී සිටිමු</p>
+      <blockquote class="annual-vision-verse">“එබැවින් නුඹලා ස්වාමිවූ ක්‍රිස්තුස් ජේසුස්වහන්සේව පිළිගත් ලෙස, උන්වහන්සේ තුළ මුල්ඇද ගොඩනගන ලදුව, නුඹලාට ඉගැන්නූ ලෙසම නුඹලාගේ ඇදහිල්ලෙහි පිහිටා, බොහෝසෙයින් ස්තුතිදෙමින් උන්වහන්සේ තුළ හැසිරියල්ලා”</blockquote>
+      <div class="annual-vision-reference">කොලොස්සි 2:6–7</div>
+    </section>
+    <script>
+      (() => {
+        const today = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Colombo',
+          year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(new Date());
+        const vision = document.getElementById('annualVision2027');
+        if (vision && today >= '2027-01-01' && today <= '2027-12-31') {
+          vision.hidden = false;
+        }
+      })();
+    </script>
 
     <!-- Main Dark Green Scripture Card -->
     <section class="snow-scripture-card" style="background:linear-gradient(165deg,rgba(29,60,44,.42) 0%,rgba(21,46,33,.54) 60%,rgba(15,34,24,.66) 100%),url('./open-bible-landscape-v2.jpg') center center / cover no-repeat;color:#f3f7f4;border-radius:24px;padding:24px 22px;margin-bottom:18px;box-shadow:0 14px 30px rgba(18,41,29,0.18);" aria-live="polite">

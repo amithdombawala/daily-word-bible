@@ -86,7 +86,7 @@ for attempt in range(1, 7):
         input=candidate, capture_output=True, check=False
     )
     detected_text = ocr.stdout.decode("utf-8", errors="ignore").strip()
-    if ocr.returncode == 0 and not re.search(r"\\d", detected_text):
+    if ocr.returncode == 0 and not re.search(r"\d", detected_text):
         image_bytes = candidate
         break
     print(f"Rejected generated image {attempt}/6: OCR detected possible text/numerals: {detected_text[:100]!r}")

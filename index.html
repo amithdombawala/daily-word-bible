@@ -474,7 +474,19 @@
     #dailyWordLaunchScreen .launch-subtitle {
       margin-top:-10px;color:#e4c38a;font-size:.88rem;font-weight:600;letter-spacing:.04em;
     }
-    #dailyWordLaunchScreen .launch-rule { width:42px;height:2px;border-radius:2px;background:#c39a54;margin-top:2px; }
+    #dailyWordLaunchScreen .launch-rule { width:150px;height:24px;margin-top:0;overflow:visible; }
+    #dailyWordLaunchScreen .launch-rule svg { display:block;width:100%;height:100%;overflow:visible; }
+    #dailyWordLaunchScreen .launch-heartbeat-line {
+      fill:none;stroke:#e4c38a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+      stroke-dasharray:34 150;stroke-dashoffset:184;
+      filter:drop-shadow(0 0 3px rgba(228,195,138,.75));
+      animation:launchHeartbeatTravel 1.65s linear infinite;
+    }
+    @keyframes launchHeartbeatTravel { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion:reduce) {
+      #dailyWordLaunchScreen { transition:none; }
+      #dailyWordLaunchScreen .launch-heartbeat-line { animation:none;stroke-dasharray:none; }
+    }
     @media (prefers-reduced-motion:reduce) { #dailyWordLaunchScreen { transition:none; } }
 
   
@@ -1014,7 +1026,7 @@
     <img src="./house-of-prayer-logo.jpg" alt="House of Prayer logo">
     <div class="launch-title">Daily Word</div>
     <div class="launch-subtitle">දිනපතා දේව වචනය</div>
-    <div class="launch-rule" aria-hidden="true"></div>
+    <div class="launch-rule" aria-hidden="true"><svg viewBox="0 0 150 24" role="presentation"><path class="launch-heartbeat-line" d="M2 12 H52 L61 12 L69 4 L77 20 L85 8 L92 12 H148" /></svg></div>
   </div>
 
   <main style="max-width:780px;margin:0 auto;">

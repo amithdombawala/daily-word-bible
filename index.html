@@ -107,29 +107,39 @@
     /* A subtle ECG-style heartbeat trace between audio controls and English verse. */
     .dw-ecg-monitor {
       display:block;
-      width:min(100%,220px);
-      height:25px;
-      margin:2px auto 12px;
+      width:min(94%,520px);
+      height:38px;
+      margin:1px auto 12px;
       overflow:visible;
-      opacity:.9;
+      opacity:.98;
     }
     .dw-ecg-track {
       fill:none;
-      stroke:rgba(228,195,138,.3);
-      stroke-width:1.2;
+      stroke:rgba(228,195,138,.34);
+      stroke-width:1.25;
       stroke-linecap:round;
       stroke-linejoin:round;
     }
     .dw-ecg-pulse {
       fill:none;
-      stroke:#e4c38a;
-      stroke-width:2;
+      stroke:#f0cf91;
+      stroke-width:2.1;
       stroke-linecap:round;
       stroke-linejoin:round;
-      stroke-dasharray:12 190;
-      stroke-dashoffset:202;
-      filter:drop-shadow(0 0 3px rgba(228,195,138,.75));
-      animation:dwEcgSweep 2.4s linear infinite;
+      stroke-dasharray:34 486;
+      stroke-dashoffset:520;
+      filter:drop-shadow(0 0 4px rgba(255,211,132,.95));
+      animation:dwEcgSweep 3s linear infinite;
+    }
+    .dw-ecg-star {
+      fill:#fff4cf;
+      filter:drop-shadow(0 0 4px #f3cf83) drop-shadow(0 0 8px rgba(255,222,157,.9));
+    }
+    .dw-ecg-star-rays {
+      fill:none;
+      stroke:#ffe8b5;
+      stroke-width:1.1;
+      stroke-linecap:round;
     }
     @keyframes dwEcgSweep {
       to { stroke-dashoffset:0; }
@@ -943,9 +953,16 @@
 
       <div style="border-top:1px solid rgba(255,255,255,0.14);margin:14px 0;"></div>
 
-      <svg class="dw-ecg-monitor" viewBox="0 0 220 25" role="img" aria-label="Animated heartbeat line">
-        <path class="dw-ecg-track" d="M2 13 H218"/>
-        <path class="dw-ecg-pulse" d="M2 13 H75 L84 13 L91 4 L100 21 L109 8 L116 13 H218"/>
+      <svg class="dw-ecg-monitor" viewBox="0 0 520 40" role="img" aria-label="Animated golden heartbeat line with a shining star">
+        <path id="dwEcgMotionPath" class="dw-ecg-track" d="M2 20 H180 L192 20 L204 5 L220 35 L236 10 L248 20 H518"/>
+        <path class="dw-ecg-pulse" d="M2 20 H180 L192 20 L204 5 L220 35 L236 10 L248 20 H518"/>
+        <g>
+          <path class="dw-ecg-star-rays" d="M-8 0 H8 M0 -8 V8 M-5.5 -5.5 L5.5 5.5 M-5.5 5.5 L5.5 -5.5"/>
+          <path class="dw-ecg-star" d="M0 -5 L1.5 -1.5 L5 0 L1.5 1.5 L0 5 L-1.5 1.5 L-5 0 L-1.5 -1.5 Z"/>
+          <animateMotion dur="3s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#dwEcgMotionPath"/>
+          </animateMotion>
+        </g>
       </svg>
 
       <p id="english" style="margin:0 0 20px;font-size:1rem;line-height:1.7;color:#c7d9cf;font-style:italic;"></p>

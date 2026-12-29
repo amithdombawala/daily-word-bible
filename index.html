@@ -489,6 +489,116 @@
       box-shadow:0 7px 22px rgba(0,0,0,.16) !important;
     }
 
+  
+    /* Complete home-page template refresh: editorial header, featured scripture,
+       clear quick actions and a compact mobile navigation bar. */
+    html { scroll-behavior:smooth;scroll-padding-top:18px; }
+    body {
+      background:
+        radial-gradient(ellipse at 50% -8%,rgba(195,154,84,.15),transparent 34%),
+        linear-gradient(180deg,#f4f2e9 0%,#e9eee7 100%) !important;
+      padding:18px 14px 92px !important;
+      color:#20382e !important;
+    }
+    main { max-width:880px !important; }
+    main > header {
+      display:grid !important;
+      grid-template-columns:minmax(0,1fr) auto !important;
+      align-items:center !important;
+      gap:12px 16px !important;
+      padding:15px 17px !important;
+      margin-bottom:17px !important;
+      border:1px solid #e2d5b8 !important;
+      border-radius:24px !important;
+      background:rgba(255,254,250,.96) !important;
+      box-shadow:0 10px 28px rgba(25,54,37,.08) !important;
+    }
+    main > header > div:first-child { min-width:0; }
+    main > header > div:last-of-type { flex-direction:row !important;align-items:center !important;flex-wrap:wrap;justify-content:flex-end; }
+    main > header #date { grid-column:1/-1;justify-self:start; }
+    .dw-home-anchor { height:0;scroll-margin-top:12px; }
+    .dw-quick-nav {
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+      margin:0 0 17px;
+    }
+    .dw-quick-link {
+      display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;
+      padding:11px 8px;border:1px solid #dce4da;border-radius:14px;
+      background:#fffefa;color:#294633;text-decoration:none;
+      font:700 .78rem/1.3 inherit;box-shadow:0 4px 13px rgba(26,53,37,.045);
+      cursor:pointer;
+    }
+    .dw-quick-link:first-child,.dw-quick-link-active {
+      background:#203d2d;color:#fff8e8;border-color:#c39a54;
+    }
+    .dw-quick-link span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+    .snow-scripture-card {
+      min-height:300px;
+      display:flex;flex-direction:column;justify-content:center;
+      border:1px solid rgba(195,154,84,.68) !important;
+      border-radius:27px !important;
+      padding:clamp(23px,4.5vw,38px) !important;
+      margin-bottom:18px !important;
+      box-shadow:0 18px 40px rgba(18,41,29,.2) !important;
+    }
+    .snow-scripture-card h2 { max-width:650px;font-size:clamp(1.5rem,4vw,2rem) !important; }
+    .snow-scripture-card #sinhala { max-width:720px;font-size:clamp(1.08rem,2.5vw,1.25rem) !important; }
+    #annualVision2027 { margin-bottom:18px !important; }
+    #meaningSi,#meaningEn { line-height:1.85; }
+    #openReadingPlan2027Btn {
+      min-height:82px;text-align:left !important;
+      display:flex;flex-direction:column;justify-content:center;
+      border-radius:18px !important;padding:16px 19px !important;
+      background:linear-gradient(110deg,#183b2a,#31583e) !important;
+      box-shadow:0 9px 22px rgba(25,59,40,.15);
+    }
+    .dw-bottom-nav { display:none; }
+    @media(max-width:600px) {
+      body { padding:9px 10px 88px !important; }
+      main > header {
+        grid-template-columns:minmax(0,1fr) auto !important;
+        padding:10px 11px !important;border-radius:18px !important;
+      }
+      main > header > div:first-child { gap:8px !important; }
+      main > header > div:last-of-type { flex-direction:column !important;gap:5px !important; }
+      main > header #date { font-size:.78rem !important;padding:6px 10px !important; }
+      #logoRefreshBtn { width:82px !important;height:62px !important; }
+      #themeToggleBtn,#otherToggleBtn { width:106px !important;padding:7px 8px !important;font-size:.78rem !important; }
+      #fontSizeControls { transform:scale(.92);transform-origin:right center; }
+      .dw-quick-nav { display:none; }
+      .snow-scripture-card { min-height:0;border-radius:21px !important;padding:22px 17px !important; }
+      .snow-scripture-card h2 { font-size:1.42rem !important; }
+      .dw-bottom-nav {
+        position:fixed;left:10px;right:10px;bottom:max(9px,env(safe-area-inset-bottom));
+        z-index:5000;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+        padding:7px 6px;border:1px solid rgba(195,154,84,.52);border-radius:19px;
+        background:rgba(24,49,34,.96);box-shadow:0 9px 28px rgba(0,0,0,.23);
+        backdrop-filter:blur(14px);
+      }
+      .dw-bottom-item {
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+        min-width:0;padding:5px 2px;border:0;border-radius:12px;
+        background:transparent;color:#f8f3e7;text-decoration:none;
+        font:inherit;cursor:pointer;
+      }
+      .dw-bottom-item span { font-size:1.22rem;line-height:1.1;color:#e5c58d; }
+      .dw-bottom-item small { font-size:.65rem;font-weight:700;white-space:nowrap; }
+      main > section:not(.snow-scripture-card):not(#annualVision2027) { border-radius:17px !important; }
+    }
+    @media(min-width:601px) {
+      .dw-bottom-nav { display:none !important; }
+    }
+    body[data-theme="dark"] {
+      background:linear-gradient(180deg,#111d16,#1a2a20) !important;
+    }
+    body[data-theme="dark"] main > header {
+      background:#1b2a20 !important;border-color:#4a5b45 !important;
+    }
+    body[data-theme="dark"] .dw-quick-link:not(:first-child) {
+      background:#223329;color:#e7eee7;border-color:#435647;
+    }
+    body[data-theme="dark"] .dw-bottom-nav { background:rgba(13,27,19,.97); }
+
   </style>
 
   <style>
@@ -677,6 +787,7 @@
       <div id="date" style="background:#f7f9f7;border:1px solid #d5dfd8;color:#3d5448;padding:8px 16px;border-radius:999px;font-size:0.88rem;font-weight:500;"></div>
     </header>
 
+    <div id="dailyWordHome" class="dw-home-anchor" aria-hidden="true"></div>
     <!-- 2027 Annual Vision: shown automatically during 2027; church logo remains unchanged. -->
     <section id="annualVision2027" aria-labelledby="annualVisionTitle" hidden>
       <div class="annual-vision-kicker">HOUSE OF PRAYER · 2027</div>
@@ -701,6 +812,15 @@
         }
       })();
     </script>
+
+
+    <!-- New dashboard quick navigation -->
+    <nav class="dw-quick-nav" aria-label="ප්‍රධාන කොටස්">
+      <a href="#dailyWordHome" class="dw-quick-link dw-quick-link-active">⌂ <span>මුල් පිටුව</span></a>
+      <a href="#openReadingPlan2027Btn" class="dw-quick-link">▤ <span>කියවීමේ සැලැස්ම</span></a>
+      <a href="#readingStreakSection" class="dw-quick-link">✓ <span>කියවීම් සටහන</span></a>
+      <button type="button" class="dw-quick-link" id="dwQuickOtherBtn">⋯ <span>තවත්</span></button>
+    </nav>
 
     <!-- Main Dark Green Scripture Card -->
     <section class="snow-scripture-card" style="background:linear-gradient(165deg,rgba(29,60,44,.42) 0%,rgba(21,46,33,.54) 60%,rgba(15,34,24,.66) 100%),url('./open-bible-landscape-v2.jpg') center center / cover no-repeat;color:#f3f7f4;border-radius:24px;padding:24px 22px;margin-bottom:18px;box-shadow:0 14px 30px rgba(18,41,29,0.18);" aria-live="polite">
@@ -1570,6 +1690,21 @@
   </style>
 
 
+
+
+  <nav class="dw-bottom-nav" aria-label="Daily Word navigation">
+    <a href="#dailyWordHome" class="dw-bottom-item" aria-label="මුල් පිටුව"><span>⌂</span><small>මුල් පිටුව</small></a>
+    <a href="#openReadingPlan2027Btn" class="dw-bottom-item" aria-label="කියවීමේ සැලැස්ම"><span>▤</span><small>කියවීම්</small></a>
+    <a href="#readingStreakSection" class="dw-bottom-item" aria-label="කියවීම් සටහන"><span>✓</span><small>Streak</small></a>
+    <button type="button" class="dw-bottom-item" id="dwBottomOtherBtn" aria-label="තවත් විශේෂාංග"><span>⋯</span><small>තවත්</small></button>
+  </nav>
+  <script>
+    (() => {
+      const openOther = () => document.getElementById('otherToggleBtn')?.click();
+      document.getElementById('dwQuickOtherBtn')?.addEventListener('click', openOther);
+      document.getElementById('dwBottomOtherBtn')?.addEventListener('click', openOther);
+    })();
+  </script>
 
 </body>
 </html>

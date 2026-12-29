@@ -685,6 +685,30 @@ function getDecemberVerses() {
     .sort((a, b) => Number(a.day || 0) - Number(b.day || 0));
 }
 
+// The daily verse selector follows the Sri Lanka calendar month.
+// December 2026 uses the existing December collection; 2027 uses
+// the full-text monthly reading-plan modules.
+function getCurrentMonthDailyVerses() {
+  if (localDate.getFullYear() === 2027) {
+    const month = readingPlan2027[localDate.getMonth()];
+    if (!month?.items?.length) return [];
+    return month.items.map(item => ({
+      month: month.name,
+      day: item.day,
+      ref: item.ref,
+      si: item.text,
+      en: '',
+      meaningSi: item.title + ' · ' + month.theme,
+      meaningEn: item.weekday,
+      related: []
+    }));
+  }
+  if (localDate.getFullYear() === 2026 && localDate.getMonth() === 11) {
+    return getDecemberVerses();
+  }
+  return [];
+}
+
 function getAllVerses() {
   return [...verses, ...customCloudVerses].filter(verse => verse && verse.ref);
 }
@@ -714,56 +738,57 @@ function resolveDefaultVerse() {
 function renderDecemberList() {
   const sectionEl = document.getElementById('decemberSection');
   const listEl = document.getElementById('decemberList');
-
   if (!sectionEl || !listEl) return;
 
-  const decVerses = getDecemberVerses();
-
-  if (!decVerses.length) {
+  const monthVerses = getCurrentMonthDailyVerses();
+  if (!monthVerses.length) {
     sectionEl.style.display = 'none';
     listEl.innerHTML = '';
     return;
   }
 
   sectionEl.style.display = 'block';
+  const currentDay = localDate.getDate();
+  const is2027 = localDate.getFullYear() === 2027;
+  const month = is2027 ? readingPlan2027[localDate.getMonth()] : null;
+  const titleEl = document.getElementById('dailyVerseSelectorTitle');
+  if (titleEl) {
+    titleEl.textContent = is2027
+      ? '📖 ' + month.name + ' · දිනපතා බයිබල් පද තෝරන්න'
+      : '📖 December · දිනපතා බයිබල් පද තෝරන්න';
+  }
+  const monthShortSi = is2027
+    ? month.name.slice(0, 3)
+    : 'දෙසැ';
+  const monthShortEn = localDate.toLocaleDateString('en-US', { month: 'short' });
 
-  const currentDecDay = localDate.getMonth() === 11
-    ? localDate.getDate()
-    : null;
-
-  listEl.innerHTML = decVerses.map((verse, idx) => {
+  listEl.innerHTML = monthVerses.map((verse, idx) => {
     const dayNum = verse.day || (idx + 1);
-    const isTodayBtn = Number(dayNum) === Number(currentDecDay);
+    const isTodayBtn = Number(dayNum) === Number(currentDay);
     const bg = isTodayBtn ? '#1d3b2b' : '#f3f7f4';
     const fg = isTodayBtn ? '#ffffff' : '#172d22';
-
     return `
       <button type="button"
         class="dec-verse-button"
         data-day="${dayNum}"
         data-ref="${verse.ref}"
         style="display:block;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border-radius:12px;border:1px solid #d5dfd8;background:${bg};color:${fg};font-family:inherit;font-weight:600;cursor:pointer;">
-        දෙසැ ${dayNum} · Dec ${dayNum} — ${toSinhalaBibleReference(verse.ref)} | ${verse.ref}
+        ${monthShortSi} ${dayNum} · ${monthShortEn} ${dayNum} — ${toSinhalaBibleReference(verse.ref)} | ${verse.ref}
       </button>
     `;
   }).join('');
 
   listEl.querySelectorAll('.dec-verse-button').forEach(btn => {
     btn.addEventListener('click', () => {
-      const selected = decVerses.find(v =>
-        Number(v.day) === Number(btn.dataset.day) &&
-        v.ref === btn.dataset.ref
+      const selected = monthVerses.find(v =>
+        Number(v.day) === Number(btn.dataset.day) && v.ref === btn.dataset.ref
       );
-
       if (!selected) return;
-
       activeVerse = selected;
       displayVerse(selected);
       loadReflectionForRef(selected.ref);
-
       const verseDropdown = document.getElementById('decemberVerseDropdown');
       if (verseDropdown) verseDropdown.open = false;
-
       document.getElementById('reference')?.scrollIntoView({
         behavior: 'smooth',
         block: 'center'

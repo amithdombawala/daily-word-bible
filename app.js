@@ -1,4 +1,4 @@
-import { readingPlan2027 } from './reading-plan-2027.js?v=20261215-repair-v8';
+import { readingPlan2027 } from './reading-plan-2027.js?v=20261229-full-v1';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {
   getAuth,
@@ -861,7 +861,7 @@ const readingPlan2027Modal = document.getElementById('readingPlan2027Modal');
 if (readingPlan2027Button && readingPlan2027Modal) {
   readingPlan2027Button.addEventListener('click', () => {
     readingPlan2027Modal.hidden = false;
-    const currentMonth = localDate.getFullYear() === 2027 ? Math.min(5, Math.max(0, localDate.getMonth())) : 0;
+    const currentMonth = localDate.getFullYear() === 2027 ? Math.min(11, Math.max(0, localDate.getMonth())) : 0;
     render2027ReadingPlan(currentMonth);
   });
   document.getElementById('closeReadingPlan2027Btn')?.addEventListener('click', () => { readingPlan2027Modal.hidden = true; });

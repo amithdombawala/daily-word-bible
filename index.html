@@ -65,40 +65,43 @@
       overflow: hidden;
       isolation: isolate;
     }
+    /* Gentle golden particles for a warm, new-year Scripture atmosphere. */
     .snow-scripture-card::before,
     .snow-scripture-card::after {
       content: "";
       position: absolute;
-      inset: -150% 0 0;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
       background-repeat: repeat;
-      will-change: transform;
+      will-change: transform, opacity;
     }
     .snow-scripture-card::before {
-      opacity: .58;
+      opacity: .62;
       background-image:
-        radial-gradient(3px 3px at 24px 35px, rgba(255,255,255,.98) 98%, transparent),
-        radial-gradient(2.5px 2.5px at 115px 90px, rgba(255,255,255,.94) 98%, transparent),
-        radial-gradient(3px 3px at 185px 15px, rgba(255,255,255,.9) 98%, transparent);
+        radial-gradient(2px 2px at 24px 35px, rgba(255,220,151,.95) 98%, transparent),
+        radial-gradient(1.5px 1.5px at 115px 90px, rgba(255,239,194,.9) 98%, transparent),
+        radial-gradient(2.5px 2.5px at 185px 15px, rgba(225,177,91,.9) 98%, transparent),
+        radial-gradient(1.5px 1.5px at 75px 145px, rgba(255,225,163,.85) 98%, transparent);
       background-size: 190px 160px;
-      animation: dailyWordSnowFall 17s linear infinite;
+      animation: dailyWordGoldenDrift 18s ease-in-out infinite alternate;
     }
     .snow-scripture-card::after {
-      opacity: .38;
+      opacity: .42;
       background-image:
-        radial-gradient(2.5px 2.5px at 55px 65px, rgba(255,255,255,.96) 98%, transparent),
-        radial-gradient(3px 3px at 160px 120px, rgba(255,255,255,.9) 98%, transparent);
+        radial-gradient(1.5px 1.5px at 55px 65px, rgba(255,235,185,.95) 98%, transparent),
+        radial-gradient(2px 2px at 160px 120px, rgba(235,190,111,.9) 98%, transparent),
+        radial-gradient(1px 1px at 125px 25px, rgba(255,247,218,.9) 98%, transparent);
       background-size: 170px 190px;
-      animation: dailyWordSnowFall 25s linear infinite;
+      animation: dailyWordGoldenDrift 24s ease-in-out infinite alternate-reverse;
     }
     .snow-scripture-card > * {
       position: relative;
       z-index: 1;
     }
-    @keyframes dailyWordSnowFall {
-      from { transform: translateY(0); }
-      to { transform: translateY(100%); }
+    @keyframes dailyWordGoldenDrift {
+      from { transform: translate3d(0, 7px, 0); opacity: .3; }
+      to { transform: translate3d(8px, -9px, 0); opacity: .8; }
     }
     @media (prefers-reduced-motion: reduce) {
       .snow-scripture-card::before,

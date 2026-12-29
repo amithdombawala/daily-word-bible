@@ -585,12 +585,32 @@ verses.forEach((verse) => {
   }
 });
 
-const localDate = new Date();
-const dayStart = new Date(localDate.getFullYear(), localDate.getMonth(), localDate.getDate());
+// Use Sri Lanka's calendar date even when the device timezone differs.
+const SRI_LANKA_TIME_ZONE = 'Asia/Colombo';
+const sriLankaNowParts = new Intl.DateTimeFormat('en-US', {
+  timeZone: SRI_LANKA_TIME_ZONE,
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+  hourCycle: 'h23'
+}).formatToParts(new Date());
+const sriLankaPart = type => Number(sriLankaNowParts.find(item => item.type === type)?.value || 0);
+const localDate = new Date(
+  sriLankaPart('year'),
+  sriLankaPart('month') - 1,
+  sriLankaPart('day'),
+  sriLankaPart('hour'),
+  sriLankaPart('minute'),
+  sriLankaPart('second')
+);
+// UTC calendar-day number avoids device-timezone offsets in daily verse rotation.
+const dayStart = Date.UTC(sriLankaPart('year'), sriLankaPart('month') - 1, sriLankaPart('day'));
 
 // Refresh the app at the next Sri Lanka midnight so TODAY'S SCRIPTURE,
 // the date label, and daily reading state roll over without a manual refresh.
-const SRI_LANKA_TIME_ZONE = 'Asia/Colombo';
 function getSriLankaDateKey(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: SRI_LANKA_TIME_ZONE,
@@ -687,7 +707,7 @@ function resolveDefaultVerse() {
   }
 
   const pool = getAllVerses();
-  const dayIndex = Math.floor(dayStart.getTime() / 86400000) % pool.length;
+  const dayIndex = Math.floor(dayStart / 86400000) % pool.length;
   return pool[dayIndex];
 }
 
@@ -841,7 +861,7 @@ const readingPlan2027Modal = document.getElementById('readingPlan2027Modal');
 if (readingPlan2027Button && readingPlan2027Modal) {
   readingPlan2027Button.addEventListener('click', () => {
     readingPlan2027Modal.hidden = false;
-    const currentMonth = new Date().getFullYear() === 2027 ? Math.min(5, Math.max(0, new Date().getMonth())) : 0;
+    const currentMonth = localDate.getFullYear() === 2027 ? Math.min(5, Math.max(0, localDate.getMonth())) : 0;
     render2027ReadingPlan(currentMonth);
   });
   document.getElementById('closeReadingPlan2027Btn')?.addEventListener('click', () => { readingPlan2027Modal.hidden = true; });

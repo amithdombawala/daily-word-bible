@@ -750,6 +750,63 @@
       -webkit-text-fill-color:#b8cbbd !important;
     }
   </style>
+
+  <style id="mobileVerseActionButtonFix">
+    /* Keep verse audio and sharing actions clear on small screens, including dark mode. */
+    #verseAudioControls {
+      display:flex !important;
+      flex-wrap:wrap !important;
+      align-items:stretch !important;
+      gap:8px !important;
+    }
+    #verseAudioControls button {
+      min-height:42px !important;
+      padding:10px 12px !important;
+      line-height:1.25 !important;
+      white-space:normal !important;
+      flex:1 1 auto !important;
+      justify-content:center !important;
+      box-sizing:border-box !important;
+    }
+    #share, #save {
+      min-height:44px !important;
+      justify-content:center !important;
+      box-sizing:border-box !important;
+      line-height:1.25 !important;
+    }
+    body[data-theme="dark"] #listenVerseBtn,
+    body[data-theme="dark"] #share {
+      background:linear-gradient(135deg,#f0d39e,#d7ad62) !important;
+      color:#17291f !important;
+      border:1px solid #f7e2b8 !important;
+      box-shadow:0 2px 8px rgba(0,0,0,.22) !important;
+      font-weight:800 !important;
+      opacity:1 !important;
+    }
+    body[data-theme="dark"] #pauseVerseBtn,
+    body[data-theme="dark"] #stopVerseBtn,
+    body[data-theme="dark"] #save {
+      background:#26382d !important;
+      color:#f0f6f1 !important;
+      border:1px solid #718878 !important;
+      opacity:1 !important;
+    }
+    @media (max-width:600px) {
+      #verseAudioControls button {
+        flex:1 1 calc(50% - 8px) !important;
+        min-width:0 !important;
+        font-size:.84rem !important;
+        padding:10px 8px !important;
+      }
+      #share, #save {
+        flex:1 1 calc(50% - 8px) !important;
+        min-width:0 !important;
+        font-size:.86rem !important;
+        padding:11px 8px !important;
+      }
+    }
+  </style>
+
 </head>
 <body style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2ee;color:#172d22;line-height:1.65;padding:18px 14px 64px;">
 

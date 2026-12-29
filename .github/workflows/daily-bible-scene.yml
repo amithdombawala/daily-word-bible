@@ -43,5 +43,8 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Update daily cinematic Bible scene"
+            # Other repository workflows may push at the same time. Rebase
+            # this generated-image commit on the latest main before publishing.
+            git pull --rebase origin main
             git push
           fi

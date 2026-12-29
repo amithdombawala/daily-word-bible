@@ -1041,7 +1041,7 @@ function displayVerse(verse) {
       sinhalaText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;';
       sinhalaText.textContent = fullVerse?.si || relatedVerseSinhala[reference] || item[1] || 'මෙම පදයේ සිංහල පාඨය තවම එකතු කර නැත.';
       const sourceNote = document.createElement('small');
-      sourceNote.textContent = 'Sinhala SROV';
+      sourceNote.textContent = 'Sinhala SROV · WordProject';
       sourceNote.style.cssText = 'display:block;margin:-5px 0 10px;color:#64766b;font-size:11px;';
       const englishVerseHeading = document.createElement('strong');
       englishVerseHeading.textContent = 'English Bible · WEB';

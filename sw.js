@@ -124,7 +124,7 @@ self.addEventListener('fetch', event => {
 
   // Reading-plan data changes independently from app.js. Use network-first so
   // installed mobile PWAs do not keep an older six-month module from cache.
-  if (url.origin === self.location.origin && /reading-plan-2027(?:-\\d{2})?\\.js$/.test(url.pathname)) {
+  if (url.origin === self.location.origin && /reading-plan-2027(?:-\d{2})?\.js$/.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(STATIC_CACHE);
       try {

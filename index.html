@@ -6,58 +6,76 @@
   <meta name="theme-color" content="#1a3829" />
   <link rel="manifest" href="./manifest.json" />
   <title>Daily Word</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* 2027 church vision panel — responsive and independent of the church logo. */
+    /* 2027 church vision panel — refined Sinhala typography. */
     #annualVision2027 {
       display:block;
       margin:0 0 18px;
-      padding:clamp(17px,3.2vw,25px);
-      border:1px solid rgba(195,154,84,.55);
+      padding:clamp(18px,3.2vw,27px);
+      border:1px solid rgba(195,154,84,.58);
       border-radius:21px;
       background:
-        radial-gradient(ellipse at 88% 0%,rgba(195,154,84,.16),transparent 48%),
+        radial-gradient(ellipse at 88% 0%,rgba(195,154,84,.18),transparent 48%),
         linear-gradient(145deg,#203d2d 0%,#142d20 100%);
       color:#f5f2e9;
       box-shadow:0 10px 25px rgba(18,41,29,.14);
       text-align:center;
       box-sizing:border-box;
+      font-family:'Noto Serif Sinhala','Noto Sans Sinhala',serif;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
     }
     #annualVision2027[hidden] { display:none !important; }
     #annualVision2027 .annual-vision-kicker {
-      color:#d9bd88;font-size:.68rem;font-weight:800;letter-spacing:.18em;
+      color:#e1c58f;font-family:'DM Sans',sans-serif;
+      font-size:.68rem;font-weight:700;letter-spacing:.19em;
     }
     #annualVision2027 h2 {
-      margin:5px 0 0;color:#fff8e9;font-size:clamp(1.15rem,3.5vw,1.55rem);
-      line-height:1.35;font-weight:800;
+      margin:7px 0 0;color:#fff8e9;
+      font-size:clamp(1.22rem,3.7vw,1.62rem);
+      line-height:1.5;font-weight:800;
+      text-shadow:0 2px 12px rgba(0,0,0,.2);
     }
     #annualVision2027 .annual-vision-divider {
-      width:54px;height:2px;margin:13px auto 12px;
-      border-radius:3px;background:#c39a54;
+      width:62px;height:2px;margin:14px auto 13px;
+      border-radius:3px;background:linear-gradient(90deg,transparent,#d4b477,transparent);
     }
     #annualVision2027 .annual-vision-label {
-      color:#d9bd88;font-size:.75rem;font-weight:800;letter-spacing:.04em;
+      color:#e1c58f;font-size:.78rem;font-weight:700;line-height:1.7;
     }
     #annualVision2027 .annual-vision-motto {
-      margin:4px 0 14px;color:#fff;font-size:clamp(1.08rem,3.7vw,1.42rem);
-      line-height:1.55;font-weight:800;
+      margin:5px 0 16px;color:#fff;
+      font-size:clamp(1.18rem,3.9vw,1.52rem);
+      line-height:1.7;font-weight:800;
+      text-shadow:0 2px 12px rgba(0,0,0,.22);
     }
     #annualVision2027 .annual-vision-theme-label { margin-top:2px; }
     #annualVision2027 .annual-vision-summary {
-      margin:4px 0 9px;color:#f2d9a9;font-size:clamp(.9rem,2.8vw,1.05rem);
-      font-weight:700;line-height:1.5;
+      margin:5px 0 11px;color:#f2d9a9;
+      font-size:clamp(.98rem,2.9vw,1.12rem);
+      font-weight:700;line-height:1.7;
     }
     #annualVision2027 .annual-vision-verse {
-      max-width:690px;margin:0 auto;padding:11px 13px;
-      border-left:2px solid #c39a54;border-radius:0 10px 10px 0;
-      background:rgba(255,255,255,.065);color:#f4f3ec;
-      font-size:clamp(.82rem,2.5vw,.96rem);line-height:1.8;text-align:left;
+      max-width:690px;margin:0 auto;padding:13px 15px;
+      border-left:2px solid #d0ad70;border-radius:0 11px 11px 0;
+      background:rgba(255,255,255,.075);color:#f8f5ed;
+      font-size:clamp(.88rem,2.6vw,1rem);
+      font-weight:500;line-height:2;text-align:left;
+      text-shadow:0 1px 5px rgba(0,0,0,.12);
     }
     #annualVision2027 .annual-vision-reference {
-      margin-top:9px;color:#e2c18a;font-size:.85rem;font-weight:800;
+      margin-top:10px;color:#e8c98f;
+      font-size:.9rem;font-weight:700;line-height:1.7;
     }
     @media(max-width:600px) {
-      #annualVision2027 { margin-bottom:13px;padding:16px 13px;border-radius:17px; }
-      #annualVision2027 .annual-vision-verse { padding:10px 11px;line-height:1.75; }
+      #annualVision2027 { margin-bottom:13px;padding:17px 13px;border-radius:17px; }
+      #annualVision2027 .annual-vision-verse {
+        padding:11px 12px;line-height:1.95;font-size:.88rem;
+      }
+      #annualVision2027 .annual-vision-motto { line-height:1.75; }
     }
 
     .snow-scripture-card {

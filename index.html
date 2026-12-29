@@ -757,12 +757,12 @@
       display:flex !important;
       flex-wrap:wrap !important;
       align-items:stretch !important;
-      gap:8px !important;
+      gap:7px !important;
     }
     #verseAudioControls button {
-      min-height:42px !important;
-      padding:10px 12px !important;
-      line-height:1.25 !important;
+      min-height:38px !important;
+      padding:8px 10px !important;
+      line-height:1.2 !important;
       white-space:normal !important;
       flex:1 1 auto !important;
       justify-content:center !important;
@@ -792,11 +792,16 @@
       opacity:1 !important;
     }
     @media (max-width:600px) {
+      #verseAudioControls {
+        gap:6px !important;
+      }
       #verseAudioControls button {
-        flex:1 1 calc(50% - 8px) !important;
+        flex:0 1 auto !important;
         min-width:0 !important;
-        font-size:.84rem !important;
-        padding:10px 8px !important;
+        min-height:32px !important;
+        font-size:.76rem !important;
+        padding:7px 9px !important;
+        border-radius:9px !important;
       }
       #share, #save {
         flex:1 1 calc(50% - 8px) !important;

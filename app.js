@@ -1,4 +1,4 @@
-import { readingPlan2027 } from './reading-plan-2027.js?v=20261229-full-v1';
+import { readingPlan2027 } from './reading-plan-2027.js?v=20261229-full-v2';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {
   getAuth,

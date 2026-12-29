@@ -104,6 +104,39 @@
       .snow-scripture-card::before,
       .snow-scripture-card::after { animation: none; }
     }
+    /* A subtle ECG-style heartbeat trace between audio controls and English verse. */
+    .dw-ecg-monitor {
+      display:block;
+      width:min(100%,220px);
+      height:25px;
+      margin:2px auto 12px;
+      overflow:visible;
+      opacity:.9;
+    }
+    .dw-ecg-track {
+      fill:none;
+      stroke:rgba(228,195,138,.3);
+      stroke-width:1.2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .dw-ecg-pulse {
+      fill:none;
+      stroke:#e4c38a;
+      stroke-width:2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      stroke-dasharray:12 190;
+      stroke-dashoffset:202;
+      filter:drop-shadow(0 0 3px rgba(228,195,138,.75));
+      animation:dwEcgSweep 2.4s linear infinite;
+    }
+    @keyframes dwEcgSweep {
+      to { stroke-dashoffset:0; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .dw-ecg-pulse { animation:none;stroke-dasharray:none;opacity:.8; }
+    }
     /* Keep the date/month row close to today's verse on phones. */
     @media (max-width: 600px) {
       body { padding-top: 8px !important; }
@@ -909,6 +942,11 @@
       <div id="verseAudioStatus" role="status" aria-live="polite" style="min-height:18px;margin:-4px 0 10px;font-size:0.78rem;color:#b9d0c3;"></div>
 
       <div style="border-top:1px solid rgba(255,255,255,0.14);margin:14px 0;"></div>
+
+      <svg class="dw-ecg-monitor" viewBox="0 0 220 25" role="img" aria-label="Animated heartbeat line">
+        <path class="dw-ecg-track" d="M2 13 H218"/>
+        <path class="dw-ecg-pulse" d="M2 13 H75 L84 13 L91 4 L100 21 L109 8 L116 13 H218"/>
+      </svg>
 
       <p id="english" style="margin:0 0 20px;font-size:1rem;line-height:1.7;color:#c7d9cf;font-style:italic;"></p>
 

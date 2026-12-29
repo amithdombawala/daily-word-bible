@@ -3,7 +3,7 @@
 // The page still uses Firebase Messaging to create and refresh the FCM token.
 
 // Offline app shell. The app's Bible verses are bundled in app.js.
-const STATIC_CACHE = 'dailyword-offline-v79';
+const STATIC_CACHE = 'dailyword-offline-v80';
 const APP_SHELL = [
   './',
   './index.html',
@@ -118,6 +118,27 @@ self.addEventListener('fetch', event => {
         if (cachedPage) return cachedPage;
         throw error;
       }
+    })());
+    return;
+  }
+
+  // Reading-plan data changes independently from app.js. Use network-first so
+  // installed mobile PWAs do not keep an older six-month module from cache.
+  if (url.origin === self.location.origin && /reading-plan-2027(?:-\\d{2})?\\.js$/.test(url.pathname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      try {
+        const fresh = await fetch(request, { cache: 'no-store' });
+        if (fresh && fresh.ok) {
+          await cache.put(request, fresh.clone());
+          return fresh;
+        }
+      } catch (error) {
+        console.warn('[Daily Word] Reading-plan update unavailable; using cached data.', error);
+      }
+      const fallback = await cache.match(request) || await cache.match(url.pathname);
+      if (fallback) return fallback;
+      throw new Error('Daily Word reading-plan data is unavailable.');
     })());
     return;
   }

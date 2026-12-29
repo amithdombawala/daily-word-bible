@@ -1,4 +1,5 @@
 import { readingPlan2027 } from './reading-plan-2027.js?v=20261229-full-v2';
+import { relatedVerseSinhala } from './related-verses-si.js?v=20261229-full-v1';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {
   getAuth,
@@ -1038,19 +1039,47 @@ function displayVerse(verse) {
       sinhalaHeading.style.cssText = 'display:block;margin:4px 0 3px;';
       const sinhalaText = document.createElement('p');
       sinhalaText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;';
-      sinhalaText.textContent = fullVerse?.si || item[1] || 'මෙම පදයේ සිංහල පාඨය තවම එකතු කර නැත.';
-      const englishHeading = document.createElement('strong');
-      englishHeading.textContent = 'English Meaning';
-      englishHeading.style.cssText = 'display:block;margin:4px 0 3px;';
-      const englishText = document.createElement('p');
-      englishText.style.cssText = 'margin:0;white-space:pre-wrap;';
-      englishText.textContent = item[2] || 'English meaning is not available yet.';
-      detail.append(sinhalaHeading, sinhalaText, englishHeading, englishText);
+      sinhalaText.textContent = fullVerse?.si || relatedVerseSinhala[reference] || item[1] || 'මෙම පදයේ සිංහල පාඨය තවම එකතු කර නැත.';
+      const sourceNote = document.createElement('small');
+      sourceNote.textContent = 'Sinhala SROV';
+      sourceNote.style.cssText = 'display:block;margin:-5px 0 10px;color:#64766b;font-size:11px;';
+      const englishVerseHeading = document.createElement('strong');
+      englishVerseHeading.textContent = 'English Bible · WEB';
+      englishVerseHeading.style.cssText = 'display:block;margin:4px 0 3px;';
+      const englishVerseText = document.createElement('p');
+      englishVerseText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;';
+      englishVerseText.textContent = 'Expand this verse to load the full English text.';
+      const englishMeaningHeading = document.createElement('strong');
+      englishMeaningHeading.textContent = 'English Meaning';
+      englishMeaningHeading.style.cssText = 'display:block;margin:4px 0 3px;';
+      const englishMeaningText = document.createElement('p');
+      englishMeaningText.style.cssText = 'margin:0;white-space:pre-wrap;';
+      englishMeaningText.textContent = item[2] || 'English meaning is not available yet.';
+      detail.append(sinhalaHeading, sinhalaText, sourceNote, englishVerseHeading, englishVerseText, englishMeaningHeading, englishMeaningText);
       toggle.addEventListener('click', () => {
         const expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!expanded));
         detail.hidden = expanded;
         indicator.textContent = expanded ? '+' : '−';
+        if (!expanded && !englishVerseText.dataset.loaded) {
+          englishVerseText.textContent = 'Loading English verse…';
+          const requestedRef = reference.replace(/[–—]/g, '-');
+          fetch('https://bible-api.com/' + encodeURIComponent(requestedRef) + '?translation=web')
+            .then(response => {
+              if (!response.ok) throw new Error('English verse request failed: ' + response.status);
+              return response.json();
+            })
+            .then(data => {
+              const text = String(data.text || '').trim();
+              if (!text) throw new Error('No English WEB text returned for ' + requestedRef);
+              englishVerseText.textContent = text;
+              englishVerseText.dataset.loaded = 'true';
+            })
+            .catch(error => {
+              console.warn('Could not load related English WEB verse:', requestedRef, error);
+              englishVerseText.textContent = 'English WEB text is temporarily unavailable. Please try again while online.';
+            });
+        }
       });
       entry.append(toggle, detail);
       relatedEl.appendChild(entry);

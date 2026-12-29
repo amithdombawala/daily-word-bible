@@ -1700,9 +1700,26 @@
   </nav>
   <script>
     (() => {
-      const openOther = () => document.getElementById('otherToggleBtn')?.click();
+      // Both new navigation bars open the exact same existing Other menu.
+      const openOther = () => {
+        const toggle = document.getElementById('otherToggleBtn');
+        const modal = document.getElementById('otherModal');
+        const isOpen = modal && !modal.hidden && modal.style.display === 'flex';
+        if (toggle && !isOpen) toggle.click();
+      };
+
       document.getElementById('dwQuickOtherBtn')?.addEventListener('click', openOther);
-      document.getElementById('dwBottomOtherBtn')?.addEventListener('click', openOther);\n      document.querySelectorAll('.dw-quick-link[href="#openReadingPlan2027Btn"], .dw-bottom-item[href="#openReadingPlan2027Btn"]').forEach(link => {\n        link.addEventListener('click', event => {\n          event.preventDefault();\n          document.getElementById('openReadingPlan2027Btn')?.click();\n        });\n      });
+      document.getElementById('dwBottomOtherBtn')?.addEventListener('click', openOther);
+
+      // Keep both navigation bars connected to the existing Reading Plan action.
+      document.querySelectorAll(
+        '.dw-quick-link[href="#openReadingPlan2027Btn"], .dw-bottom-item[href="#openReadingPlan2027Btn"]'
+      ).forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          document.getElementById('openReadingPlan2027Btn')?.click();
+        });
+      });
     })();
   </script>
 

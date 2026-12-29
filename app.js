@@ -662,9 +662,9 @@ let customCloudVerses = [];
 let activeVerse = null;
 
 
-// Full January–June 2027 passages are loaded from the dedicated data module.
+// Full January–December 2027 passages are loaded from the dedicated data modules.
 function getReadingPlan2027VerseForDate(date = localDate) {
-  if (date.getFullYear() !== 2027 || date.getMonth() < 0 || date.getMonth() > 5) return null;
+  if (date.getFullYear() !== 2027 || date.getMonth() < 0 || date.getMonth() > 11) return null;
   const month = readingPlan2027[date.getMonth()];
   const item = month?.items.find(entry => Number(entry.day) === date.getDate());
   if (!item || !item.text) return null;

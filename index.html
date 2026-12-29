@@ -86,9 +86,10 @@
     }
     #annualVision2027 .annual-vision-verse::before,
     #annualVision2027 .annual-vision-verse::after {
-      content:"✦";position:absolute;top:10px;z-index:2;
-      color:#ffe5a8;font-size:19px;line-height:1;
+      content:"★";position:absolute;top:10px;z-index:3;
+      color:#ffe6a8;font-size:21px;line-height:1;
       pointer-events:none;opacity:0;
+      -webkit-text-stroke:.35px #fff4d7;
       text-shadow:0 0 5px #fff0c4,0 0 12px #e7bd70,0 0 20px rgba(255,210,125,.9);
       will-change:left,right,transform,opacity;
       animation-duration:5.8s;animation-timing-function:ease-in-out;
@@ -103,21 +104,44 @@
     @keyframes annualStarFromLeft {
       0%,12% {left:7%;transform:translate(-50%,-50%) scale(.25) rotate(0);opacity:0;}
       20% {opacity:1;}
-      48% {left:50%;transform:translate(-50%,-50%) scale(1.15) rotate(180deg);opacity:1;}
-      56% {left:50%;transform:translate(-50%,-50%) scale(2.5) rotate(270deg);opacity:0;}
-      57%,100% {left:50%;opacity:0;}
+      48% {left:50%;transform:translate(-50%,-50%) scale(1.35) rotate(180deg);opacity:1;}
+      54% {left:50%;transform:translate(-50%,-50%) scale(2.7) rotate(300deg);opacity:0;}
+      55%,100% {left:50%;opacity:0;}
     }
     @keyframes annualStarFromRight {
       0%,12% {right:7%;transform:translate(50%,-50%) scale(.25) rotate(0);opacity:0;}
       20% {opacity:1;}
-      48% {right:50%;transform:translate(50%,-50%) scale(1.15) rotate(-180deg);opacity:1;}
-      56% {right:50%;transform:translate(50%,-50%) scale(2.5) rotate(-270deg);opacity:0;}
-      57%,100% {right:50%;opacity:0;}
+      48% {right:50%;transform:translate(50%,-50%) scale(1.35) rotate(-180deg);opacity:1;}
+      54% {right:50%;transform:translate(50%,-50%) scale(2.7) rotate(-300deg);opacity:0;}
+      55%,100% {right:50%;opacity:0;}
+    }
+    #annualVision2027 .annual-star-particle {
+      position:absolute;left:50%;top:10px;z-index:2;
+      width:4px;height:4px;border-radius:50%;
+      background:#ffe4a0;opacity:0;pointer-events:none;
+      box-shadow:0 0 5px 2px rgba(255,218,145,.8),0 0 11px rgba(255,239,196,.8);
+      animation:annualStarParticle 5.8s ease-out infinite;
+      will-change:transform,opacity;
+    }
+    #annualVision2027 .annual-star-p1 {--px:-31px;--py:-21px;animation-delay:0s;}
+    #annualVision2027 .annual-star-p2 {--px:-17px;--py:-35px;animation-delay:0s;}
+    #annualVision2027 .annual-star-p3 {--px:1px;--py:-29px;animation-delay:0s;}
+    #annualVision2027 .annual-star-p4 {--px:22px;--py:-23px;animation-delay:0s;}
+    #annualVision2027 .annual-star-p5 {--px:-25px;--py:25px;animation-delay:0s;}
+    #annualVision2027 .annual-star-p6 {--px:-5px;--py:34px;animation-delay:0s;}
+    #annualVision2027 .annual-star-p7 {--px:18px;--py:28px;animation-delay:0s;}
+    #annualVision2027 .annual-star-p8 {--px:34px;--py:7px;animation-delay:0s;}
+    @keyframes annualStarParticle {
+      0%,47% {opacity:0;transform:translate(-50%,-50%) scale(.2);}
+      49% {opacity:1;transform:translate(calc(-50% + var(--px)*.35),calc(-50% + var(--py)*.35)) scale(1.15);}
+      63% {opacity:.9;transform:translate(calc(-50% + var(--px)),calc(-50% + var(--py) + 12px)) scale(.8);}
+      76%,100% {opacity:0;transform:translate(calc(-50% + var(--px)*1.35),calc(-50% + var(--py) + 27px)) scale(.25);}
     }
     @media(prefers-reduced-motion:reduce) {
       #annualVision2027 .annual-vision-verse { animation:none; }
       #annualVision2027 .annual-vision-verse::before,
-      #annualVision2027 .annual-vision-verse::after { animation:none;display:none; }
+      #annualVision2027 .annual-vision-verse::after,
+      #annualVision2027 .annual-star-particle { animation:none;display:none; }
     }
     #annualVision2027 .annual-vision-reference {
       margin:13px auto 0;color:#f0d39e;
@@ -981,7 +1005,7 @@
       <p class="annual-vision-motto">සියල්ලෝම සියල්ලෙන් සියල්ලන්වෙතට</p>
       <div class="annual-vision-label annual-vision-theme-label">2027 වසරේ තේමාව</div>
       <p class="annual-vision-summary">ක්‍රිස්තුස් වහන්සේ තුළ මුල් ඇද ගොඩනැගී සිටිමු</p>
-      <blockquote class="annual-vision-verse">“එබැවින් නුඹලා ස්වාමිවූ ක්‍රිස්තුස් ජේසුස්වහන්සේව පිළිගත් ලෙස, උන්වහන්සේ තුළ මුල්ඇද ගොඩනගන ලදුව, නුඹලාට ඉගැන්නූ ලෙසම නුඹලාගේ ඇදහිල්ලෙහි පිහිටා, බොහෝසෙයින් ස්තුතිදෙමින් උන්වහන්සේ තුළ හැසිරියල්ලා”</blockquote>
+      <blockquote class="annual-vision-verse"><span class="annual-star-particle annual-star-p1" aria-hidden="true"></span><span class="annual-star-particle annual-star-p2" aria-hidden="true"></span><span class="annual-star-particle annual-star-p3" aria-hidden="true"></span><span class="annual-star-particle annual-star-p4" aria-hidden="true"></span><span class="annual-star-particle annual-star-p5" aria-hidden="true"></span><span class="annual-star-particle annual-star-p6" aria-hidden="true"></span><span class="annual-star-particle annual-star-p7" aria-hidden="true"></span><span class="annual-star-particle annual-star-p8" aria-hidden="true"></span>“එබැවින් නුඹලා ස්වාමිවූ ක්‍රිස්තුස් ජේසුස්වහන්සේව පිළිගත් ලෙස, උන්වහන්සේ තුළ මුල්ඇද ගොඩනගන ලදුව, නුඹලාට ඉගැන්නූ ලෙසම නුඹලාගේ ඇදහිල්ලෙහි පිහිටා, බොහෝසෙයින් ස්තුතිදෙමින් උන්වහන්සේ තුළ හැසිරියල්ලා”</blockquote>
       <div class="annual-vision-reference">කොලොස්සි 2:6–7</div>
     </section>
     <!-- New dashboard quick navigation -->

@@ -91,7 +91,7 @@ for attempt in range(1, 7):
     detected_marks = []
     if ocr.returncode == 0:
         tsv = ocr.stdout.decode("utf-8", errors="ignore")
-        for row in csv.DictReader(io.StringIO(tsv), delimiter="\\t"):
+        for row in csv.DictReader(io.StringIO(tsv), delimiter="\t"):
             token = re.sub(r"[^A-Za-z0-9]", "", row.get("text", ""))
             try:
                 confidence = float(row.get("conf", "-1"))

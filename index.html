@@ -2016,7 +2016,22 @@
       background:#1b2921 !important;
       color:#edf5ef !important;
     }
-  </style>
+  
+    /* Reflection History cards: keep the saved entries readable in Dark Mode. */
+    body[data-theme="dark"] #reflectionHistory {
+      color:#dce8e0 !important;
+    }
+    body[data-theme="dark"] #reflectionHistory h3,
+    body[data-theme="dark"] #reflectionHistory p,
+    body[data-theme="dark"] #reflectionHistory strong {
+      color:#e5eee8 !important;
+    }
+    body[data-theme="dark"] #reflectionHistory > div {
+      background:#26382d !important;
+      border-color:#405747 !important;
+      color:#e5eee8 !important;
+    }
+</style>
 
 </body>
 </html>

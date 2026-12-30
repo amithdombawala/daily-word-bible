@@ -1240,15 +1240,15 @@ displayVerse(activeVerse);
            !auth.currentUser.isAnonymous &&
            ADMIN_EMAILS.includes(signedInEmail)
          );
-         const isOwnDailyDiscussion = Boolean(
-           collectionName === 'dailyDiscussions' &&
-           auth.currentUser &&
-           data.uid &&
-           auth.currentUser.uid === data.uid
-         );
-         const canDeleteCommunityEntry = isOwnDailyDiscussion ||
-           (isCommunityAdmin && ['dailyDiscussions', 'prayerRequests', 'dailyTestimonies'].includes(collectionName));
-         if (canDeleteCommunityEntry) {
+         const isOwnMemberEntry = Boolean(
+            ['dailyDiscussions', 'prayerRequests'].includes(collectionName) &&
+            auth.currentUser &&
+            data.uid &&
+            auth.currentUser.uid === data.uid
+          );
+          const canDeleteCommunityEntry = isOwnMemberEntry ||
+            (isCommunityAdmin && ['dailyDiscussions', 'prayerRequests', 'dailyTestimonies'].includes(collectionName));
+          if (canDeleteCommunityEntry) {
            const deleteButton = document.createElement('button');
            deleteButton.type = 'button';
            deleteButton.className = collectionName === 'dailyDiscussions' ? 'daily-discussion-delete' : '';

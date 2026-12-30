@@ -1235,16 +1235,25 @@ displayVerse(activeVerse);
          card.append(heading, date, body);
 
          const signedInEmail = (auth.currentUser?.email || '').toLowerCase();
-         const canDeleteCommunityEntry = Boolean(
+         const isCommunityAdmin = Boolean(
            auth.currentUser &&
            !auth.currentUser.isAnonymous &&
            ADMIN_EMAILS.includes(signedInEmail)
          );
-         if (canDeleteCommunityEntry && ['dailyDiscussions', 'prayerRequests', 'dailyTestimonies'].includes(collectionName)) {
+         const isOwnDailyDiscussion = Boolean(
+           collectionName === 'dailyDiscussions' &&
+           auth.currentUser &&
+           data.uid &&
+           auth.currentUser.uid === data.uid
+         );
+         const canDeleteCommunityEntry = isOwnDailyDiscussion ||
+           (isCommunityAdmin && ['dailyDiscussions', 'prayerRequests', 'dailyTestimonies'].includes(collectionName));
+         if (canDeleteCommunityEntry) {
            const deleteButton = document.createElement('button');
            deleteButton.type = 'button';
+           deleteButton.className = collectionName === 'dailyDiscussions' ? 'daily-discussion-delete' : '';
            deleteButton.textContent = 'මකන්න · Delete';
-           deleteButton.style.cssText = 'margin-top:10px;border:0;border-radius:8px;padding:8px 13px;background:#8b3028;color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;';
+           deleteButton.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:10px;border:0;border-radius:9px;padding:9px 16px;background:#8b3028;color:#fff;-webkit-text-fill-color:#fff;font:inherit;font-size:.86rem;font-weight:700;line-height:1.2;cursor:pointer;opacity:1;visibility:visible;';
            deleteButton.addEventListener('click', async () => {
              if (!confirm(collectionName === 'dailyDiscussions' ? 'මෙම අදහස ස්ථිරවම මකා දමන්නද?' : collectionName === 'prayerRequests' ? 'මෙම යාච්ඤා ඉල්ලීම ස්ථිරවම මකා දමන්නද?' : 'මෙම සාක්ෂිය ස්ථිරවම මකා දමන්නද?')) return;
              deleteButton.disabled = true;

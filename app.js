@@ -1191,15 +1191,16 @@ function displayVerse(verse) {
      voice = getSinhalaSpeechVoice();
    }
 
-   // Never silently read Sinhala text with an English voice.
-   if (!voice) {
-     setVerseAudioStatus('මෙම device එකේ සිංහල හඬක් සොයාගත නොහැක. Sinhala Text-to-Speech voice එකක් ස්ථාපනය කර නැවත උත්සාහ කරන්න.');
-     return;
-   }
+   // Prefer a Sinhala voice when available. If the browser does not expose
+   // one, let the speech engine choose its own fallback for the Sinhala locale
+   // instead of blocking playback completely.
+   const usingFallbackVoice = !voice;
 
    const chunks = splitSinhalaSpeech(text);
    let index = 0;
-   setVerseAudioStatus('සිංහල බයිබල් පදය කියවමින් පවතී…');
+   setVerseAudioStatus(usingFallbackVoice
+     ? 'සිංහල හඬ සොයාගත නොහැකි වුණා. Device එකේ සාමාන්‍ය හඬින් උත්සාහ කරමින්…'
+     : 'සිංහල බයිබල් පදය කියවමින් පවතී…');
 
    const speakNext = () => {
      if (runId !== verseAudioRunId) return;
@@ -1208,8 +1209,14 @@ function displayVerse(verse) {
        return;
      }
      const utterance = new SpeechSynthesisUtterance(chunks[index++]);
-     utterance.voice = voice;
-     utterance.lang = voice.lang || 'si-LK';
+     if (voice) {
+       utterance.voice = voice;
+       utterance.lang = voice.lang || 'si-LK';
+     } else {
+       // Keep the Sinhala language hint; leaving voice unset allows the
+       // browser / operating system to select its own best available voice.
+       utterance.lang = 'si-LK';
+     }
      utterance.rate = 0.78;
      utterance.pitch = 1;
      utterance.onend = () => {

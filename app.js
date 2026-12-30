@@ -2365,103 +2365,6 @@ async function loadReflectionForRef(ref) {
   }
 }
 
-async function loadReflectionHistory() {
-  if (!saveReflectionButton) return;
-
-  const historyId = 'reflectionHistory';
-
-  let historyElement = document.getElementById(historyId);
-
-  if (!historyElement) {
-    historyElement = document.createElement('div');
-    historyElement.id = historyId;
-    historyElement.style.marginTop = '20px';
-    saveReflectionButton.insertAdjacentElement('afterend', historyElement);
-  }
-
-  historyElement.innerHTML = `
-    <h3 style="margin:0 0 4px;color:#172d22;">මෙනෙහි කිරීම් ඉතිහාසය · Reflection History</h3>
-    <div style="font-size:0.88rem;color:#52695c;margin-bottom:10px;">ඔබ කලින් සුරකින ලද පෞද්ගලික සටහන්</div>
-  `;
-
-  try {
-    const user = await connectFirebase();
-
-    const reflectionsRef = collection(
-      db,
-      'users',
-      user.uid,
-      'reflections'
-    );
-
-    const historyQuery = query(
-      reflectionsRef,
-      orderBy('updatedAt', 'desc')
-    );
-
-    const snapshot = await getDocs(historyQuery);
-
-    if (snapshot.empty) {
-      historyElement.innerHTML +=
-        '<p style="color:#52695c;">තවම සුරැකි සටහන් නැත. · No saved reflections yet.</p>';
-      return;
-    }
-
-    snapshot.forEach(item => {
-      const data = item.data();
-
-      const entry = document.createElement('div');
-      entry.style.padding = '12px';
-      entry.style.margin = '8px 0';
-      entry.style.border = '1px solid #d5dfd8';
-      entry.style.borderRadius = '10px';
-      entry.style.background = '#ffffff';
-
-      const heading = document.createElement('strong');
-      heading.textContent =
-        data.verseRef || 'සුරැකි සටහන · Saved reflection';
-
-      const paragraph = document.createElement('p');
-      paragraph.textContent = data.reflection || '';
-
-      const deleteButton = document.createElement('button');
-      deleteButton.type = 'button';
-      deleteButton.textContent = 'මකන්න · Delete';
-      deleteButton.style.backgroundColor = '#1d3b2b';
-      deleteButton.style.color = '#f5f2eb';
-      deleteButton.style.border = 'none';
-      deleteButton.style.padding = '8px 14px';
-      deleteButton.style.borderRadius = '8px';
-      deleteButton.style.fontFamily = 'inherit';
-      deleteButton.style.fontWeight = '600';
-      deleteButton.style.cursor = 'pointer';
-
-      deleteButton.addEventListener('click', async () => {
-        try {
-          await deleteReflectionFromFirebase(item.id);
-
-          localStorage.removeItem(
-            'dailyword-reflection-' + (data.verseRef || '')
-          );
-
-          toast('සටහන මකන ලදී · Reflection deleted');
-          await loadReflectionHistory();
-        } catch (error) {
-          console.error('Could not delete reflection:', error);
-          toast('සටහන මැකිය නොහැක · Unable to delete reflection');
-        }
-      });
-
-      entry.append(heading, paragraph, deleteButton);
-      historyElement.appendChild(entry);
-    });
-  } catch (error) {
-    console.error('Could not load reflection history:', error);
-    historyElement.innerHTML +=
-      '<p style="color:#a33;">Reflection History load කිරීමට නොහැක.</p>';
-  }
-}
-
 async function saveDailyJournalEntry(verseRef, value) {
   const user = await connectFirebase();
   const dateKey = getLocalDateKey(new Date());
@@ -2560,7 +2463,7 @@ async function loadMonthlyJournal() {
           }
           toast('මෙනෙහි කිරීම මකා දමන ලදී · Reflection deleted');
           await loadMonthlyJournal();
-          await loadReflectionHistory();
+
         } catch (error) {
           console.error('Could not delete monthly journal entry:', error);
           toast('මකා දැමිය නොහැක. නැවත උත්සාහ කරන්න. · Unable to delete');
@@ -2594,7 +2497,7 @@ saveReflectionButton?.addEventListener('click', async () => {
     await saveReflectionToFirebase(targetRef, value);
     await saveDailyJournalEntry(targetRef, value);
     toast('දිනපතා සටහන සුරකින ලදී · Saved to Monthly Journal');
-    await loadReflectionHistory();
+
     await loadMonthlyJournal();
   } catch (error) {
     console.error('Could not save reflection:', error);

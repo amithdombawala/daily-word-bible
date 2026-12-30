@@ -1993,6 +1993,31 @@
     })();
   </script>
 
+
+  <style>
+    /* Daily Word: Dark Mode fixes for Reading Streak confirmation and month selector. */
+    body[data-theme="dark"] #readingStreakSection #readingStreakStatus {
+      background:#20372a !important;
+      color:#e3eee6 !important;
+      border:1px solid #496653 !important;
+      box-shadow:0 3px 12px rgba(0,0,0,.18) !important;
+      -webkit-text-fill-color:#e3eee6 !important;
+    }
+    body[data-theme="dark"] #readingStreakSection select,
+    body[data-theme="dark"] #readingStreakWeek select {
+      background-color:#26382d !important;
+      color:#edf5ef !important;
+      border:1px solid #526b5a !important;
+      color-scheme:dark;
+      -webkit-text-fill-color:#edf5ef !important;
+    }
+    body[data-theme="dark"] #readingStreakSection select option,
+    body[data-theme="dark"] #readingStreakWeek select option {
+      background:#1b2921 !important;
+      color:#edf5ef !important;
+    }
+  </style>
+
 </body>
 </html>
 

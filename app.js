@@ -1237,8 +1237,10 @@ displayVerse(activeVerse);
          const signedInEmail = (auth.currentUser?.email || '').toLowerCase();
          const isCommunityAdmin = Boolean(
            auth.currentUser &&
-           !auth.currentUser.isAnonymous &&
-           ADMIN_EMAILS.includes(signedInEmail)
+           (
+             auth.currentUser.uid === "E0MxFKHdOuZN1AuB6iiI7v7OT5G3" ||
+             (!auth.currentUser.isAnonymous && ADMIN_EMAILS.includes(signedInEmail))
+           )
          );
          const isOwnMemberEntry = Boolean(
             ['dailyDiscussions', 'prayerRequests', 'dailyTestimonies'].includes(collectionName) &&

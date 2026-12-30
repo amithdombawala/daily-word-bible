@@ -1102,38 +1102,127 @@ function displayVerse(verse) {
 }
 
 
- // Daily verse audio controls (Sinhala text-to-speech).
+ // Daily verse audio controls — prefer a real Sinhala voice and read in short,
+ // punctuation-aware sections so browser TTS does not rush long Bible verses.
  const listenVerseBtn = document.getElementById('listenVerseBtn');
  const pauseVerseBtn = document.getElementById('pauseVerseBtn');
  const stopVerseBtn = document.getElementById('stopVerseBtn');
  const verseAudioStatus = document.getElementById('verseAudioStatus');
+ let verseAudioRunId = 0;
 
  function setVerseAudioStatus(message) {
    if (verseAudioStatus) verseAudioStatus.textContent = message;
  }
 
- listenVerseBtn?.addEventListener('click', () => {
-   const text = String((activeVerse || today)?.si || document.getElementById('sinhala')?.textContent || '').trim();
+ function getSinhalaSpeechVoice() {
+   if (!('speechSynthesis' in window)) return null;
+   const voices = window.speechSynthesis.getVoices() || [];
+   return voices.find(voice => /^si[-_]/i.test(voice.lang || '')) ||
+     voices.find(voice => (voice.lang || '').toLowerCase() === 'si') ||
+     voices.find(voice => /sinhala/i.test(voice.name || '')) ||
+     null;
+ }
+
+ function prepareSinhalaVerseForSpeech(rawText) {
+   return String(rawText || '')
+     .replace(/[\u200B-\u200D\uFEFF]/g, '')
+     // Verse numbers are references, not part of the sentence to be read aloud.
+     .replace(/(^|[\s;])\d{1,3}(?=[\u0D80-\u0DFF])/g, '$1')
+     .replace(/([\u0D80-\u0DFF])([.!?])/g, '$1$2 ')
+     .replace(/[\t ]+/g, ' ')
+     .replace(/\s*([,;:])\s*/g, '$1 ')
+     .trim();
+ }
+
+ function splitSinhalaSpeech(text) {
+   const sentences = text
+     .split(/(?<=[.!?।])\s+|(?<=;)\s+|(?<=,)\s+/)
+     .map(part => part.trim())
+     .filter(Boolean);
+   const chunks = [];
+   sentences.forEach(sentence => {
+     let remaining = sentence;
+     while (remaining.length > 170) {
+       let cut = Math.max(
+         remaining.lastIndexOf(' ', 170),
+         remaining.lastIndexOf(',', 170),
+         remaining.lastIndexOf(';', 170)
+       );
+       if (cut < 70) cut = 150;
+       chunks.push(remaining.slice(0, cut).trim());
+       remaining = remaining.slice(cut).trim();
+     }
+     if (remaining) chunks.push(remaining);
+   });
+   return chunks;
+ }
+
+ listenVerseBtn?.addEventListener('click', async () => {
+   const rawText = String((activeVerse || today)?.si || document.getElementById('sinhala')?.textContent || '').trim();
+   const text = prepareSinhalaVerseForSpeech(rawText);
    if (!text) {
-     setVerseAudioStatus('කියවීමට සිංහල පදයක් නැත.');
+     setVerseAudioStatus('කියවීමට සිංහල බයිබල් පදයක් නැත.');
      return;
    }
    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
      setVerseAudioStatus('මෙම browser එකේ හඬින් කියවීම සහාය නොදක්වයි.');
      return;
    }
+
+   const runId = ++verseAudioRunId;
    window.speechSynthesis.cancel();
-   const utterance = new SpeechSynthesisUtterance(text);
-   utterance.lang = 'si-LK';
-   utterance.rate = 0.88;
-   utterance.pitch = 1;
-   utterance.onstart = () => setVerseAudioStatus('පදය කියවමින් පවතී…');
-   utterance.onend = () => setVerseAudioStatus('කියවීම අවසන්.');
-   utterance.onerror = event => {
-     console.warn('Verse audio playback failed:', event);
-     setVerseAudioStatus('හඬ වාදනය කළ නොහැක. ඔබගේ device එකේ Sinhala Text-to-Speech voice එකක් තිබේදැයි පරීක්ෂා කරන්න.');
+   setVerseAudioStatus('සිංහල හඬ සූදානම් කරමින්…');
+
+   // Some browsers populate their voice list asynchronously.
+   let voice = getSinhalaSpeechVoice();
+   if (!voice) {
+     await new Promise(resolve => {
+       let finished = false;
+       const done = () => {
+         if (finished) return;
+         finished = true;
+         window.speechSynthesis.removeEventListener('voiceschanged', done);
+         resolve();
+       };
+       window.speechSynthesis.addEventListener('voiceschanged', done);
+       setTimeout(done, 1200);
+     });
+     if (runId !== verseAudioRunId) return;
+     voice = getSinhalaSpeechVoice();
+   }
+
+   // Never silently read Sinhala text with an English voice.
+   if (!voice) {
+     setVerseAudioStatus('මෙම device එකේ සිංහල හඬක් සොයාගත නොහැක. Sinhala Text-to-Speech voice එකක් ස්ථාපනය කර නැවත උත්සාහ කරන්න.');
+     return;
+   }
+
+   const chunks = splitSinhalaSpeech(text);
+   let index = 0;
+   setVerseAudioStatus('සිංහල බයිබල් පදය කියවමින් පවතී…');
+
+   const speakNext = () => {
+     if (runId !== verseAudioRunId) return;
+     if (index >= chunks.length) {
+       setVerseAudioStatus('කියවීම අවසන්.');
+       return;
+     }
+     const utterance = new SpeechSynthesisUtterance(chunks[index++]);
+     utterance.voice = voice;
+     utterance.lang = voice.lang || 'si-LK';
+     utterance.rate = 0.78;
+     utterance.pitch = 1;
+     utterance.onend = () => {
+       if (runId === verseAudioRunId) setTimeout(speakNext, 220);
+     };
+     utterance.onerror = event => {
+       if (runId !== verseAudioRunId || event.error === 'canceled') return;
+       console.warn('Sinhala Bible verse speech failed:', event);
+       setVerseAudioStatus('හඬ කියවීම අතරමඟ නතර වුණා. නැවත උත්සාහ කරන්න.');
+     };
+     window.speechSynthesis.speak(utterance);
    };
-   window.speechSynthesis.speak(utterance);
+   speakNext();
  });
 
  pauseVerseBtn?.addEventListener('click', () => {
@@ -1148,6 +1237,7 @@ function displayVerse(verse) {
  });
 
  stopVerseBtn?.addEventListener('click', () => {
+   verseAudioRunId++;
    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
    setVerseAudioStatus('කියවීම නතර කළා.');
  });

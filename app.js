@@ -1241,7 +1241,7 @@ displayVerse(activeVerse);
            ADMIN_EMAILS.includes(signedInEmail)
          );
          const isOwnMemberEntry = Boolean(
-            ['dailyDiscussions', 'prayerRequests'].includes(collectionName) &&
+            ['dailyDiscussions', 'prayerRequests', 'dailyTestimonies'].includes(collectionName) &&
             auth.currentUser &&
             data.uid &&
             auth.currentUser.uid === data.uid

@@ -1128,7 +1128,7 @@ function displayVerse(verse) {
       sinhalaHeading.textContent = 'සිංහල · Sinhala';
       sinhalaHeading.style.cssText = 'display:block;margin:4px 0 3px;';
       const sinhalaText = document.createElement('p');
-      sinhalaText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;';
+      sinhalaText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;font-size:13px;line-height:1.65;';
       const normalizedReference = normalizeRef(reference);
       const curatedSinhalaFallback = {
         'ephesians3:16-19': 'උන්වහන්සේගේ ආත්මයාණන්වහන්සේ කරණකොටගෙන නුඹලාගේ අභ්‍යන්තර මනුෂ්‍යයා තුළ නුඹලා බලයෙන් ශක්තිමත් වන පිණිසත්, ඇදහිල්ල කරණකොටගෙන ක්‍රිස්තුස්වහන්සේ නුඹලාගේ සිත් තුළ වාසයකරන පිණිසත්, නුඹලා ප්‍රේමයෙහි මුල් ඇද පිහිටා සිට, දෙවියන්වහන්සේගේ මුළු පූර්ණකමට පූර්ණවන පිණිස සියලු ශුද්ධවන්තයන් සමඟ ක්‍රිස්තුස්වහන්සේගේ දැනගත නොහැකි ප්‍රේමය දැනගෙන, එහි පළල, දිග, උස, ගැඹුර කිමෙක්ද කියා තේරුම්ගන්ට නුඹලාට පුළුවන්වන පිණිසත්, උන්වහන්සේගේ මහිමයේ සම්පෙත් හැටියට නුඹලාට දෙන මෙන් යාච්ඤාකරමි.',
@@ -1145,7 +1145,7 @@ function displayVerse(verse) {
       englishVerseHeading.textContent = 'English Bible · WEB';
       englishVerseHeading.style.cssText = 'display:block;margin:4px 0 3px;';
       const englishVerseText = document.createElement('p');
-      englishVerseText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;';
+      englishVerseText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;font-size:13px;line-height:1.65;';
       englishVerseText.textContent = 'Expand this verse to load the full English text.';
       detail.append(sinhalaHeading, sinhalaText, sourceNote, englishVerseHeading, englishVerseText);
       toggle.addEventListener('click', () => {

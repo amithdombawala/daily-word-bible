@@ -1325,6 +1325,18 @@
             🖼 Verse Image · බයිබල් පද පින්තූර
             <span style="display:block;font-size:0.82rem;font-weight:400;margin-top:3px;">අද පදයෙන් පින්තූරයක් නිර්මාණය කරන්න</span>
           </button>
+          <section id="appFeedbackBox" style="margin-top:8px;padding:15px;border:1px solid #c39a54;border-radius:15px;background:linear-gradient(145deg,#fffaf0,#f5f7f3);">
+            <h3 style="margin:0 0 5px;color:#20382e;font-size:1rem;">💡 ඔබගේ අදහස් සහ යෝජනා</h3>
+            <p style="margin:0 0 11px;color:#52695c;font-size:.84rem;line-height:1.6;">Daily Word App එක ගැන ඔබගේ අදහස හෝ තවදුරටත් වැඩිදියුණු කළ යුතු දේ අපට කියන්න.</p>
+            <form id="appFeedbackForm">
+              <label for="appFeedbackName" style="display:block;font-size:.84rem;color:#52695c;margin-bottom:5px;">නම (අත්‍යවශ්‍ය නැත)</label>
+              <input id="appFeedbackName" type="text" maxlength="40" placeholder="ඔබගේ නම (optional)" style="width:100%;box-sizing:border-box;font:inherit;border:1px solid #cfd9d2;border-radius:10px;padding:10px 12px;background:#fff;color:#172d22;margin-bottom:10px;">
+              <label for="appFeedbackText" style="display:block;font-size:.84rem;color:#52695c;margin-bottom:5px;">ඔබගේ අදහස / යෝජනාව</label>
+              <textarea id="appFeedbackText" rows="4" maxlength="1000" required placeholder="App එකේ තව මොනවා වැඩිදියුණු කළ යුතුද? ඔබගේ යෝජනාව මෙහි ලියන්න..." style="width:100%;box-sizing:border-box;font:inherit;border:1px solid #cfd9d2;border-radius:10px;padding:10px 12px;background:#fff;color:#172d22;margin-bottom:9px;resize:vertical;"></textarea>
+              <button id="submitAppFeedbackBtn" type="submit" style="font-family:inherit;font-weight:700;border-radius:10px;padding:10px 16px;background:#20382e;color:#fff;border:1px solid #c39a54;cursor:pointer;">යෝජනාව යවන්න ↗</button>
+              <div id="appFeedbackStatus" role="status" aria-live="polite" style="margin-top:8px;font-size:.84rem;color:#52695c;"></div>
+            </form>
+          </section>
         </div>
         <section id="dailyTestimoniesPanel" hidden style="margin-top:4px;">
           <button type="button" id="backFromDailyTestimoniesBtn" style="font-family:inherit;font-size:0.96rem;font-weight:900;letter-spacing:.2px;border:2px solid #8fae98;border-radius:10px;padding:10px 15px;background:#dceade;color:#183b29;box-shadow:0 3px 7px rgba(32,56,46,.16);cursor:pointer;margin-bottom:12px;text-shadow:0 0 .25px currentColor;">← Other වෙත</button>
@@ -1533,6 +1545,14 @@
     #verseImageModal[hidden] { display:none !important; }
     #otherModal[hidden], #otherMenu[hidden], #dailyDiscussionPanel[hidden], #prayerRequestsPanel[hidden], #dailyTestimoniesPanel[hidden] { display:none !important; }
     body[data-theme="dark"] #otherModal > section { background:#1b2921 !important; border-color:#34483b !important; color:#e5eee8 !important; }
+    body[data-theme="dark"] #appFeedbackBox { background:linear-gradient(145deg,#26382d,#1d2c23) !important;border-color:#806b43 !important; }
+    body[data-theme="dark"] #appFeedbackBox h3,
+    body[data-theme="dark"] #appFeedbackBox p,
+    body[data-theme="dark"] #appFeedbackBox label,
+    body[data-theme="dark"] #appFeedbackStatus { color:#e5eee8 !important; }
+    body[data-theme="dark"] #appFeedbackBox input,
+    body[data-theme="dark"] #appFeedbackBox textarea { background:#101a15 !important;color:#e5eee8 !important;border-color:#526b5a !important; }
+
     body[data-theme="dark"] #dailyDiscussionPanel h3, body[data-theme="dark"] #dailyDiscussionPanel h4 { color:#e5eee8 !important; }
     body[data-theme="dark"] #dailyDiscussionPanel input, body[data-theme="dark"] #dailyDiscussionPanel textarea { background:#101a15 !important; color:#e5eee8 !important; border-color:#526b5a !important; }
     body[data-theme="dark"] #dailyDiscussionPanel [style*="background:#f0f5f1"] { background:#26382d !important; border-color:#405747 !important; color:#e5eee8 !important; }

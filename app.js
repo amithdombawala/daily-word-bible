@@ -2998,20 +2998,22 @@ async function loadChurchReadingStats() {
   if (status) status.textContent = 'සභාවේ කියවීම් දත්ත ලබාගනිමින්...';
   const monthSelect = document.getElementById('churchReadingMonthSelect');
   const monthLabel = document.getElementById('churchReadingSelectedMonthLabel');
+  const allowedMonthKeys = ['2026-12', ...Array.from({ length: 12 }, (_, index) => `2027-${String(index + 1).padStart(2, '0')}`)];
   const initialNow = new Date();
-  const initialMonthKey = getLocalDateKey(initialNow).slice(0, 7);
+  const currentMonthKey = getLocalDateKey(initialNow).slice(0, 7);
+  const initialMonthKey = allowedMonthKeys.includes(currentMonthKey) ? currentMonthKey : '2026-12';
   if (monthSelect) {
     const keepMonth = monthSelect.value;
     monthSelect.replaceChildren();
-    for (let offset = 0; offset < 36; offset++) {
-      const monthDate = new Date(initialNow.getFullYear(), initialNow.getMonth() - offset, 1);
-      const monthKey = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, '0')}`;
+    allowedMonthKeys.forEach(monthKey => {
+      const [year, month] = monthKey.split('-').map(Number);
+      const monthDate = new Date(year, month - 1, 1);
       const option = document.createElement('option');
       option.value = monthKey;
       option.textContent = monthDate.toLocaleDateString('si-LK', { month:'long', year:'numeric' });
       monthSelect.appendChild(option);
-    }
-    monthSelect.value = Array.from(monthSelect.options).some(option => option.value === keepMonth) ? keepMonth : initialMonthKey;
+    });
+    monthSelect.value = allowedMonthKeys.includes(keepMonth) ? keepMonth : initialMonthKey;
     monthSelect.style.cssText = 'display:block;width:100%;max-width:320px;min-height:46px;box-sizing:border-box;padding:10px 42px 10px 14px;border:1px solid #789382;border-radius:11px;background-color:#fff;color:#20382e;font:inherit;font-weight:650;cursor:pointer;appearance:auto;';
     if (!monthSelect.dataset.changeBound) {
       monthSelect.addEventListener('change', () => loadChurchReadingStats());
@@ -3073,16 +3075,8 @@ async function loadChurchReadingStats() {
       // the same installation when old and new claim formats overlap.
       counts.set(key, Math.max(dayClaims.installations.size, dayClaims.legacyUids.size));
     });
-    const now = new Date();
-    const currentMonthKey = getLocalDateKey(now).slice(0, 7);
     const previouslySelectedMonth = monthSelect?.value || '';
-    const availableMonths = new Set([currentMonthKey]);
-    for (let offset = 0; offset < 36; offset++) {
-      const monthDate = new Date(now.getFullYear(), now.getMonth() - offset, 1);
-      availableMonths.add(`${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, '0')}`);
-    }
-    counts.forEach((count, key) => availableMonths.add(key.slice(0, 7)));
-    const monthKeys = Array.from(availableMonths).sort().reverse();
+    const monthKeys = allowedMonthKeys;
     if (monthSelect) {
       monthSelect.replaceChildren();
       monthKeys.forEach(monthKey => {
@@ -3092,7 +3086,7 @@ async function loadChurchReadingStats() {
         option.textContent = new Date(year, month - 1, 1).toLocaleDateString('si-LK', { month:'long', year:'numeric' });
         monthSelect.appendChild(option);
       });
-      monthSelect.value = monthKeys.includes(previouslySelectedMonth) ? previouslySelectedMonth : currentMonthKey;
+      monthSelect.value = monthKeys.includes(previouslySelectedMonth) ? previouslySelectedMonth : initialMonthKey;
       if (!monthSelect.dataset.changeBound) {
         monthSelect.addEventListener('change', () => loadChurchReadingStats());
         monthSelect.dataset.changeBound = 'true';

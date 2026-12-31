@@ -686,12 +686,13 @@ function getDecemberVerses() {
     .sort((a, b) => Number(a.day || 0) - Number(b.day || 0));
 }
 
-// The daily verse selector follows the Sri Lanka calendar month.
-// December 2026 uses the existing December collection; 2027 uses
-// the full-text monthly reading-plan modules.
+// The daily verse selector previews January 2027 from December 31,
+// then follows the current month throughout 2027.
 function getCurrentMonthDailyVerses() {
-  if (localDate.getFullYear() === 2027) {
-    const month = readingPlan2027[localDate.getMonth()];
+  const isJanuaryPreview = localDate.getFullYear() === 2026 &&
+    localDate.getMonth() === 11;
+  if (localDate.getFullYear() === 2027 || isJanuaryPreview) {
+    const month = readingPlan2027[isJanuaryPreview ? 0 : localDate.getMonth()];
     if (!month?.items?.length) return [];
     return month.items.map(item => ({
       month: month.name,
@@ -703,9 +704,6 @@ function getCurrentMonthDailyVerses() {
       meaningEn: item.weekday,
       related: []
     }));
-  }
-  if (localDate.getFullYear() === 2026 && localDate.getMonth() === 11) {
-    return getDecemberVerses();
   }
   return [];
 }
@@ -749,19 +747,18 @@ function renderDecemberList() {
   }
 
   sectionEl.style.display = 'block';
-  const currentDay = localDate.getDate();
-  const is2027 = localDate.getFullYear() === 2027;
-  const month = is2027 ? readingPlan2027[localDate.getMonth()] : null;
+  const isJanuaryPreview = localDate.getFullYear() === 2026 &&
+    localDate.getMonth() === 11;
+  const month = readingPlan2027[
+    isJanuaryPreview ? 0 : localDate.getMonth()
+  ];
+  const currentDay = isJanuaryPreview ? 1 : localDate.getDate();
   const titleEl = document.getElementById('dailyVerseSelectorTitle');
   if (titleEl) {
-    titleEl.textContent = is2027
-      ? '📖 ' + month.name + ' · දිනපතා බයිබල් පද තෝරන්න'
-      : '📖 December · දිනපතා බයිබල් පද තෝරන්න';
+    titleEl.textContent = '📖 ' + month.name + ' · දිනපතා බයිබල් පද තෝරන්න';
   }
-  const monthShortSi = is2027
-    ? month.name.slice(0, 3)
-    : 'දෙසැ';
-  const monthShortEn = localDate.toLocaleDateString('en-US', { month: 'short' });
+  const monthShortSi = month.name.slice(0, 3);
+  const monthShortEn = month.name.slice(0, 3);
 
   listEl.innerHTML = monthVerses.map((verse, idx) => {
     const dayNum = verse.day || (idx + 1);

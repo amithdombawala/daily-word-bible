@@ -970,6 +970,25 @@ function toSinhalaBibleReference(reference) {
   return bookNames[book] + ref.slice(book.length);
 }
 
+const readingPlan2027EnglishBookNames = {
+  'කොලොස්සි':'Colossians','යොහන්':'John','ගීතාවලිය':'Psalms','මතෙව්':'Matthew',
+  '2 කොරින්ති':'2 Corinthians','ගලාති':'Galatians','1 යොහන්':'1 John','එපීස':'Ephesians',
+  'රෝම':'Romans','1 පේතෘස්':'1 Peter','පිලිප්පි':'Philippians','යෙරෙමියා':'Jeremiah',
+  'යෙසායා':'Isaiah','හෙබ්‍රෙව්':'Hebrews','1 කොරින්ති':'1 Corinthians','යූද්':'Jude',
+  '1 තෙසලෝනික':'1 Thessalonians','2 පේතෘස්':'2 Peter','3 යොහන්':'3 John','යාකොබ්':'James',
+  'මාර්ක්':'Mark','ලූක්':'Luke','දානියෙල්':'Daniel','ද්විතීය කථාව':'Deuteronomy',
+  'යෝෂුවා':'Joshua','ක්‍රියා':'Acts','හිතෝපදේශ':'Proverbs','මීකා':'Micah',
+  'තීතස්':'Titus','2 තිමෝති':'2 Timothy'
+};
+
+function getEnglishBibleReference(reference) {
+  const value = String(reference || '').trim();
+  const match = value.match(/^(.*?)\\s+(\\d+:\\d+(?:[–-]\\d+(?::\\d+)?)?)$/);
+  if (!match) return value;
+  const englishBook = readingPlan2027EnglishBookNames[match[1].trim()];
+  return englishBook ? englishBook + ' ' + match[2].replace(/[–—]/g, '-') : value.replace(/[–—]/g, '-');
+}
+
 function displayVerse(verse) {
   if (!verse) return;
 
@@ -984,7 +1003,7 @@ function displayVerse(verse) {
   if (sinhalaEl) sinhalaEl.textContent = verse.si || '';
   if (englishEl) {
     englishEl.textContent = verse.en || 'English WEB verse is loading...';
-    const requestedRef = String(verse.ref || '').trim();
+    const requestedRef = getEnglishBibleReference(verse.ref);
     fetch('https://bible-api.com/' + encodeURIComponent(requestedRef) + '?translation=web')
       .then(response => {
         if (!response.ok) throw new Error('WEB verse request failed: ' + response.status);

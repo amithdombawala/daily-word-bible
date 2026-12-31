@@ -1,5 +1,5 @@
 import { readingPlan2027 } from './reading-plan-2027.js?v=20261229-full-v2';
-import { relatedVerseSinhala } from './related-verses-si.js?v=20270101-curated-v4';
+import { relatedVerseSinhala } from './related-verses-si.js?v=20270101-curated-v5';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {
   getAuth,
@@ -1129,7 +1129,15 @@ function displayVerse(verse) {
       sinhalaHeading.style.cssText = 'display:block;margin:4px 0 3px;';
       const sinhalaText = document.createElement('p');
       sinhalaText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;';
-      sinhalaText.textContent = fullVerse?.si || relatedVerseSinhala[reference] || item[1] || 'මෙම පදයේ සිංහල පාඨය තවම එකතු කර නැත.';
+      const normalizedReference = normalizeRef(reference);
+      const curatedSinhalaFallback = {
+        'ephesians3:17': 'ඇදහිල්ල කරණකොටගෙන ක්‍රිස්තුස්වහන්සේ නුඹලාගේ සිත් තුළ වාසයකරන පිණිසත්, නුඹලා ප්‍රේමයෙහි මුල් ඇද පිහිටා සිට',
+        'colossians1:10': 'සියලු යහපත් ක්‍රියාවලින් ඵලදරමින්ද, දෙවියන්වහන්සේ දැනගැනීමෙහි වර්ධනය වෙමින්ද,'
+      };
+      const dictionarySinhala = Object.entries(relatedVerseSinhala).find(([key]) =>
+        normalizeRef(key) === normalizedReference
+      )?.[1];
+      sinhalaText.textContent = fullVerse?.si || dictionarySinhala || curatedSinhalaFallback[normalizedReference] || item[1] || 'මෙම පදයේ සිංහල පාඨය තවම එකතු කර නැත.';
       const sourceNote = document.createElement('small');
       sourceNote.textContent = 'Sinhala SROV · WordProject';
       sourceNote.style.cssText = 'display:block;margin:-5px 0 10px;color:#64766b;font-size:11px;';

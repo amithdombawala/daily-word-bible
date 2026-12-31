@@ -686,7 +686,7 @@ function getRelatedVersesForPlanItem(item) {
     selected = groups[10];
   }
   const chosen = selected ? selected.refs : ['Psalm 119:105', 'Hebrews 12:1–2'];
-  const normalized = value => String(value || '').toLowerCase().replace(/[–—]/g, '-').replace(/\\s+/g, '').replace(/[^a-z0-9:.-]/g, '');
+  const normalized = value => String(value || '').toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, '').replace(/[^a-z0-9:.-]/g, '');
   return chosen.filter(reference => normalized(reference) !== normalized(item?.ref)).slice(0, 2).map(reference => [
     reference,
     relatedVerseSinhala[reference] || '',

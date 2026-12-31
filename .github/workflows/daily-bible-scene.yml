@@ -2,8 +2,10 @@ name: Daily Word Bible Scene
 
 on:
   schedule:
-    # 18:31 UTC = 00:01 Sri Lanka time
+    # Primary run: 18:31 UTC = 00:01 Sri Lanka time.
     - cron: "31 18 * * *"
+    # Retry: 18:46 UTC = 00:16 Sri Lanka time, only if today's image is still missing.
+    - cron: "46 18 * * *"
   workflow_dispatch:
   push:
     paths:
@@ -23,18 +25,40 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Check whether today's scene already exists
+        id: scene_check
+        shell: bash
+        run: |
+          TODAY="$(TZ=Asia/Colombo date +%F)"
+          META_DATE="$(python -c "import json; print(json.load(open('daily-scene-meta.json', encoding='utf-8')).get('date', ''))")"
+          if [ "$META_DATE" = "$TODAY" ]; then
+            echo "generate=false" >> "$GITHUB_OUTPUT"
+            echo "Today's scene ($TODAY) is already published; skipping duplicate generation."
+          else
+            echo "generate=true" >> "$GITHUB_OUTPUT"
+            echo "Scene date is $META_DATE; generating today's scene ($TODAY)."
+          fi
+
       - name: Install OCR engine
+        if: steps.scene_check.outputs.generate == 'true'
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+
       - name: Set up Python
+        if: steps.scene_check.outputs.generate == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Generate today's cinematic Bible scene
+        if: steps.scene_check.outputs.generate == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_API_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python .github/scripts/generate_daily_scene.py
+
       - name: Commit updated daily scene
+        if: steps.scene_check.outputs.generate == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

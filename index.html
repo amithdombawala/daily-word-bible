@@ -168,58 +168,6 @@
       overflow: hidden;
       isolation: isolate;
     }
-    /* Angled, richly gilded Bible with layered pages and a slow page turn. */
-    .dw-scripture-gold-bible {
-      display:flex;justify-content:flex-end;align-items:center;
-      height:66px;margin:10px 4px -7px;opacity:1;
-      perspective:240px;
-      filter:drop-shadow(0 2px 3px rgba(5,15,9,.42)) drop-shadow(0 0 9px rgba(244,197,105,.5));
-      pointer-events:none;
-    }
-    .dw-scripture-gold-bible svg {
-      width:94px;height:64px;overflow:visible;
-      transform:rotate(-9deg) skewY(-1deg);
-    }
-    .dw-scripture-gold-bible .bible-outline {
-      fill:url(#dwBibleGold);stroke:#ffe3a0;stroke-width:1.65;
-      stroke-linecap:round;stroke-linejoin:round;
-    }
-    .dw-scripture-gold-bible .bible-page-edge {
-      fill:none;stroke:#f3cc79;stroke-width:1.25;
-      stroke-linecap:round;opacity:.96;
-    }
-    .dw-scripture-gold-bible .bible-page-lines {
-      fill:none;stroke:#fff0c4;stroke-width:1.05;
-      stroke-linecap:round;opacity:.94;
-    }
-    .dw-scripture-gold-bible .bible-cover {
-      fill:rgba(126,83,28,.24);stroke:#f6d58f;stroke-width:2.2;
-      stroke-linejoin:round;
-    }
-    .dw-scripture-gold-bible .bible-turning-page {
-      transform-box:fill-box;transform-origin:left center;
-      animation:dwBiblePageTurn 3.4s ease-in-out infinite;
-    }
-    .dw-scripture-gold-bible .bible-glint {
-      fill:none;stroke:#fff4d4;stroke-width:1.6;stroke-linecap:round;
-      stroke-dasharray:8 34;animation:dwBibleGleam 3.4s ease-in-out infinite;
-      opacity:.9;
-    }
-    @keyframes dwBiblePageTurn {
-      0%,15% { transform:perspective(110px) rotateY(0deg); }
-      48%,63% { transform:perspective(110px) rotateY(-155deg); }
-      100% { transform:perspective(110px) rotateY(0deg); }
-    }
-    @keyframes dwBibleGleam {
-      0%,18% { stroke-dashoffset:42;opacity:0; }
-      45% { opacity:1; }
-      72%,100% { stroke-dashoffset:-42;opacity:0; }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      .dw-scripture-gold-bible .bible-turning-page,
-      .dw-scripture-gold-bible .bible-glint { animation:none; }
-    }
-
     /* Snowfall removed from the Today's Scripture card only. */
     .snow-scripture-card::before,
     .snow-scripture-card::after {
@@ -1090,32 +1038,6 @@
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
         <button type="button" id="share" style="font-family:inherit;font-weight:600;font-size:0.95rem;border-radius:14px;padding:12px 20px;cursor:pointer;background:#e4c38a;color:#182b20;border:none;display:inline-flex;align-items:center;gap:7px;">↗ Share verse</button>
         <button type="button" id="save" style="font-family:inherit;font-weight:600;font-size:0.95rem;border-radius:14px;padding:12px 20px;cursor:pointer;background:rgba(255,255,255,0.06);color:#eaf2ed;border:1px solid rgba(255,255,255,0.24);display:inline-flex;align-items:center;gap:7px;">♡ Save verse</button>
-      </div>
-      <div class="dw-scripture-gold-bible" aria-hidden="true">
-        <svg viewBox="0 0 100 68">
-          <defs>
-            <linearGradient id="dwBibleGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fff0bd"/>
-              <stop offset=".42" stop-color="#d6a64f"/>
-              <stop offset=".72" stop-color="#f8d98f"/>
-              <stop offset="1" stop-color="#9e6c2d"/>
-            </linearGradient>
-          </defs>
-          <g>
-            <path class="bible-cover" d="M5 18 Q24 9 47 21 L49 59 Q26 46 5 53 Z"/>
-            <path class="bible-cover" d="M51 21 Q74 9 95 18 L95 53 Q74 46 51 59 Z"/>
-            <path class="bible-page-edge" d="M9 14 Q28 7 46 18 L48 53 M7 17 Q26 10 45 21 M54 18 Q74 7 92 14 L94 49 M54 21 Q74 10 93 17"/>
-            <path class="bible-outline" d="M9 19 Q27 11 47 23 L49 55 Q28 44 9 50 Z"/>
-            <path class="bible-outline" d="M51 23 Q72 11 91 19 L91 50 Q72 44 51 55 Z"/>
-            <path class="bible-page-lines" d="M15 26 Q29 20 42 29 M15 33 Q29 27 42 36 M15 40 Q29 34 42 43 M58 29 Q72 20 85 26 M58 36 Q72 27 85 33 M58 43 Q72 34 85 40"/>
-            <g class="bible-turning-page">
-              <path class="bible-outline" d="M50 22 Q70 11 91 19 L91 50 Q70 44 50 55 Z"/>
-              <path class="bible-page-lines" d="M57 28 Q71 20 85 26 M57 35 Q71 27 85 33 M57 42 Q71 34 85 40"/>
-            </g>
-            <path class="bible-page-edge" d="M50 21 Q52 38 50 58"/>
-            <path class="bible-glint" d="M13 17 Q29 11 43 21"/>
-          </g>
-        </svg>
       </div>
     </section>
 

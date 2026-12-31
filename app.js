@@ -971,23 +971,82 @@ function toSinhalaBibleReference(reference) {
 }
 
 const readingPlan2027EnglishBookNames = {
-  'කොලොස්සි':'Colossians','යොහන්':'John','ගීතාවලිය':'Psalms','මතෙව්':'Matthew',
-  '2 කොරින්ති':'2 Corinthians','ගලාති':'Galatians','1 යොහන්':'1 John','එපීස':'Ephesians',
-  'රෝම':'Romans','1 පේතෘස්':'1 Peter','පිලිප්පි':'Philippians','යෙරෙමියා':'Jeremiah',
-  'යෙසායා':'Isaiah','හෙබ්‍රෙව්':'Hebrews','1 කොරින්ති':'1 Corinthians','යූද්':'Jude',
-  '1 තෙසලෝනික':'1 Thessalonians','2 පේතෘස්':'2 Peter','3 යොහන්':'3 John','යාකොබ්':'James',
-  'මාර්ක්':'Mark','ලූක්':'Luke','දානියෙල්':'Daniel','ද්විතීය කථාව':'Deuteronomy',
-  'යෝෂුවා':'Joshua','ක්‍රියා':'Acts','හිතෝපදේශ':'Proverbs','මීකා':'Micah',
-  'තීතස්':'Titus','2 තිමෝති':'2 Timothy'
+  "උත්පත්ති": "Genesis",
+  "නික්මයාම": "Exodus",
+  "ලෙවී කථාව": "Leviticus",
+  "ගණන් කථාව": "Numbers",
+  "ද්විතීය කථාව": "Deuteronomy",
+  "යෝෂුවා": "Joshua",
+  "විනිශ්චයකාරයෝ": "Judges",
+  "රූත්": "Ruth",
+  "1 සාමුවෙල්": "1 Samuel",
+  "2 සාමුවෙල්": "2 Samuel",
+  "1 රාජාවලිය": "1 Kings",
+  "2 රාජාවලිය": "2 Kings",
+  "1 ලේකම්": "1 Chronicles",
+  "2 ලේකම්": "2 Chronicles",
+  "එස්රා": "Ezra",
+  "නෙහෙමියා": "Nehemiah",
+  "එස්තර්": "Esther",
+  "යෝබ්": "Job",
+  "ගීතාවලිය": "Psalms",
+  "හිතෝපදේශ": "Proverbs",
+  "දේශනාකාරයා": "Ecclesiastes",
+  "සලමොන්ගේ ගීතිකාව": "Song of Solomon",
+  "යෙසායා": "Isaiah",
+  "යෙරෙමියා": "Jeremiah",
+  "විලාප ගී": "Lamentations",
+  "එසකියෙල්": "Ezekiel",
+  "දානියෙල්": "Daniel",
+  "හොෂෙයා": "Hosea",
+  "යෝවෙල්": "Joel",
+  "ආමොස්": "Amos",
+  "ඔබදියා": "Obadiah",
+  "යෝනා": "Jonah",
+  "මීකා": "Micah",
+  "නාහුම්": "Nahum",
+  "හබක්කුක්": "Habakkuk",
+  "ශෙපනියා": "Zephaniah",
+  "හග්ගයි": "Haggai",
+  "සෙකරියා": "Zechariah",
+  "මලාකි": "Malachi",
+  "මතෙව්": "Matthew",
+  "මාර්ක්": "Mark",
+  "ලූක්": "Luke",
+  "යොහන්": "John",
+  "ක්‍රියා": "Acts",
+  "රෝම": "Romans",
+  "1 කොරින්ති": "1 Corinthians",
+  "2 කොරින්ති": "2 Corinthians",
+  "ගලාති": "Galatians",
+  "එපීස": "Ephesians",
+  "පිලිප්පි": "Philippians",
+  "කොලොස්සි": "Colossians",
+  "1 තෙසලෝනික": "1 Thessalonians",
+  "2 තෙසලෝනික": "2 Thessalonians",
+  "1 තිමෝති": "1 Timothy",
+  "2 තිමෝති": "2 Timothy",
+  "තීතස්": "Titus",
+  "පිලෙමොන්": "Philemon",
+  "හෙබ්‍රෙව්": "Hebrews",
+  "යාකොබ්": "James",
+  "1 පේතෘස්": "1 Peter",
+  "2 පේතෘස්": "2 Peter",
+  "1 යොහන්": "1 John",
+  "2 යොහන්": "2 John",
+  "3 යොහන්": "3 John",
+  "යූද්": "Jude",
+  "එළිදරව්": "Revelation"
 };
 
 function getEnglishBibleReference(reference) {
-  const value = String(reference || '').trim();
-  const match = value.match(/^(.*?)\\s+(\\d+:\\d+(?:[–-]\\d+(?::\\d+)?)?)$/);
+  const value = String(reference || '').trim().replace(/[–—]/g, '-');
+  const match = value.match(/^(.*?)\s+(\d+:\d+(?:-\d+(?::\d+)?)?)$/);
   if (!match) return value;
   const englishBook = readingPlan2027EnglishBookNames[match[1].trim()];
-  return englishBook ? englishBook + ' ' + match[2].replace(/[–—]/g, '-') : value.replace(/[–—]/g, '-');
+  return englishBook ? englishBook + ' ' + match[2] : value;
 }
+
 
 function displayVerse(verse) {
   if (!verse) return;

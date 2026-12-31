@@ -3073,7 +3073,7 @@ async function loadChurchReadingStats() {
     ];
     cards.forEach(([label, value]) => {
       const card = document.createElement('div');
-      card.style.cssText = 'background:#f0f5f1;border:1px solid #d9e2dc;border-radius:12px;padding:12px;text-align:center;';
+      card.style.cssText = `background:${palette.card};border:1px solid ${palette.border};border-radius:12px;padding:12px;text-align:center;`;
       const title = document.createElement('div');
       title.textContent = label;
       title.style.cssText = `font-size:.8rem;color:${palette.label};`;
@@ -3084,26 +3084,30 @@ async function loadChurchReadingStats() {
       summary.appendChild(card);
     });
     daysList.replaceChildren();
+    daysList.style.cssText = 'display:flex;align-items:flex-end;gap:10px;overflow-x:auto;overflow-y:hidden;padding:14px 8px 8px;min-height:174px;scrollbar-width:thin;';
+    const chartMax = Math.max(1, ...Array.from(counts.values()));
     for (let offset = 13; offset >= 0; offset--) {
       const date = new Date(now);
       date.setDate(date.getDate() - offset);
       const key = getLocalDateKey(date);
       const count = counts.get(key) || 0;
-      const row = document.createElement('div');
-      row.style.cssText = `display:grid;grid-template-columns:95px 1fr 34px;gap:9px;align-items:center;margin:7px 0;padding:7px 8px;border-radius:9px;font-size:.8rem;color:${palette.label};background:${palette.row};`;
-      const label = document.createElement('span');
-      label.textContent = date.toLocaleDateString('en-US', {day:'2-digit',month:'short'}).replace(/^([A-Za-z]{3})\s/, '$1. ');
-      const track = document.createElement('div');
-      track.style.cssText = `height:10px;background:${palette.track};border-radius:9px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.14);`;
-      const bar = document.createElement('div');
-      const max = Math.max(1, ...Array.from(counts.values()));
-      bar.style.cssText = `height:100%;width:${Math.round(count / max * 100)}%;background:${palette.bar};border-radius:9px;box-shadow:0 0 8px ${darkMode ? 'rgba(101,184,155,.35)' : 'rgba(79,146,117,.22)'};`;
-      track.appendChild(bar);
+      const column = document.createElement('div');
+      column.style.cssText = 'flex:0 0 34px;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:148px;';
+      column.title = date.toLocaleDateString('si-LK', { day:'numeric', month:'long', year:'numeric' }) + ' — ' + count + ' කියවීම්';
       const number = document.createElement('strong');
       number.textContent = String(count);
-      number.style.cssText = `text-align:right;color:${palette.number};`;
-      row.append(label, track, number);
-      daysList.appendChild(row);
+      number.style.cssText = `font-size:.72rem;line-height:1.1;color:${palette.number};font-variant-numeric:tabular-nums;`;
+      const plot = document.createElement('div');
+      plot.style.cssText = `height:108px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid ${palette.border};background:linear-gradient(180deg,transparent 0%,${darkMode ? 'rgba(255,255,255,.025)' : 'rgba(32,56,46,.025)'} 100%);border-radius:7px 7px 2px 2px;`;
+      const bar = document.createElement('div');
+      const barHeight = count === 0 ? 3 : Math.max(9, Math.round(count / chartMax * 100));
+      bar.style.cssText = `width:21px;height:${barHeight}%;min-height:3px;border-radius:7px 7px 2px 2px;background:${palette.bar};box-shadow:0 0 10px ${darkMode ? 'rgba(101,184,155,.32)' : 'rgba(79,146,117,.2)'};transition:height .35s ease;`;
+      plot.appendChild(bar);
+      const label = document.createElement('span');
+      label.textContent = date.toLocaleDateString('en-US', { day:'2-digit' });
+      label.style.cssText = `font-size:.68rem;color:${palette.label};line-height:1;`;
+      column.append(number, plot, label);
+      daysList.appendChild(column);
     }
     if (status) status.textContent = 'දත්ත යාවත්කාලීනයි. පෙන්වන්නේ සමස්ත ගණන් පමණි; සාමාජික නම් හෝ පුද්ගලික ඉතිහාස නොපෙන්වයි.';
   } catch (error) {

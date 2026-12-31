@@ -2991,6 +2991,10 @@ async function loadChurchReadingStats() {
   const summary = document.getElementById('churchReadingStatsSummary');
   const daysList = document.getElementById('churchReadingStatsDays');
   if (!summary || !daysList) return;
+  const darkMode = document.body.dataset.theme === 'dark';
+  const palette = darkMode
+    ? { card:'#22372a', border:'#496451', label:'#dce8e0', number:'#f0d39e', track:'#344b3b', bar:'linear-gradient(90deg,#d6ad62 0%,#65b89b 55%,#8bc6d0 100%)', row:'#1b2d22' }
+    : { card:'#f0f5f1', border:'#d9e2dc', label:'#52695c', number:'#1d3b2b', track:'#e3ebe5', bar:'linear-gradient(90deg,#1d3b2b 0%,#4f9275 55%,#c39a54 100%)', row:'transparent' };
   if (status) status.textContent = 'සභාවේ කියවීම් දත්ත ලබාගනිමින්...';
   try {
     const installSummary = document.getElementById('churchAppInstallSummary');
@@ -3000,13 +3004,13 @@ async function loadChurchReadingStats() {
       if (installSummary) {
         installSummary.replaceChildren();
         const card = document.createElement('div');
-        card.style.cssText = 'background:#f0f5f1;border:1px solid #d9e2dc;border-radius:12px;padding:12px;text-align:center;';
+        card.style.cssText = `background:${palette.card};border:1px solid ${palette.border};border-radius:12px;padding:12px;text-align:center;`;
         const label = document.createElement('div');
         label.textContent = 'වාර්තා වූ App Installations';
-        label.style.cssText = 'font-size:.8rem;color:#52695c;';
+        label.style.cssText = `font-size:.8rem;color:${palette.label};`;
         const number = document.createElement('strong');
         number.textContent = String(installSnapshot.size);
-        number.style.cssText = 'display:block;font-size:1.65rem;color:#1d3b2b;margin-top:3px;';
+        number.style.cssText = `display:block;font-size:1.65rem;color:${palette.number};margin-top:3px;`;
         card.append(label, number);
         installSummary.appendChild(card);
       }
@@ -3072,10 +3076,10 @@ async function loadChurchReadingStats() {
       card.style.cssText = 'background:#f0f5f1;border:1px solid #d9e2dc;border-radius:12px;padding:12px;text-align:center;';
       const title = document.createElement('div');
       title.textContent = label;
-      title.style.cssText = 'font-size:.8rem;color:#52695c;';
+      title.style.cssText = `font-size:.8rem;color:${palette.label};`;
       const number = document.createElement('strong');
       number.textContent = String(value);
-      number.style.cssText = 'display:block;font-size:1.55rem;color:#1d3b2b;margin-top:3px;';
+      number.style.cssText = `display:block;font-size:1.55rem;color:${palette.number};margin-top:3px;`;
       card.append(title, number);
       summary.appendChild(card);
     });
@@ -3086,18 +3090,18 @@ async function loadChurchReadingStats() {
       const key = getLocalDateKey(date);
       const count = counts.get(key) || 0;
       const row = document.createElement('div');
-      row.style.cssText = 'display:grid;grid-template-columns:95px 1fr 34px;gap:9px;align-items:center;margin:7px 0;font-size:.8rem;color:#52695c;';
+      row.style.cssText = `display:grid;grid-template-columns:95px 1fr 34px;gap:9px;align-items:center;margin:7px 0;padding:7px 8px;border-radius:9px;font-size:.8rem;color:${palette.label};background:${palette.row};`;
       const label = document.createElement('span');
       label.textContent = date.toLocaleDateString('en-US', {day:'2-digit',month:'short'}).replace(/^([A-Za-z]{3})\s/, '$1. ');
       const track = document.createElement('div');
-      track.style.cssText = 'height:9px;background:#e3ebe5;border-radius:9px;overflow:hidden;';
+      track.style.cssText = `height:10px;background:${palette.track};border-radius:9px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.14);`;
       const bar = document.createElement('div');
       const max = Math.max(1, ...Array.from(counts.values()));
-      bar.style.cssText = 'height:100%;width:' + Math.round(count / max * 100) + '%;background:linear-gradient(90deg,#1d3b2b,#6c9b76);border-radius:9px;';
+      bar.style.cssText = `height:100%;width:${Math.round(count / max * 100)}%;background:${palette.bar};border-radius:9px;box-shadow:0 0 8px ${darkMode ? 'rgba(101,184,155,.35)' : 'rgba(79,146,117,.22)'};`;
       track.appendChild(bar);
       const number = document.createElement('strong');
       number.textContent = String(count);
-      number.style.cssText = 'text-align:right;color:#1d3b2b;';
+      number.style.cssText = `text-align:right;color:${palette.number};`;
       row.append(label, track, number);
       daysList.appendChild(row);
     }

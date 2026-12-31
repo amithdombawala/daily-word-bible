@@ -1458,6 +1458,40 @@ displayVerse(activeVerse);
    listId:'dailyTestimonyList', maxLength:800, emptyMessage:'තවම සාක්ෂි පළ කර නැත.'
  }));
 
+ // Private app feedback: suggestions are saved for the app administrator, not shown publicly.
+ document.getElementById('appFeedbackForm')?.addEventListener('submit', async event => {
+   event.preventDefault();
+   const nameInput = document.getElementById('appFeedbackName');
+   const textInput = document.getElementById('appFeedbackText');
+   const button = document.getElementById('submitAppFeedbackBtn');
+   const status = document.getElementById('appFeedbackStatus');
+   const suggestion = String(textInput?.value || '').trim();
+   if (!suggestion) {
+     if (status) status.textContent = 'කරුණාකර ඔබගේ අදහස හෝ යෝජනාව ලියන්න.';
+     textInput?.focus();
+     return;
+   }
+   if (button) button.disabled = true;
+   if (status) status.textContent = 'යෝජනාව යවමින්...';
+   try {
+     const user = await connectFirebase();
+     await addDoc(collection(db, 'appFeedbackSuggestions'), {
+       uid: user.uid,
+       displayName: String(nameInput?.value || '').trim().slice(0, 40),
+       text: suggestion.slice(0, 1000),
+       createdAt: serverTimestamp()
+     });
+     if (nameInput) nameInput.value = '';
+     if (textInput) textInput.value = '';
+     if (status) status.textContent = 'ඔබගේ යෝජනාව සාර්ථකව ලැබුණා. බොහොම ස්තුතියි! ❤️';
+   } catch (error) {
+     console.error('Could not submit app feedback:', error);
+     if (status) status.textContent = 'යෝජනාව යැවීමට නොහැක (' + (error?.code || 'unknown') + '). Firebase Rules පරීක්ෂා කරන්න.';
+   } finally {
+     if (button) button.disabled = false;
+   }
+ });
+
  document.getElementById('refreshDailyDiscussionsBtn')?.addEventListener('click', () =>
    loadCommunityEntries('dailyDiscussions', 'dailyDiscussionList', 'dailyDiscussionStatus', 'තවම අදහස් පළ කර නැත.'));
  document.getElementById('refreshPrayerRequestsBtn')?.addEventListener('click', () =>

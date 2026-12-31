@@ -1066,11 +1066,7 @@
         <blockquote class="annual-vision-verse">“එබැවින් නුඹලා ස්වාමිවූ ක්‍රිස්තුස් ජේසුස්වහන්සේව පිළිගත් ලෙස, උන්වහන්සේ තුළ මුල්ඇද ගොඩනගන ලදුව, නුඹලාට ඉගැන්නූ ලෙසම නුඹලාගේ ඇදහිල්ලෙහි පිහිටා, බොහෝසෙයින් ස්තුතිදෙමින් උන්වහන්සේ තුළ හැසිරියල්ලා”</blockquote>
         <div class="annual-vision-reference">කොලොස්සි 2:6–7</div>
       </div>
-      <div class="annual-earth-scene" role="img" aria-label="භ්‍රමණය වන පෘථිවිය">
-        <div class="annual-earth-stars" aria-hidden="true"></div>
-        <div class="annual-earth-orbit" aria-hidden="true"></div>
-        <div class="annual-earth-globe" aria-hidden="true"><div class="annual-earth-map"></div></div>
-      </div>
+      
     </section>
     <!-- New dashboard quick navigation -->
     <nav class="dw-quick-nav" aria-label="ප්‍රධාන කොටස්">
@@ -1099,33 +1095,21 @@
 
       <!-- Removed the plain divider above the animated heartbeat stars. -->
 
-      <svg class="dw-ecg-monitor" viewBox="0 0 520 40" role="img" aria-label="A small golden rotating globe moving along the heartbeat path">
-        <defs>
-          <radialGradient id="dwGoldGlobeFill" cx="32%" cy="27%" r="72%">
-            <stop offset="0%" stop-color="#fff4c8"/>
-            <stop offset="42%" stop-color="#e7bd68"/>
-            <stop offset="78%" stop-color="#b77a2e"/>
-            <stop offset="100%" stop-color="#70451b"/>
-          </radialGradient>
-          <clipPath id="dwGoldGlobeClip"><circle cx="0" cy="0" r="7.2"/></clipPath>
-        </defs>
+      <svg class="dw-ecg-monitor" viewBox="0 0 520 40" role="img" aria-label="A golden star and two smaller stars moving along a subtle heartbeat path">
         <path id="dwEcgMotionPath" class="dw-ecg-track" d="M2 20 H180 L192 20 L204 5 L220 35 L236 10 L248 20 H518"/>
-        <g>
-          <animateMotion dur="5.8s" repeatCount="indefinite" rotate="0">
+        <g class="dw-ecg-star">
+          <path class="dw-ecg-star-rays" d="M-8 0 H8 M0 -8 V8 M-5.5 -5.5 L5.5 5.5 M-5.5 5.5 L5.5 -5.5"/>
+          <path d="M0 -5 L1.5 -1.5 L5 0 L1.5 1.5 L0 5 L-1.5 1.5 L-5 0 L-1.5 -1.5 Z"/>
+          <animateMotion dur="3s" repeatCount="indefinite" rotate="auto">
             <mpath href="#dwEcgMotionPath"/>
           </animateMotion>
-          <g>
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
-            <circle cx="0" cy="0" r="7.2" fill="url(#dwGoldGlobeFill)" stroke="#ffe7a6" stroke-width=".85"/>
-            <g clip-path="url(#dwGoldGlobeClip)" fill="none" stroke="#fff0bd" stroke-width=".72" opacity=".95">
-              <ellipse cx="0" cy="0" rx="3.1" ry="7"/>
-              <ellipse cx="0" cy="0" rx="6.8" ry="2.5"/>
-              <path d="M-7 0 H7 M0 -7 V7"/>
-            </g>
-            <circle cx="-2.5" cy="-3" r="1.35" fill="#fff9df" opacity=".72"/>
-            <circle cx="0" cy="0" r="7.2" fill="none" stroke="#fff0c4" stroke-width=".55" opacity=".75"/>
-          </g>
         </g>
+        <path class="dw-ecg-small-star" d="M0 -3.2 L1 -1 L3.2 0 L1 1 L0 3.2 L-1 1 L-3.2 0 L-1 -1 Z">
+          <animateMotion dur="4.4s" begin="-1.2s" repeatCount="indefinite"><mpath href="#dwEcgMotionPath"/></animateMotion>
+        </path>
+        <path class="dw-ecg-small-star" d="M0 -3.2 L1 -1 L3.2 0 L1 1 L0 3.2 L-1 1 L-3.2 0 L-1 -1 Z">
+          <animateMotion dur="5.1s" begin="-3.1s" repeatCount="indefinite"><mpath href="#dwEcgMotionPath"/></animateMotion>
+        </path>
       </svg>
 
       <p id="english" style="margin:0 0 20px;font-size:1rem;line-height:1.7;color:#c7d9cf;font-style:italic;"></p>

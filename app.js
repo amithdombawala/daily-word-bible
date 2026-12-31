@@ -844,16 +844,16 @@ function render2027ReadingPlan(monthIndex = 0) {
     <button type="button" data-month-index="${index}" aria-pressed="${index === monthIndex}"
       style="border:1px solid #cbd8ce;border-radius:999px;padding:8px 12px;background:${index === monthIndex ? '#1d3b2b' : '#fff'};color:${index === monthIndex ? '#fff' : '#1d3b2b'};font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;"> ${escapeHtml(item.name)} </button>`).join('');
   list.innerHTML = month.items.map((item, index) => `
-    <article style="border:1px solid #e0e7e1;border-radius:12px;background:#fffefa;margin-bottom:8px;overflow:hidden;">
+    <article style="border:1px solid #e0e7e1;border-radius:10px;background:#fffefa;margin-bottom:4px;overflow:hidden;">
       <button type="button" class="reading-plan-2027-verse-toggle" data-verse-index="${index}"
         aria-expanded="false"
-        style="display:flex;width:100%;gap:12px;align-items:flex-start;padding:11px 12px;border:0;background:transparent;text-align:left;color:inherit;font:inherit;cursor:pointer;">
-        <span style="flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eaf0e9;color:#1d3b2b;font-weight:800;">${item.day}</span>
+        style="display:flex;width:100%;gap:9px;align-items:flex-start;padding:8px 10px;border:0;background:transparent;text-align:left;color:inherit;font:inherit;cursor:pointer;">
+        <span style="flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eaf0e9;color:#1d3b2b;font-weight:800;">${item.day}</span>
         <span style="min-width:0;flex:1;">
           <strong style="display:block;color:#1d3b2b;">${escapeHtml(item.ref)}</strong>
           <span style="display:block;color:#52695c;font-size:.86rem;">${escapeHtml(item.title)}</span>
-          <small class="reading-plan-2027-date" style="display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;background:#edf1ec;color:#52695c;font-size:.76rem;font-weight:700;">${item.day} ${escapeHtml(month.name)} 2027 · ${escapeHtml(item.weekday)}</small>
-          <span class="reading-plan-2027-toggle-label" style="display:inline-block;margin-top:5px;color:#8a6735;font-size:.78rem;font-weight:700;">සම්පූර්ණ පදය කියවන්න ↓</span>
+          <small class="reading-plan-2027-date" style="display:inline-block;margin-top:3px;padding:2px 7px;border-radius:6px;background:#edf1ec;color:#52695c;font-size:.74rem;font-weight:700;">${item.day} ${escapeHtml(month.name)} 2027 · ${escapeHtml(item.weekday)}</small>
+          <span class="reading-plan-2027-toggle-label" style="display:inline-block;margin-top:3px;color:#8a6735;font-size:.76rem;font-weight:700;">සම්පූර්ණ පදය කියවන්න ↓</span>
         </span>
       </button>
       <div class="reading-plan-2027-verse-panel" hidden style="padding:10px 13px 13px;background:#f1f5f1;color:#26392e;line-height:1.9;white-space:pre-wrap;">

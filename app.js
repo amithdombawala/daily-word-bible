@@ -1,5 +1,5 @@
 import { readingPlan2027 } from './reading-plan-2027.js?v=20261229-full-v2';
-import { relatedVerseSinhala } from './related-verses-si.js?v=20270101-curated-v5';
+import { relatedVerseSinhala } from './related-verses-si.js?v=20270101-curated-v6';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {
   getAuth,
@@ -669,7 +669,7 @@ let activeVerse = null;
 function getRelatedVersesForPlanItem(item) {
   const key = String(item?.ref || '').toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, '');
   const curated = {
-    'කොලොස්සි2:6-7': ['Ephesians 3:17', 'Colossians 1:10']
+    'කොලොස්සි2:6-7': ['Ephesians 3:16-19', 'Colossians 1:9-12']
   };
   const references = curated[key] || [];
   return references.map(reference => [
@@ -1131,8 +1131,8 @@ function displayVerse(verse) {
       sinhalaText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;';
       const normalizedReference = normalizeRef(reference);
       const curatedSinhalaFallback = {
-        'ephesians3:17': 'ඇදහිල්ල කරණකොටගෙන ක්‍රිස්තුස්වහන්සේ නුඹලාගේ සිත් තුළ වාසයකරන පිණිසත්, නුඹලා ප්‍රේමයෙහි මුල් ඇද පිහිටා සිට',
-        'colossians1:10': 'සියලු යහපත් ක්‍රියාවලින් ඵලදරමින්ද, දෙවියන්වහන්සේ දැනගැනීමෙහි වර්ධනය වෙමින්ද,'
+        'ephesians3:16-19': 'උන්වහන්සේගේ ආත්මයාණන්වහන්සේ කරණකොටගෙන නුඹලාගේ අභ්‍යන්තර මනුෂ්‍යයා තුළ නුඹලා බලයෙන් ශක්තිමත් වන පිණිසත්, ඇදහිල්ල කරණකොටගෙන ක්‍රිස්තුස්වහන්සේ නුඹලාගේ සිත් තුළ වාසයකරන පිණිසත්, නුඹලා ප්‍රේමයෙහි මුල් ඇද පිහිටා සිට, දෙවියන්වහන්සේගේ මුළු පූර්ණකමට පූර්ණවන පිණිස සියලු ශුද්ධවන්තයන් සමඟ ක්‍රිස්තුස්වහන්සේගේ දැනගත නොහැකි ප්‍රේමය දැනගෙන, එහි පළල, දිග, උස, ගැඹුර කිමෙක්ද කියා තේරුම්ගන්ට නුඹලාට පුළුවන්වන පිණිසත්, උන්වහන්සේගේ මහිමයේ සම්පෙත් හැටියට නුඹලාට දෙන මෙන් යාච්ඤාකරමි.',
+        'colossians1:9-12': 'එබැවින් අපිත් ඒ ඇසූ දා පටන් නුඹලා උදෙසා නොකඩවම යාච්ඤාකරමින්, නුඹලා සියලු ආකාර ප්‍රඥාවද ආත්මික නුවණද ලබන ලෙස උන්වහන්සේගේ කැමැත්ත දැනගැනීමෙන් පූර්ණවී, සියලු යහපත් ක්‍රියාවලින් ඵලදරමින්ද, දෙවියන්වහන්සේ දැනගැනීමෙහි වර්ධනය වෙමින්ද, ප්‍රීතිය ඇතුව සියලු ආකාර ස්ථිරකමටත් ඉවසිලිවන්තකමටත් උන්වහන්සේගේ තේජසේ පරාක්‍රමයේ හැටියට සියලු ආකාර බලයෙන් ශක්තිමත් වෙමින්ද, ආලෝකයේ සිටින ශුද්ධවන්තයන්ගේ උරුමයෙන් කොටසකට අප සුදුස්සන් කළාවූ පියාණන්වහන්සේට ස්තුතිකරමින්ද, නුඹලා ස්වාමීන්වහන්සේට ඔබිනලෙස සියලු ආකාරයෙන් ප්‍රසන්නව හැසිරෙන ලෙස ඉල්ලමුව.'
       };
       const dictionarySinhala = Object.entries(relatedVerseSinhala).find(([key]) =>
         normalizeRef(key) === normalizedReference

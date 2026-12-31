@@ -674,8 +674,7 @@ function getRelatedVersesForPlanItem(item) {
   const references = curated[key] || [];
   return references.map(reference => [
     reference,
-    relatedVerseSinhala[reference] || '',
-    'This passage is a direct biblical cross-reference to today’s reading.'
+    relatedVerseSinhala[reference] || ''
   ]);
 }
 
@@ -1140,13 +1139,7 @@ function displayVerse(verse) {
       const englishVerseText = document.createElement('p');
       englishVerseText.style.cssText = 'margin:0 0 12px;white-space:pre-wrap;';
       englishVerseText.textContent = 'Expand this verse to load the full English text.';
-      const englishMeaningHeading = document.createElement('strong');
-      englishMeaningHeading.textContent = 'English Meaning';
-      englishMeaningHeading.style.cssText = 'display:block;margin:4px 0 3px;';
-      const englishMeaningText = document.createElement('p');
-      englishMeaningText.style.cssText = 'margin:0;white-space:pre-wrap;';
-      englishMeaningText.textContent = item[2] || 'English meaning is not available yet.';
-      detail.append(sinhalaHeading, sinhalaText, sourceNote, englishVerseHeading, englishVerseText, englishMeaningHeading, englishMeaningText);
+      detail.append(sinhalaHeading, sinhalaText, sourceNote, englishVerseHeading, englishVerseText);
       toggle.addEventListener('click', () => {
         const expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!expanded));

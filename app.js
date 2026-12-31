@@ -1767,8 +1767,11 @@ function renderReadingStreak() {
   if (!currentEl || !weekEl || !button || !status) return;
 
   const { current, best, todayKey, dateSet } = calculateReadingStreaks(getReadingDates());
-  // Show the total number of uniquely marked reading days, not only consecutive days.
-  currentEl.textContent = String(dateSet.size);
+  // Show the total uniquely marked reading days for the current calendar year.
+  // Previous-year history remains available in the monthly tracker but is not added to this year's total.
+  const currentYear = String(new Date().getFullYear());
+  const totalReadDaysThisYear = [...dateSet].filter(dateKey => dateKey.startsWith(currentYear + '-')).length;
+  currentEl.textContent = String(totalReadDaysThisYear);
 
   // A small, chart-like monthly tracker with progress and compact day tiles.
   weekEl.innerHTML = '';

@@ -209,44 +209,15 @@
       overflow: hidden;
       isolation: isolate;
     }
+    /* Snowfall removed from the Today's Scripture card only. */
     .snow-scripture-card::before,
     .snow-scripture-card::after {
-      content: "";
-      position: absolute;
-      inset: -150% 0 0;
-      pointer-events: none;
-      z-index: 0;
-      background-repeat: repeat;
-      will-change: transform;
-    }
-    .snow-scripture-card::before {
-      opacity: .58;
-      background-image:
-        radial-gradient(3px 3px at 24px 35px, rgba(255,255,255,.98) 98%, transparent),
-        radial-gradient(2.5px 2.5px at 115px 90px, rgba(255,255,255,.94) 98%, transparent),
-        radial-gradient(3px 3px at 185px 15px, rgba(255,255,255,.9) 98%, transparent);
-      background-size: 190px 160px;
-      animation: dailyWordSnowFall 17s linear infinite;
-    }
-    .snow-scripture-card::after {
-      opacity: .38;
-      background-image:
-        radial-gradient(2.5px 2.5px at 55px 65px, rgba(255,255,255,.96) 98%, transparent),
-        radial-gradient(3px 3px at 160px 120px, rgba(255,255,255,.9) 98%, transparent);
-      background-size: 170px 190px;
-      animation: dailyWordSnowFall 25s linear infinite;
+      content: none;
+      display: none;
     }
     .snow-scripture-card > * {
       position: relative;
       z-index: 1;
-    }
-    @keyframes dailyWordSnowFall {
-      from { transform: translateY(0); }
-      to { transform: translateY(100%); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .snow-scripture-card::before,
-      .snow-scripture-card::after { animation: none; }
     }
     /* Keep the original heartbeat-shaped path; only the extra sweeping line is removed. */
     .dw-ecg-monitor {

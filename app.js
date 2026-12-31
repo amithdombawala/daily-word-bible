@@ -2996,6 +2996,28 @@ async function loadChurchReadingStats() {
     ? { card:'#22372a', border:'#496451', label:'#dce8e0', number:'#f0d39e', track:'#344b3b', bar:'linear-gradient(90deg,#d6ad62 0%,#65b89b 55%,#8bc6d0 100%)', row:'#1b2d22' }
     : { card:'#f0f5f1', border:'#d9e2dc', label:'#52695c', number:'#1d3b2b', track:'#e3ebe5', bar:'linear-gradient(90deg,#1d3b2b 0%,#4f9275 55%,#c39a54 100%)', row:'transparent' };
   if (status) status.textContent = 'සභාවේ කියවීම් දත්ත ලබාගනිමින්...';
+  const monthSelect = document.getElementById('churchReadingMonthSelect');
+  const monthLabel = document.getElementById('churchReadingSelectedMonthLabel');
+  const initialNow = new Date();
+  const initialMonthKey = getLocalDateKey(initialNow).slice(0, 7);
+  if (monthSelect) {
+    const keepMonth = monthSelect.value;
+    monthSelect.replaceChildren();
+    for (let offset = 0; offset < 36; offset++) {
+      const monthDate = new Date(initialNow.getFullYear(), initialNow.getMonth() - offset, 1);
+      const monthKey = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, '0')}`;
+      const option = document.createElement('option');
+      option.value = monthKey;
+      option.textContent = monthDate.toLocaleDateString('si-LK', { month:'long', year:'numeric' });
+      monthSelect.appendChild(option);
+    }
+    monthSelect.value = Array.from(monthSelect.options).some(option => option.value === keepMonth) ? keepMonth : initialMonthKey;
+    monthSelect.style.cssText = 'display:block;width:100%;max-width:320px;min-height:46px;box-sizing:border-box;padding:10px 42px 10px 14px;border:1px solid #789382;border-radius:11px;background-color:#fff;color:#20382e;font:inherit;font-weight:650;cursor:pointer;appearance:auto;';
+    if (!monthSelect.dataset.changeBound) {
+      monthSelect.addEventListener('change', () => loadChurchReadingStats());
+      monthSelect.dataset.changeBound = 'true';
+    }
+  }
   try {
     const installSummary = document.getElementById('churchAppInstallSummary');
     const installStatus = document.getElementById('churchAppInstallStatus');
@@ -3053,10 +3075,12 @@ async function loadChurchReadingStats() {
     });
     const now = new Date();
     const currentMonthKey = getLocalDateKey(now).slice(0, 7);
-    const monthSelect = document.getElementById('churchReadingMonthSelect');
-    const monthLabel = document.getElementById('churchReadingSelectedMonthLabel');
     const previouslySelectedMonth = monthSelect?.value || '';
     const availableMonths = new Set([currentMonthKey]);
+    for (let offset = 0; offset < 36; offset++) {
+      const monthDate = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+      availableMonths.add(`${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, '0')}`);
+    }
     counts.forEach((count, key) => availableMonths.add(key.slice(0, 7)));
     const monthKeys = Array.from(availableMonths).sort().reverse();
     if (monthSelect) {

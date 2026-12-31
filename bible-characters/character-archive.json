@@ -73,5 +73,10 @@
     "date": "2026-12-31",
     "characterId": "joshua",
     "cycle": 2
+  },
+  {
+    "date": "2027-01-01",
+    "characterId": "solomon",
+    "cycle": 2
   }
 ]

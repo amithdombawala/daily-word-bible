@@ -20,6 +20,7 @@ import {
   deleteDoc,
   query,
   orderBy,
+  where,
   limit,
   onSnapshot,
   serverTimestamp
@@ -1261,6 +1262,7 @@ displayVerse(activeVerse);
    otherModalElement.style.display = open ? 'flex' : 'none';
    otherModalElement.style.visibility = open ? 'visible' : 'hidden';
    if (otherToggleButton) otherToggleButton.setAttribute('aria-expanded', String(open));
+   if (open) loadMyAppFeedback();
  }
 
  
@@ -1458,6 +1460,80 @@ displayVerse(activeVerse);
    listId:'dailyTestimonyList', maxLength:800, emptyMessage:'තවම සාක්ෂි පළ කර නැත.'
  }));
 
+ // Load only the current user's own suggestions and allow them to remove them.
+ async function loadMyAppFeedback() {
+   const list = document.getElementById('myAppFeedbackList');
+   if (!list) return;
+   list.replaceChildren();
+   const loading = document.createElement('p');
+   loading.textContent = 'ඔබගේ යෝජනා ලබාගනිමින්...';
+   loading.style.cssText = 'margin:0;color:#687c70;font-size:.82rem;';
+   list.appendChild(loading);
+   try {
+     const user = await connectFirebase();
+     const ownQuery = query(collection(db, 'appFeedbackSuggestions'), where('uid', '==', user.uid), limit(30));
+     const snapshot = await getDocs(ownQuery);
+     list.replaceChildren();
+     if (snapshot.empty) {
+       const empty = document.createElement('p');
+       empty.textContent = 'ඔබ තවම යෝජනා කිසිවක් එවා නැත.';
+       empty.style.cssText = 'margin:0;color:#687c70;font-size:.82rem;';
+       list.appendChild(empty);
+       return;
+     }
+     const entries = snapshot.docs.slice().sort((x, y) =>
+       (y.data().createdAt?.toMillis?.() || 0) - (x.data().createdAt?.toMillis?.() || 0));
+     entries.forEach(docSnap => {
+       const data = docSnap.data() || {};
+       const card = document.createElement('article');
+       card.style.cssText = 'background:#fff;border:1px solid #d9e2dc;border-radius:10px;padding:11px;color:#20382e;';
+       const date = document.createElement('small');
+       const createdAt = data.createdAt?.toDate ? data.createdAt.toDate() : null;
+       date.textContent = createdAt ? createdAt.toLocaleString('si-LK', { dateStyle:'medium', timeStyle:'short' }) : 'අලුතින් පළ කරන ලදී';
+       date.style.cssText = 'display:block;color:#687c70;font-size:.73rem;margin-bottom:6px;';
+       const body = document.createElement('p');
+       body.textContent = String(data.text || '');
+       body.style.cssText = 'margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:.88rem;';
+       const deleteButton = document.createElement('button');
+       deleteButton.type = 'button';
+       deleteButton.textContent = 'මගේ යෝජනාව මකන්න';
+       deleteButton.style.cssText = 'margin-top:9px;border:0;border-radius:8px;padding:8px 12px;background:#8b3028;color:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;';
+       deleteButton.addEventListener('click', async () => {
+         if (!confirm('මෙම යෝජනාව ස්ථිරවම මකා දමන්නද?')) return;
+         deleteButton.disabled = true;
+         deleteButton.textContent = 'මකාදමමින්...';
+         try {
+           await deleteDoc(doc(db, 'appFeedbackSuggestions', docSnap.id));
+           card.remove();
+           if (!list.children.length) {
+             const empty = document.createElement('p');
+             empty.textContent = 'ඔබ තවම යෝජනා කිසිවක් එවා නැත.';
+             empty.style.cssText = 'margin:0;color:#687c70;font-size:.82rem;';
+             list.appendChild(empty);
+           }
+         } catch (error) {
+           console.error('Could not delete app feedback:', error);
+           deleteButton.disabled = false;
+           deleteButton.textContent = 'මගේ යෝජනාව මකන්න';
+           const message = document.createElement('p');
+           message.textContent = 'මකා දැමීමට නොහැක. Firebase Rules පරීක්ෂා කරන්න.';
+           message.style.cssText = 'margin:7px 0 0;color:#a12d25;font-size:.8rem;';
+           card.appendChild(message);
+         }
+       });
+       card.append(date, body, deleteButton);
+       list.appendChild(card);
+     });
+   } catch (error) {
+     console.error('Could not load own app feedback:', error);
+     list.replaceChildren();
+     const message = document.createElement('p');
+     message.textContent = 'ඔබගේ යෝජනා ලබාගත නොහැක. Firebase Rules පරීක්ෂා කරන්න.';
+     message.style.cssText = 'margin:0;color:#a12d25;font-size:.82rem;';
+     list.appendChild(message);
+   }
+ }
+
  // Private app feedback: suggestions are saved for the app administrator, not shown publicly.
  document.getElementById('appFeedbackForm')?.addEventListener('submit', async event => {
    event.preventDefault();
@@ -1484,6 +1560,7 @@ displayVerse(activeVerse);
      if (nameInput) nameInput.value = '';
      if (textInput) textInput.value = '';
      if (status) status.textContent = 'ඔබගේ යෝජනාව සාර්ථකව ලැබුණා. බොහොම ස්තුතියි! ❤️';
+     await loadMyAppFeedback();
    } catch (error) {
      console.error('Could not submit app feedback:', error);
      if (status) status.textContent = 'යෝජනාව යැවීමට නොහැක (' + (error?.code || 'unknown') + '). Firebase Rules පරීක්ෂා කරන්න.';

@@ -664,6 +664,36 @@ let customCloudVerses = [];
 let activeVerse = null;
 
 
+// Curated cross-references for the 2027 reading plan. Each group follows the day's main theme.
+function getRelatedVersesForPlanItem(item) {
+  const title = String(item?.title || '').toLowerCase();
+  const ref = String(item?.ref || '').toLowerCase();
+  const groups = [
+    { words: ['ස්තුති', 'කෘතඥ', 'ප්‍රශංසා', 'යහපත්කම', 'මහිමය'], refs: ['Psalm 103:8', 'Psalm 96:2–3', 'Psalm 148:2'] },
+    { words: ['විශ්වාස', 'ඇදහිල්ල', 'භාර', 'අත්හැර', 'විශ්වාසවන්ත'], refs: ['Proverbs 3:5–6', 'Hebrews 11:6', 'Psalm 46:1'] },
+    { words: ['යාච්ඤා', 'මොරගැස', 'ඉල්ලීම'], refs: ['Psalm 46:1', 'Romans 8:15', 'Hebrews 11:6'] },
+    { words: ['වචනය', 'ලියවිල්ල', 'ඉගෙන', 'ඥාන', 'ප්‍රඥා'], refs: ['Psalm 119:105', 'Psalm 119:11', 'John 17:17'] },
+    { words: ['ගැලවීම', 'මිදීම', 'පාප', 'කමාව'], refs: ['Romans 5:8', 'Romans 6:23', 'Ephesians 1:7'] },
+    { words: ['සේවය', 'මෙහෙය', 'යහපත් ක්‍රියා', 'කීකරු', 'නිහතමාන'], refs: ['John 13:14–15', 'Hebrews 12:1–2', '1 Corinthians 9:24'] },
+    { words: ['දුක්', 'පීඩා', 'ශක්ති', 'සැනස', 'බිය', 'භය'], refs: ['Psalm 46:1', 'Hebrews 12:1–2', 'Romans 8:15'] },
+    { words: ['මාර්ග', 'මඟ', 'මඟපෙන්', 'තීරණ', 'දින'], refs: ['Proverbs 3:5–6', 'Psalm 119:105', 'Ephesians 5:15–16'] },
+    { words: ['ප්‍රීති', 'සතුට', 'ප්‍රමෝද'], refs: ['Psalm 96:2–3', 'Psalm 103:8', 'Luke 2:20'] },
+    { words: ['අලුත්', 'ඉදිරියට', 'අනාගත', 'බලාපොරොත්තු', 'වසර'], refs: ['2 Corinthians 5:17', 'Revelation 21:5', 'Hebrews 12:1–2'] },
+    { words: ['යේසුස්', 'ක්‍රිස්තුස්', 'ගැළවුම්', 'උපත', 'එම්මානුවෙල්'], refs: ['John 1:1–3', 'Luke 2:11', 'Colossians 1:15'] }
+  ];
+  let selected = groups.find(group => group.words.some(word => title.includes(word)));
+  if (!selected && /^(isaiah|micah|matthew|luke|john|colossians|philippians)/i.test(ref)) {
+    selected = groups[10];
+  }
+  const chosen = selected ? selected.refs : ['Psalm 119:105', 'Hebrews 12:1–2'];
+  const normalized = value => String(value || '').toLowerCase().replace(/[–—]/g, '-').replace(/\\s+/g, '').replace(/[^a-z0-9:.-]/g, '');
+  return chosen.filter(reference => normalized(reference) !== normalized(item?.ref)).slice(0, 2).map(reference => [
+    reference,
+    relatedVerseSinhala[reference] || '',
+    'This passage offers a related biblical reflection on the same theme.'
+  ]);
+}
+
 // Full January–December 2027 passages are loaded from the dedicated data modules.
 function getReadingPlan2027VerseForDate(date = localDate) {
   if (date.getFullYear() !== 2027 || date.getMonth() < 0 || date.getMonth() > 11) return null;
@@ -676,7 +706,7 @@ function getReadingPlan2027VerseForDate(date = localDate) {
     en: '',
     meaningSi: item.title + ' · ' + month.theme,
     meaningEn: item.day + ' ' + month.name + ' 2027 (' + item.weekday + ')',
-    related: []
+    related: getRelatedVersesForPlanItem(item)
   };
 }
 
@@ -703,7 +733,7 @@ function getCurrentMonthDailyVerses() {
       en: '',
       meaningSi: item.title + ' · ' + month.theme,
       meaningEn: item.weekday,
-      related: []
+      related: getRelatedVersesForPlanItem(item)
     }));
   }
   return [];

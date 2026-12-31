@@ -3052,24 +3052,45 @@ async function loadChurchReadingStats() {
       counts.set(key, Math.max(dayClaims.installations.size, dayClaims.legacyUids.size));
     });
     const now = new Date();
-    const todayKey = getLocalDateKey(now);
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-    const weekStart = new Date(now);
-    weekStart.setHours(0,0,0,0);
-    weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
-    let todayTotal = counts.get(todayKey) || 0;
-    let weekTotal = 0;
-    let monthTotal = 0;
-    for (const [key, count] of counts) {
-      const date = new Date(key + 'T12:00:00');
-      if (date >= weekStart && date <= now) weekTotal += count;
-      if (date >= monthStart && date <= now) monthTotal += count;
+    const currentMonthKey = getLocalDateKey(now).slice(0, 7);
+    const monthSelect = document.getElementById('churchReadingMonthSelect');
+    const monthLabel = document.getElementById('churchReadingSelectedMonthLabel');
+    const previouslySelectedMonth = monthSelect?.value || '';
+    const availableMonths = new Set([currentMonthKey]);
+    counts.forEach((count, key) => availableMonths.add(key.slice(0, 7)));
+    const monthKeys = Array.from(availableMonths).sort().reverse();
+    if (monthSelect) {
+      monthSelect.replaceChildren();
+      monthKeys.forEach(monthKey => {
+        const [year, month] = monthKey.split('-').map(Number);
+        const option = document.createElement('option');
+        option.value = monthKey;
+        option.textContent = new Date(year, month - 1, 1).toLocaleDateString('si-LK', { month:'long', year:'numeric' });
+        monthSelect.appendChild(option);
+      });
+      monthSelect.value = monthKeys.includes(previouslySelectedMonth) ? previouslySelectedMonth : currentMonthKey;
+      if (!monthSelect.dataset.changeBound) {
+        monthSelect.addEventListener('change', () => loadChurchReadingStats());
+        monthSelect.dataset.changeBound = 'true';
+      }
     }
+    const selectedMonthKey = monthSelect?.value || currentMonthKey;
+    const [selectedYear, selectedMonth] = selectedMonthKey.split('-').map(Number);
+    const monthStart = new Date(selectedYear, selectedMonth - 1, 1);
+    const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
+    const selectedMonthTotal = Array.from(counts.entries()).reduce((total, [key, value]) =>
+      key.startsWith(selectedMonthKey) ? total + value : total, 0);
+    const activeDays = Array.from(counts.entries()).filter(([key, value]) =>
+      key.startsWith(selectedMonthKey) && value > 0).length;
+    const highestDay = Math.max(0, ...Array.from(counts.entries())
+      .filter(([key]) => key.startsWith(selectedMonthKey)).map(([, value]) => value));
+    const selectedMonthName = monthStart.toLocaleDateString('si-LK', { month:'long', year:'numeric' });
+    if (monthLabel) monthLabel.textContent = selectedMonthName + ' — මාසික කියවීම් වාර්තාව';
     summary.replaceChildren();
     const cards = [
-      ['අද සලකුණු', todayTotal],
-      ['මේ සතියේ සලකුණු', weekTotal],
-      [`${now.toLocaleDateString('en-US', { month: 'short' })}. මාසයේ සලකුණු`, monthTotal]
+      ['මුළු කියවීම් සලකුණු', selectedMonthTotal],
+      ['කියවීම් සටහන් වූ දින', activeDays],
+      ['දිනක වැඩිම සලකුණු', highestDay]
     ];
     cards.forEach(([label, value]) => {
       const card = document.createElement('div');
@@ -3085,10 +3106,10 @@ async function loadChurchReadingStats() {
     });
     daysList.replaceChildren();
     daysList.style.cssText = 'display:flex;align-items:flex-end;gap:10px;overflow-x:auto;overflow-y:hidden;padding:14px 8px 8px;min-height:174px;scrollbar-width:thin;';
-    const chartMax = Math.max(1, ...Array.from(counts.values()));
-    for (let offset = 13; offset >= 0; offset--) {
-      const date = new Date(now);
-      date.setDate(date.getDate() - offset);
+    const chartMax = Math.max(1, ...Array.from(counts.entries())
+      .filter(([key]) => key.startsWith(selectedMonthKey)).map(([, value]) => value));
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(selectedYear, selectedMonth - 1, day);
       const key = getLocalDateKey(date);
       const count = counts.get(key) || 0;
       const column = document.createElement('div');
@@ -3104,7 +3125,7 @@ async function loadChurchReadingStats() {
       bar.style.cssText = `width:21px;height:${barHeight}%;min-height:3px;border-radius:7px 7px 2px 2px;background:${palette.bar};box-shadow:0 0 10px ${darkMode ? 'rgba(101,184,155,.32)' : 'rgba(79,146,117,.2)'};transition:height .35s ease;`;
       plot.appendChild(bar);
       const label = document.createElement('span');
-      label.textContent = date.toLocaleDateString('en-US', { day:'2-digit' });
+      label.textContent = String(day).padStart(2, '0');
       label.style.cssText = `font-size:.68rem;color:${palette.label};line-height:1;`;
       column.append(number, plot, label);
       daysList.appendChild(column);

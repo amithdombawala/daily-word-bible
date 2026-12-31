@@ -667,7 +667,7 @@ let activeVerse = null;
 // Curated cross-references for the 2027 reading plan. Each group follows the day's main theme.
 // Explicitly curated cross-references. Do not guess related passages from title keywords.
 function getRelatedVersesForPlanItem(item) {
-  const key = String(item?.ref || '').toLowerCase().replace(/[–—]/g, '-').replace(/\\s+/g, '');
+  const key = String(item?.ref || '').toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, '');
   const curated = {
     'කොලොස්සි2:6-7': ['Ephesians 3:17', 'Colossians 1:10']
   };

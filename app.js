@@ -1,5 +1,5 @@
 import { readingPlan2027 } from './reading-plan-2027.js?v=20261229-full-v2';
-import { relatedVerseSinhala } from './related-verses-si.js?v=20270101-curated-v1';
+import { relatedVerseSinhala } from './related-verses-si.js?v=20270101-curated-v2';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {
   getAuth,

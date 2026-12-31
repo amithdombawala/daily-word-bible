@@ -690,12 +690,8 @@ function getDecemberVerses() {
 // December 2026 uses the existing December collection; 2027 uses
 // the full-text monthly reading-plan modules.
 function getCurrentMonthDailyVerses() {
-  // On the final day of December 2026, show the upcoming January 2027
-  // reading plan in the selector while TODAY'S SCRIPTURE remains unchanged.
-  const isJanuaryPreview = localDate.getFullYear() === 2026 && localDate.getMonth() === 11;
-  const monthIndex = isJanuaryPreview ? 0 : localDate.getMonth();
-  if (isJanuaryPreview || localDate.getFullYear() === 2027) {
-    const month = readingPlan2027[monthIndex];
+  if (localDate.getFullYear() === 2027) {
+    const month = readingPlan2027[localDate.getMonth()];
     if (!month?.items?.length) return [];
     return month.items.map(item => ({
       month: month.name,
@@ -707,6 +703,9 @@ function getCurrentMonthDailyVerses() {
       meaningEn: item.weekday,
       related: []
     }));
+  }
+  if (localDate.getFullYear() === 2026 && localDate.getMonth() === 11) {
+    return getDecemberVerses();
   }
   return [];
 }
@@ -750,21 +749,23 @@ function renderDecemberList() {
   }
 
   sectionEl.style.display = 'block';
-  const isJanuaryPreview = localDate.getFullYear() === 2026 && localDate.getMonth() === 11;
+  const currentDay = localDate.getDate();
   const is2027 = localDate.getFullYear() === 2027;
-  const month = readingPlan2027[isJanuaryPreview ? 0 : localDate.getMonth()];
-  const currentDay = is2027 ? localDate.getDate() : 0;
+  const month = is2027 ? readingPlan2027[localDate.getMonth()] : null;
   const titleEl = document.getElementById('dailyVerseSelectorTitle');
   if (titleEl) {
-    titleEl.textContent = '📖 ' + month.name + ' 2027 · දිනපතා බයිබල් පද තෝරන්න';
+    titleEl.textContent = is2027
+      ? '📖 ' + month.name + ' · දිනපතා බයිබල් පද තෝරන්න'
+      : '📖 December · දිනපතා බයිබල් පද තෝරන්න';
   }
-  const monthShortSi = month.name.slice(0, 3);
-  const monthShortEn = new Date(2027, month.month - 1, 1)
-    .toLocaleDateString('en-US', { month: 'short' });
+  const monthShortSi = is2027
+    ? month.name.slice(0, 3)
+    : 'දෙසැ';
+  const monthShortEn = localDate.toLocaleDateString('en-US', { month: 'short' });
 
   listEl.innerHTML = monthVerses.map((verse, idx) => {
     const dayNum = verse.day || (idx + 1);
-    const isTodayBtn = is2027 && Number(dayNum) === Number(currentDay);
+    const isTodayBtn = Number(dayNum) === Number(currentDay);
     const bg = isTodayBtn ? '#1d3b2b' : '#f3f7f4';
     const fg = isTodayBtn ? '#ffffff' : '#172d22';
     return `
@@ -796,6 +797,7 @@ function renderDecemberList() {
     });
   });
 }
+
 
 const readingPlan2027BookCodes = {
   'කොලොස්සි':'COL','යොහන්':'JHN','ගීතාවලිය':'PSA','මතෙව්':'MAT',

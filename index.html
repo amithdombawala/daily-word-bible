@@ -1336,6 +1336,12 @@
               <button id="submitAppFeedbackBtn" type="submit" style="font-family:inherit;font-weight:700;border-radius:10px;padding:10px 16px;background:#20382e;color:#fff;border:1px solid #c39a54;cursor:pointer;">යෝජනාව යවන්න ↗</button>
               <div id="appFeedbackStatus" role="status" aria-live="polite" style="margin-top:8px;font-size:.84rem;color:#52695c;"></div>
             </form>
+            <div style="margin-top:15px;padding-top:12px;border-top:1px solid #d9e2dc;">
+              <h4 style="margin:0 0 9px;color:#20382e;font-size:.92rem;">ඔබ එවූ යෝජනා</h4>
+              <div id="myAppFeedbackList" aria-live="polite" style="display:grid;gap:9px;">
+                <p style="margin:0;color:#687c70;font-size:.82rem;">ඔබගේ යෝජනා ලබාගනිමින්...</p>
+              </div>
+            </div>
           </section>
         </div>
         <section id="dailyTestimoniesPanel" hidden style="margin-top:4px;">
@@ -1552,6 +1558,9 @@
     body[data-theme="dark"] #appFeedbackStatus { color:#e5eee8 !important; }
     body[data-theme="dark"] #appFeedbackBox input,
     body[data-theme="dark"] #appFeedbackBox textarea { background:#101a15 !important;color:#e5eee8 !important;border-color:#526b5a !important; }
+    body[data-theme="dark"] #appFeedbackBox h4 { color:#e5eee8 !important; }
+    body[data-theme="dark"] #myAppFeedbackList article { background:#17251d !important;border-color:#405748 !important;color:#e5eee8 !important; }
+
 
     body[data-theme="dark"] #dailyDiscussionPanel h3, body[data-theme="dark"] #dailyDiscussionPanel h4 { color:#e5eee8 !important; }
     body[data-theme="dark"] #dailyDiscussionPanel input, body[data-theme="dark"] #dailyDiscussionPanel textarea { background:#101a15 !important; color:#e5eee8 !important; border-color:#526b5a !important; }
